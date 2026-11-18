@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-10-06T13:34:11.577931+00:00",
+  "git_commit": "c9050651339802e014417e1004c03531cdfb9005",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/rules_report.py",
+    "--config",
+    "configs/final/rules_report.yaml"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [],
+  "configs": {
+    "configs/final/rules_report.yaml": {
+      "inputs": {
+        "fixed": {
+          "start": "results/final/window_summary.csv",
+          "export": "results/final/window_summary_export.csv",
+          "span": "results/final/window_summary_span.csv"
+        },
+        "scaled": {
+          "start": "results/final/window_summary_scaled-timeouts.csv",
+          "export": "results/final/window_summary_scaled-timeouts_export.csv",
+          "span": "results/final/window_summary_scaled-timeouts_span.csv"
+        },
+        "p01_json": "results/final/theory/coverage_rules.json",
+        "determinism_md": "results/final/determinism.md"
+      },
+      "output": {
+        "report_md": "results/final/rules_report.md",
+        "summary_csv": "results/final/rules_summary.csv"
+      },
+      "default_bin_minutes": 10,
+      "mae_bar": 0.1
+    }
+  },
+  "extra": {
+    "default_bin_minutes": 10,
+    "mae_bar": 0.1,
+    "inputs": {
+      "fixed": {
+        "start": "results/final/window_summary.csv",
+        "export": "results/final/window_summary_export.csv",
+        "span": "results/final/window_summary_span.csv"
+      },
+      "scaled": {
+        "start": "results/final/window_summary_scaled-timeouts.csv",
+        "export": "results/final/window_summary_scaled-timeouts_export.csv",
+        "span": "results/final/window_summary_scaled-timeouts_span.csv"
+      },
+      "p01_json": "results/final/theory/coverage_rules.json",
+      "determinism_md": "results/final/determinism.md"
+    }
+  }
+}

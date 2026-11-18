@@ -1,0 +1,793 @@
+{
+  "timestamp_utc": "2026-10-09T16:24:47.516323+00:00",
+  "git_commit": "27a6226276c81915b6a7bb5bc5102f4130c84893",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/run_round5_long.py",
+    "--config",
+    "configs/diot/round5_long_r10.yaml",
+    "--rates",
+    "10"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "configs": {
+    "configs/diot/round5_long_r10.yaml": {
+      "accumulators_long_config": "configs/diot/accumulators_long.yaml",
+      "output_dir": "results/final/diot/round5_episodes/long_r10",
+      "dump_dir": "data/interim/diot/round5",
+      "first_k": [
+        2,
+        3,
+        5
+      ],
+      "first_tau_minutes": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "anytime_budgets_minutes": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        60,
+        120,
+        240
+      ],
+      "outputs": {
+        "adaptive_csv": "adaptive_long.csv",
+        "matched_time_csv": "matched_time_long.csv",
+        "wilcoxon_csv": "wilcoxon_long.csv"
+      },
+      "dump_prefix": "episodes_long",
+      "matched_time_target_minutes": 30.0
+    },
+    "configs/diot/accumulators_long.yaml": {
+      "long_horizon_config": "configs/diot/long_horizon.yaml",
+      "accumulators_config": "configs/diot/accumulators.yaml",
+      "model": "random_forest",
+      "rates": [
+        1,
+        10,
+        100
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "step_minutes": 1,
+      "episode_every_minutes": 10,
+      "cap_minutes": 240,
+      "budgets_minutes": [
+        5,
+        10,
+        30,
+        60,
+        120,
+        240
+      ],
+      "sprt": {
+        "thresholds": [
+          1,
+          2,
+          5,
+          8,
+          12
+        ]
+      },
+      "smoothing_eps": 0.001,
+      "wilcoxon": {
+        "sprt_threshold": 5
+      },
+      "output": {
+        "summary_csv": "results/final/diot/accumulators_long/summary.csv",
+        "sprt_csv": "results/final/diot/accumulators_long/sprt.csv",
+        "first_flow_csv": "results/final/diot/accumulators_long/first_flow.csv",
+        "wilcoxon_csv": "results/final/diot/accumulators_long/wilcoxon.csv",
+        "report_md": "results/final/diot/accumulators_long/report.md",
+        "figure": "results/final/diot/figures/acc_long_horizon.png"
+      }
+    },
+    "configs/diot/long_horizon.yaml": {
+      "design": {
+        "coverage_csv": "results/final/diot/day_coverage.csv",
+        "min_packets_per_day": 100,
+        "first_valid_day": "2023-07-19",
+        "train_month_candidates": [
+          "2016-10",
+          "2016-11"
+        ],
+        "min_train_days": 20,
+        "horizons_months": [
+          1,
+          2,
+          4
+        ],
+        "search_radius_days": 21,
+        "latest_lookback_days": 30,
+        "week_days": 7,
+        "min_week_days": 5,
+        "top_k_per_horizon": 5
+      },
+      "output": {
+        "availability_csv": "results/final/diot/availability.csv",
+        "heatmap": "results/final/diot/figures/availability_heatmap.png",
+        "design_md": "results/final/diot/long_horizon_design.md",
+        "design_json": "results/final/diot/long_horizon_design.json"
+      },
+      "experiment": {
+        "data_config": "configs/diot/data.yaml",
+        "baseline_config": "configs/diot/baseline.yaml",
+        "design_json": null,
+        "flows_dir": null,
+        "train_days": [
+          "2023-07-19",
+          "2023-07-20",
+          "2023-07-21",
+          "2023-07-22",
+          "2023-07-23",
+          "2023-07-24",
+          "2023-07-25",
+          "2023-07-26",
+          "2023-07-27",
+          "2023-07-28",
+          "2023-07-29",
+          "2023-07-30",
+          "2023-07-31",
+          "2023-08-01",
+          "2023-08-09",
+          "2023-08-10",
+          "2023-08-11",
+          "2023-08-12",
+          "2023-08-13",
+          "2023-08-14"
+        ],
+        "plus0_days": [
+          "2023-08-15",
+          "2023-08-16",
+          "2023-08-17",
+          "2023-08-18",
+          "2023-08-19",
+          "2023-08-20"
+        ],
+        "horizons": [
+          "test_p1",
+          "test_p8",
+          "test_p9",
+          "test_latest"
+        ],
+        "rates": [
+          1,
+          10,
+          100,
+          1000
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "models": [
+          "random_forest",
+          "lightgbm",
+          "dns_tfidf"
+        ],
+        "bin_minutes": 10,
+        "aggregate": "mean",
+        "window_rule": "export",
+        "min_train_flows": 20,
+        "use_src_port": true,
+        "timeout_mode": "fixed",
+        "drop_device_to_device": false,
+        "random_split_at_plus0": true,
+        "train_rate": "same",
+        "dns_tfidf": {
+          "analyzer": "char_wb",
+          "ngram_min": 3,
+          "ngram_max": 5,
+          "min_df": 2,
+          "C": 1.0,
+          "max_iter": 2000,
+          "class_weight": "balanced"
+        },
+        "periods": {
+          "test_p1": [
+            "2023-09-01",
+            "2023-09-02",
+            "2023-09-03",
+            "2023-09-04",
+            "2023-09-05"
+          ],
+          "test_p8": [
+            "2024-03-27",
+            "2024-03-28",
+            "2024-03-29",
+            "2024-03-30",
+            "2024-03-31",
+            "2024-04-01"
+          ],
+          "test_p9": [
+            "2024-04-16",
+            "2024-04-17",
+            "2024-04-18",
+            "2024-04-19",
+            "2024-04-20",
+            "2024-04-21"
+          ],
+          "test_latest": [
+            "2024-05-22",
+            "2024-05-23",
+            "2024-05-24",
+            "2024-05-25",
+            "2024-05-26",
+            "2024-05-27"
+          ]
+        },
+        "design": {
+          "train_devices": [
+            "EchoShow8",
+            "HPEnvyPrinter",
+            "NetatmoIndoorCamera",
+            "NetatmoWeatherStation",
+            "PerfkMotionSensor",
+            "PixStarPhotoFrame",
+            "RingDoorbell",
+            "SamsungPanTiltCamera",
+            "SamsungSmartMonitorM80B",
+            "TapoPanTiltCamera",
+            "TopersunSmartPlug"
+          ],
+          "periods": {
+            "plus0": [
+              "EchoShow8",
+              "HPEnvyPrinter",
+              "NetatmoIndoorCamera",
+              "NetatmoWeatherStation",
+              "PerfkMotionSensor",
+              "PixStarPhotoFrame",
+              "RingDoorbell",
+              "SamsungPanTiltCamera",
+              "TapoPanTiltCamera",
+              "TopersunSmartPlug"
+            ],
+            "test_p1": [
+              "EchoShow8",
+              "HPEnvyPrinter",
+              "NetatmoIndoorCamera",
+              "NetatmoWeatherStation",
+              "PerfkMotionSensor",
+              "PixStarPhotoFrame",
+              "RingDoorbell",
+              "SamsungPanTiltCamera",
+              "TapoPanTiltCamera",
+              "TopersunSmartPlug"
+            ],
+            "test_p8": [
+              "EchoShow8",
+              "HPEnvyPrinter",
+              "NetatmoIndoorCamera",
+              "NetatmoWeatherStation",
+              "PerfkMotionSensor",
+              "PixStarPhotoFrame",
+              "SamsungPanTiltCamera",
+              "SamsungSmartMonitorM80B",
+              "TapoPanTiltCamera",
+              "TopersunSmartPlug"
+            ],
+            "test_p9": [
+              "EchoShow8",
+              "HPEnvyPrinter",
+              "NetatmoIndoorCamera",
+              "NetatmoWeatherStation",
+              "PixStarPhotoFrame",
+              "SamsungPanTiltCamera",
+              "SamsungSmartMonitorM80B",
+              "TapoPanTiltCamera",
+              "TopersunSmartPlug"
+            ],
+            "test_latest": [
+              "EchoShow8",
+              "HPEnvyPrinter",
+              "NetatmoIndoorCamera",
+              "NetatmoWeatherStation",
+              "PerfkMotionSensor",
+              "PixStarPhotoFrame",
+              "SamsungPanTiltCamera",
+              "SamsungSmartMonitorM80B",
+              "TapoPanTiltCamera",
+              "TopersunSmartPlug"
+            ]
+          },
+          "core": [
+            "EchoShow8",
+            "HPEnvyPrinter",
+            "NetatmoIndoorCamera",
+            "NetatmoWeatherStation",
+            "PixStarPhotoFrame",
+            "SamsungPanTiltCamera",
+            "TapoPanTiltCamera",
+            "TopersunSmartPlug"
+          ]
+        }
+      },
+      "experiment_output": {
+        "summary_csv": "results/final/diot/long_horizon_summary.csv",
+        "aut_csv": "results/final/diot/long_horizon_aut.csv",
+        "metrics_json": "results/final/diot/long_horizon_metrics.json",
+        "report_md": "results/final/diot/long_horizon_report.md",
+        "fig_horizon": "results/final/diot/figures/long_horizon_f1_vs_horizon.png",
+        "fig_rate": "results/final/diot/figures/long_horizon_f1_vs_rate.png"
+      }
+    },
+    "configs/diot/accumulators.yaml": {
+      "windows_config": "configs/diot/windows.yaml",
+      "model": "random_forest",
+      "rates": [
+        1,
+        10,
+        100,
+        1000
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "step_minutes": 1,
+      "episode_every_minutes": 10,
+      "cap_minutes": 240,
+      "budgets_minutes": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        60,
+        120,
+        240
+      ],
+      "smoothing_eps": 0.001,
+      "temperature_bounds": [
+        0.05,
+        20
+      ],
+      "ece_bins": 15,
+      "calibration": {
+        "days": [
+          "2023-07-29",
+          "2023-07-30"
+        ],
+        "aux_exclude_days": [
+          "2023-07-29",
+          "2023-07-30"
+        ],
+        "sensitivity_day": "2023-07-30"
+      },
+      "ewma": {
+        "half_life_minutes": [
+          2,
+          5,
+          10,
+          30,
+          60
+        ]
+      },
+      "hmm": {
+        "eps": [
+          0.0,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01
+        ]
+      },
+      "tuning_budgets_minutes": [
+        5,
+        10,
+        30
+      ],
+      "sprt": {
+        "thresholds": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          8,
+          12,
+          20
+        ]
+      },
+      "t09_target": 0.9,
+      "wilcoxon": {
+        "budgets_minutes": [
+          5,
+          10,
+          30
+        ],
+        "best_at_minutes": 10
+      },
+      "packets_parquet": "data/interim/diot/packets/packets.parquet",
+      "output": {
+        "summary_csv": "results/final/diot/accumulators/summary.csv",
+        "sprt_csv": "results/final/diot/accumulators/sprt.csv",
+        "first_flow_csv": "results/final/diot/accumulators/first_flow.csv",
+        "oracle_csv": "results/final/diot/accumulators/oracle.csv",
+        "calibration_csv": "results/final/diot/accumulators/calibration.csv",
+        "tuning_csv": "results/final/diot/accumulators/tuning.csv",
+        "t09_csv": "results/final/diot/accumulators/t09.csv",
+        "t09_reconcile_csv": "results/final/diot/accumulators/t09_reconcile.csv",
+        "wilcoxon_csv": "results/final/diot/accumulators/wilcoxon.csv",
+        "per_device_csv": "results/final/diot/accumulators/per_device.csv",
+        "matched_time_csv": "results/final/diot/accumulators/matched_time.csv",
+        "report_md": "results/final/diot/accumulators/report.md",
+        "f1_figure": "results/final/diot/figures/acc2_f1_vs_t.png",
+        "sprt_figure": "results/final/diot/figures/acc2_sprt.png",
+        "oracle_figure": "results/final/diot/figures/acc2_oracle.png",
+        "ttd_figure": "results/final/diot/figures/acc2_ttd_per_device.png"
+      }
+    },
+    "configs/diot/data.yaml": {
+      "window": {
+        "start": "2023-07-26",
+        "days": 7
+      },
+      "sampling_rates": [
+        1,
+        10,
+        100,
+        1000
+      ],
+      "paths": {
+        "config_dir": "configs/diot",
+        "raw_dir": "data/raw",
+        "unsw_iotraffic_dir": "data/raw/diot",
+        "unsw_ipfix_dir": "data/raw/unsw_ipfix",
+        "manifest": "data/raw/diot/MANIFEST.md",
+        "window_dir": "data/raw/diot",
+        "coverage_csv": "results/final/diot/day_coverage.csv",
+        "devices_csv": "data/raw/diot/devices.csv",
+        "interim_dir": "data/interim/final",
+        "processed_dir": "data/processed",
+        "results_dir": "results/final"
+      },
+      "dryad": {
+        "dataset_doi": "10.5061/dryad.w0vt4b94b",
+        "download_page": "https://datadryad.org/dataset/doi:10.5061/dryad.w0vt4b94b",
+        "license": "CC0-1.0",
+        "license_url": "https://spdx.org/licenses/CC0-1.0.html",
+        "downloaded": "2026-10-02 (manual browser download)",
+        "citation": "S. Wannigama, A. Sivanathan, H. Habibi Gharakheili, \"Descriptor: UNSW IoT Traffic Data with Packets, Flows, and Protocols (UNSW-IoTraffic)\", IEEE Data Descriptions, 2025, DOI 10.1109/IEEEDATA.2025.3602010",
+        "files": {
+          "pcaps.zip": {
+            "url": "https://datadryad.org/api/v2/files/4322593/download",
+            "size": 13919387057,
+            "sha256": "feb647d4ed05e122309bbec68bba9715fd8bc761940d160283c763fd2e610e68"
+          },
+          "flows.zip": {
+            "url": "https://datadryad.org/api/v2/files/4322594/download",
+            "size": 95513089,
+            "sha256": "91d99c0f6074df6552db2c224c34023ba6b9bbdb18a3d18e6b156c5e6affce64"
+          },
+          "README.md": {
+            "url": "https://datadryad.org/api/v2/files/4322603/download",
+            "size": 11187,
+            "sha256": "661058538c09dd62cd8adbea9b7d4949bd0699cb0a7ef750ee2e485353b25226"
+          },
+          "device_pcap_summary.csv": {
+            "url": "https://datadryad.org/api/v2/files/4322597/download",
+            "size": 1840,
+            "sha256": "34455dadf9aaada1110ca130082cec643430a6d456f1b7ce1303cd3da6f53e95"
+          }
+        }
+      },
+      "ipfix": {
+        "page": "https://iotanalytics.unsw.edu.au/iotipfixrecords.html",
+        "base_url": "https://iotanalytics.unsw.edu.au/ipfix-data",
+        "license": "MIT-0",
+        "files": [
+          {
+            "name": "20-01-31.zip",
+            "url": "https://iotanalytics.unsw.edu.au/ipfix-data/20-01-31.zip",
+            "size": 330454089
+          },
+          {
+            "name": "20-03-31.zip",
+            "url": "https://iotanalytics.unsw.edu.au/ipfix-data/20-03-31.zip",
+            "size": 265119058
+          },
+          {
+            "name": "20-04-30.zip",
+            "url": "https://iotanalytics.unsw.edu.au/ipfix-data/20-04-30.zip",
+            "size": 247851218
+          }
+        ],
+        "devices": {
+          "name": "devices.txt",
+          "url": "https://iotanalytics.unsw.edu.au/ipfix-data/devices.txt"
+        }
+      },
+      "extraction": {
+        "per_device_dir": "data/raw/diot/per_device",
+        "merged_days_dir": "data/raw/diot/days",
+        "merge_days": true
+      },
+      "flows": {
+        "tmp_dir": "/tmp/iotdrift",
+        "sampling_offset": 0,
+        "sampling_mode": "systematic",
+        "bernoulli_seed": 0,
+        "idle_timeout_s": 120,
+        "active_timeout_s": 1800,
+        "timeout_mode": "fixed",
+        "idle_timeout_cap_s": 3600,
+        "active_timeout_cap_s": 7200,
+        "scaled_out_suffix": "_scaled",
+        "n_dissections": 20,
+        "n_meters": 1,
+        "out_dir": "data/interim/diot/flows",
+        "sanity_day": "2023-07-26",
+        "crosscheck": {
+          "rate": 100,
+          "enabled": false
+        }
+      },
+      "long_horizon": {
+        "periods": {
+          "train_a": {
+            "start": "2023-07-19",
+            "days": 14
+          },
+          "train_b": {
+            "start": "2023-08-09",
+            "days": 6
+          },
+          "plus0": {
+            "start": "2023-08-15",
+            "days": 6
+          },
+          "test_p1": {
+            "start": "2023-09-01",
+            "days": 5
+          },
+          "test_p8": {
+            "start": "2024-03-27",
+            "days": 6
+          },
+          "test_p9": {
+            "start": "2024-04-16",
+            "days": 6
+          },
+          "test_latest": {
+            "start": "2024-05-22",
+            "days": 6
+          }
+        },
+        "per_device_dir": "data/raw/diot/per_device",
+        "merged_days_dir": "data/raw/diot/days",
+        "flows_out_dir": "data/interim/diot/flows",
+        "summary_json": "data/raw/diot/long_summary.json"
+      },
+      "dataset": {
+        "name": "D-IoT (Deakin IoT Traffic Dataset)",
+        "doi": "10.26187/deakin.28013234",
+        "license": "CC BY 4.0",
+        "figshare_article": 28013234
+      }
+    },
+    "configs/diot/baseline.yaml": {
+      "data_config": "configs/diot/data.yaml",
+      "split_config": "configs/diot/split.yaml",
+      "rates": [
+        1,
+        10,
+        100,
+        1000
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "label_set": {
+        "reference_rate": 1,
+        "min_train_flows": 20
+      },
+      "drop_device_to_device": false,
+      "max_train_rows_per_class": 50000,
+      "categorical_features": [
+        "application_name",
+        "application_category_name",
+        "protocol"
+      ],
+      "models": {
+        "random_forest": {
+          "n_estimators": 300,
+          "min_samples_leaf": 1,
+          "class_weight": "balanced",
+          "n_jobs": 1
+        },
+        "lightgbm": {
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "class_weight": "balanced",
+          "n_jobs": 1,
+          "verbose": -1,
+          "deterministic": true
+        }
+      },
+      "output": {
+        "summary_csv": "results/final/diot/baseline_summary.csv",
+        "metrics_json": "results/final/diot/baseline_metrics.json",
+        "figure": "results/final/diot/figures/macro_f1_vs_rate.png",
+        "report_md": "results/final/diot/baseline_report.md"
+      }
+    }
+  },
+  "extra": {
+    "rates": [
+      10
+    ],
+    "budgets_minutes": [
+      5,
+      10,
+      30,
+      60,
+      120,
+      240
+    ],
+    "anytime_budgets_minutes": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      30,
+      60,
+      120,
+      240
+    ],
+    "thresholds": [
+      1.0,
+      2.0,
+      5.0,
+      8.0,
+      12.0
+    ],
+    "cap_minutes": 240,
+    "episode_every_minutes": 10,
+    "horizons": [
+      "plus0",
+      "test_p1",
+      "test_p8",
+      "test_p9",
+      "test_latest"
+    ],
+    "first_k": [
+      2,
+      3,
+      5
+    ],
+    "first_tau_minutes": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "matched_time_target_minutes": 30.0,
+    "timeout_mode": "fixed",
+    "window_rule": "export",
+    "label_set": [
+      "EchoShow8",
+      "HPEnvyPrinter",
+      "NetatmoIndoorCamera",
+      "NetatmoWeatherStation",
+      "PerfkMotionSensor",
+      "PixStarPhotoFrame",
+      "RingDoorbell",
+      "SamsungPanTiltCamera",
+      "SamsungSmartMonitorM80B",
+      "TapoPanTiltCamera",
+      "TopersunSmartPlug"
+    ],
+    "device_sets": {
+      "plus0": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PerfkMotionSensor",
+        "PixStarPhotoFrame",
+        "RingDoorbell",
+        "SamsungPanTiltCamera",
+        "SamsungSmartMonitorM80B",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ],
+      "test_p1": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PerfkMotionSensor",
+        "PixStarPhotoFrame",
+        "RingDoorbell",
+        "SamsungPanTiltCamera",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ],
+      "test_p8": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PerfkMotionSensor",
+        "PixStarPhotoFrame",
+        "SamsungPanTiltCamera",
+        "SamsungSmartMonitorM80B",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ],
+      "test_p9": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PixStarPhotoFrame",
+        "SamsungPanTiltCamera",
+        "SamsungSmartMonitorM80B",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ],
+      "test_latest": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PerfkMotionSensor",
+        "PixStarPhotoFrame",
+        "SamsungPanTiltCamera",
+        "SamsungSmartMonitorM80B",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ],
+      "core": [
+        "EchoShow8",
+        "HPEnvyPrinter",
+        "NetatmoIndoorCamera",
+        "NetatmoWeatherStation",
+        "PixStarPhotoFrame",
+        "SamsungPanTiltCamera",
+        "TapoPanTiltCamera",
+        "TopersunSmartPlug"
+      ]
+    }
+  }
+}

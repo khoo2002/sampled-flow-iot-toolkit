@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-10-04T21:49:18.200239+00:00",
+  "git_commit": "10cc1f01db014d04ea44efa22df6f132cd06798f",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/rules_report.py",
+    "--config",
+    "configs/rules_report.yaml"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [],
+  "configs": {
+    "configs/rules_report.yaml": {
+      "inputs": {
+        "fixed": {
+          "start": "results/window_summary.csv",
+          "export": "results/window_summary_export.csv",
+          "span": "results/window_summary_span.csv"
+        },
+        "scaled": {
+          "start": "results/window_summary_scaled-timeouts.csv",
+          "export": "results/window_summary_scaled-timeouts_export.csv",
+          "span": "results/window_summary_scaled-timeouts_span.csv"
+        },
+        "p01_json": "results/theory/coverage_rules.json",
+        "determinism_md": "results/determinism.md"
+      },
+      "output": {
+        "report_md": "results/rules_report.md",
+        "summary_csv": "results/rules_summary.csv"
+      },
+      "default_bin_minutes": 10,
+      "mae_bar": 0.1
+    }
+  },
+  "extra": {
+    "default_bin_minutes": 10,
+    "mae_bar": 0.1,
+    "inputs": {
+      "fixed": {
+        "start": "results/window_summary.csv",
+        "export": "results/window_summary_export.csv",
+        "span": "results/window_summary_span.csv"
+      },
+      "scaled": {
+        "start": "results/window_summary_scaled-timeouts.csv",
+        "export": "results/window_summary_scaled-timeouts_export.csv",
+        "span": "results/window_summary_scaled-timeouts_span.csv"
+      },
+      "p01_json": "results/theory/coverage_rules.json",
+      "determinism_md": "results/determinism.md"
+    }
+  }
+}

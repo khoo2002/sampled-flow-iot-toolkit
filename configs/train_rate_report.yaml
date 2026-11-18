@@ -1,0 +1,21 @@
+# Task M-a: train-on-1:1 vs train-on-same-rate report (results/train_rate_report.md).
+#
+# Every path is relative to the repository root.  Each dataset has a "same" arm
+# (each rate trained on its own split, the existing run) and a "train1" arm
+# (every rate trained on the RATE-1 split, `run_windows.py --train-rate 1` /
+# `run_long_horizon.py --train-rate 1`).  Both use the export window rule.
+#
+# Any input that does not exist yet is written as "missing: <path>" in the
+# markdown (and warned about on stderr); the script always exits 0.
+
+inputs:
+  window:
+    same: results/window_summary_export.csv
+    train1: results/window_summary_train1_export.csv
+  long_horizon:
+    same: results/long_horizon_summary_export.csv
+    train1: results/long_horizon_summary_train1_export.csv
+
+output:
+  report_md: results/train_rate_report.md
+  summary_csv: results/train_rate_summary.csv

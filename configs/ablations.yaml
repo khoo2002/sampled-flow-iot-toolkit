@@ -1,0 +1,26 @@
+# Task H ablations.  Each setting is the Task F window evaluation with one
+# config flag flipped; no code forks.  Variant keys are turned into output tags
+# by replacing "_" with "-" (no_src_port -> no-src-port), so a run that already
+# exists under that tag is reused.
+
+base_config: configs/windows.yaml
+
+main: {use_src_port: true, timeout_mode: fixed, drop_device_to_device: false}
+
+variants:
+  no_src_port: {use_src_port: false}
+  scaled_timeouts: {timeout_mode: scaled}
+  d2d_dropped: {drop_device_to_device: true}
+
+output:
+  report_md: results/ablation_report.md
+  summary_csv: results/ablation_summary.csv
+  figure: results/figures/ablation_window_f1.png
+
+# Task I: the same variants on the long-horizon runner (scripts/run_long_horizon.py).
+long:
+  base_config: configs/long_horizon.yaml
+  output:
+    report_md: results/ablation_report_long.md
+    summary_csv: results/ablation_summary_long.csv
+    figure: results/figures/ablation_long.png

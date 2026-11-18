@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-10-07T15:01:43.628568+00:00",
+  "git_commit": "a0dba991572077b25800a9f79bc19b98ed17e86a",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/run_round5_auc.py",
+    "--setup",
+    "long"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [],
+  "configs": {
+    "configs/round5_auc.yaml": {
+      "dump_dir": "data/interim/final/round5",
+      "output_dir": "results/final/round5",
+      "rates_7day": [
+        1,
+        10,
+        100,
+        1000
+      ],
+      "rates_long": [
+        1,
+        10,
+        100
+      ],
+      "budgets_minutes": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        60,
+        120,
+        240
+      ],
+      "n_boot": 1000,
+      "rng_seed": 20261007,
+      "targets": [
+        0.9,
+        0.8
+      ]
+    }
+  },
+  "extra": {
+    "setup": "long",
+    "budgets_minutes": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      30,
+      60,
+      120,
+      240
+    ],
+    "n_boot": 1000,
+    "rng_seed": 20261007,
+    "targets": [
+      0.9,
+      0.8
+    ]
+  }
+}

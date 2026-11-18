@@ -1,0 +1,10 @@
+rate,t,method_a,method_b,n_devices,statistic,p_value,median_difference,k_improved,n_tied,section
+100,5.0,gru,fixed,12,6.0,0.0546875,-0.0012345679012345607,3,3,fixed
+100,5.0,gru,bayes,12,10.0,0.1640625,0.0,4,3,fixed
+100,10.0,gru,fixed,12,3.0,0.15625,0.0,2,6,fixed
+100,10.0,gru,bayes,12,7.0,0.5625,0.0,2,6,fixed
+100,30.0,gru,fixed,12,12.0,0.8125,0.0,4,5,fixed
+100,30.0,gru,bayes,12,12.0,0.8125,0.0,4,5,fixed
+100,60.0,gru,fixed,12,6.5,0.875,0.0,2,7,fixed
+100,60.0,gru,bayes,12,6.5,0.875,0.0,2,7,fixed
+100,27.993937144271225,gru@0.95,sprt@matched,12,13.0,0.9375,0.0,4,5,matched_time

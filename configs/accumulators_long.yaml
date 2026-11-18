@@ -1,0 +1,41 @@
+# Task L-b: fixed window vs first flow vs SPRT on the long horizon
+# (Round 3 Phase 1, item 4).
+#
+# Reuses the Task I long-horizon setup (train month 2016-11-01..23, the "+0"
+# week 2016-11-24..30 through the chronological split with the session-boundary
+# drop, and the four far test weeks on their raw days) and the Task L-a episode
+# accumulators.  Episodes start every 10 min on a horizon's own test-day grid,
+# need a 1:1 flow *available* in [s, s + cap) under the export rule
+# (avail_ms = flow_end_ms + idle timeout of that rate) and use only the device's
+# rate-N flows whose avail_ms falls in the budget window [s, s + t).
+
+long_horizon_config: configs/long_horizon.yaml   # train/+0 days, horizons, design, model config
+accumulators_config: configs/accumulators.yaml   # smoothing eps (raw probabilities) is read here
+
+model: random_forest
+rates: [1, 10, 100]        # 1 is the reference universe
+seeds: [0, 1, 2]
+
+# Episode grid and methods.
+step_minutes: 1
+episode_every_minutes: 10
+cap_minutes: 240
+budgets_minutes: [5, 10, 30, 60, 120, 240]       # fixed and bayes
+sprt:
+  thresholds: [1, 2, 5, 8, 12]
+# Smoothing floor; the value is taken from configs/accumulators.yaml, this line
+# documents it (and is the fallback if that file ever drops the key).
+smoothing_eps: 0.001
+
+# Wilcoxon: SPRT at the given threshold vs fixed at SPRT's own mean time and vs
+# the first-flow point, per (rate, horizon) on the per-horizon device set.
+wilcoxon:
+  sprt_threshold: 5
+
+output:
+  summary_csv: results/accumulators_long/summary.csv
+  sprt_csv: results/accumulators_long/sprt.csv
+  first_flow_csv: results/accumulators_long/first_flow.csv
+  wilcoxon_csv: results/accumulators_long/wilcoxon.csv
+  report_md: results/accumulators_long/report.md
+  figure: results/figures/acc_long_horizon.png

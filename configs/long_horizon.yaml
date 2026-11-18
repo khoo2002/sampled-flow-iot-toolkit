@@ -1,0 +1,85 @@
+# Long-horizon experiment settings (Task G, Round 2).
+# Part 1 only needs the "design" section: it searches for an availability-based
+# train/test-week design from results/day_coverage.csv. Task I will add the
+# model/feature sections here later.
+
+design:
+  # Packets-per-device-per-day counts for the whole UNSW-IoTraffic capture.
+  coverage_csv: results/day_coverage.csv
+  # A device is "present" on a day when it sent at least this many packets.
+  min_packets_per_day: 100
+  # Rows before this day carry bogus timestamps (e.g. 1970-07-14) and are dropped.
+  first_valid_day: "2016-09-22"
+  # Candidate training months; each is a "YYYY-MM" string.
+  train_month_candidates: ["2016-10", "2016-11"]
+  # A training device must be present on at least this many days of its month.
+  min_train_days: 20
+  # Nominal test week = training-month start + k months + 14 days.
+  horizons_months: [1, 2, 4]
+  # Look for the week start within +/- this many days of the nominal date.
+  search_radius_days: 21
+  # The "latest" week must start within this many days of the last capture day.
+  latest_lookback_days: 30
+  # A test week is this many consecutive calendar days.
+  week_days: 7
+  # A device must be present on at least this many of the 7 week days.
+  min_week_days: 5
+  # Candidate weeks kept per horizon before the joint search.
+  top_k_per_horizon: 5
+
+output:
+  availability_csv: results/availability.csv
+  heatmap: results/figures/availability_heatmap.png
+  design_md: results/long_horizon_design.md
+  design_json: results/long_horizon_design.json
+
+# Task I: long-horizon baselines.  The model is trained on the training month
+# only (days 2016-11-01..23); the last week of the month (2016-11-24..30) is the
+# "+0" horizon, scored through the chronological split with the existing session
+# boundary policy (drop, 120 s).  The four test weeks come from
+# configs/data.yaml long_horizon.periods.
+experiment:
+  data_config: configs/data.yaml
+  baseline_config: configs/baseline.yaml   # model hyper-parameters, cap, categorical features
+  design_json: results/long_horizon_design.json
+  flows_dir: null          # null -> data_config long_horizon.flows_out_dir (scaled -> + suffix)
+  train_days: {start: "2016-11-01", end: "2016-11-23"}
+  plus0_days: {start: "2016-11-24", end: "2016-11-30"}
+  horizons: [test_p1, test_p2, test_p4, test_latest]   # period names in data.yaml
+  rates: [1, 10, 100, 1000]
+  seeds: [0, 1, 2]
+  models: [random_forest, lightgbm, dns_tfidf]
+  bin_minutes: 10
+  aggregate: mean
+  # Flow-to-window rule (Round 3 Phase 1): start | export | span.  "export" is
+  # the main rule; non-start runs get the rule appended to their output names.
+  # The `--final` flag pins n_jobs=1 (LightGBM also deterministic) and appends
+  # `_final` to the output names, keeping development files intact.
+  window_rule: export
+  min_train_flows: 20
+  use_src_port: true
+  timeout_mode: fixed
+  drop_device_to_device: false
+  random_split_at_plus0: true
+  # Task M-a: "same" (default) trains each rate on its own training month; "1"
+  # trains every rate's model on the RATE-1 training month and tests on that
+  # rate's test frames, appends train1 to the output names (e.g.
+  # long_horizon_summary_train1_export.csv) and skips the +0 random-split arm.
+  # The CLI flag --train-rate overrides this key.
+  train_rate: same
+  dns_tfidf:
+    analyzer: char_wb
+    ngram_min: 3
+    ngram_max: 5
+    min_df: 2
+    C: 1.0
+    max_iter: 2000
+    class_weight: balanced
+
+experiment_output:
+  summary_csv: results/long_horizon_summary.csv
+  aut_csv: results/long_horizon_aut.csv
+  metrics_json: results/long_horizon_metrics.json
+  report_md: results/long_horizon_report.md
+  fig_horizon: results/figures/long_horizon_f1_vs_horizon.png
+  fig_rate: results/figures/long_horizon_f1_vs_rate.png

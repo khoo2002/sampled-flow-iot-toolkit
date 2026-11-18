@@ -1,0 +1,8 @@
+# F2b: the paper figures (scripts/paper_figures.py).
+#
+# Every figure reads only the CSVs under results_root and writes
+# <out_dir>/<figure>.pdf and <out_dir>/<figure>.png (plus sources.json, the map
+# from each figure to the CSVs it read).  All paths are relative to the
+# repository root, or absolute; --results-root / --out-dir override them.
+results_root: results/final
+out_dir: paper/figures

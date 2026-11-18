@@ -1,0 +1,5 @@
+# Store all text files with LF line endings, on every platform.
+* text=auto eol=lf
+# Binary files: never rewrite their contents.
+*.png binary
+*.parquet binary

@@ -1,0 +1,27 @@
+{
+  "fig1_f1_coverage_vs_T": [
+    "results/final/sweep/summary.csv"
+  ],
+  "fig2_decomposition": [
+    "results/final/sweep/summary.csv"
+  ],
+  "fig3_train_rate": [
+    "results/final/train_rate_summary.csv"
+  ],
+  "fig5_sprt_vs_time": [
+    "results/final/accumulators/sprt.csv",
+    "results/final/accumulators/summary.csv",
+    "results/final/accumulators/first_flow.csv",
+    "results/final/saidi/adaptive.csv",
+    "results/final/gru_accumulator/adaptive.csv"
+  ],
+  "fig6_long_horizon": [
+    "results/final/accumulators_long/summary.csv",
+    "results/final/accumulators_long/sprt.csv",
+    "results/final/accumulators_long/first_flow.csv",
+    "results/final/sweep/summary.csv"
+  ],
+  "figS1_bernoulli": [
+    "results/final/bernoulli_summary.csv"
+  ]
+}

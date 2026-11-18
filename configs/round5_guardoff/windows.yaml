@@ -1,0 +1,19 @@
+# Round 5 follow-up (owner item 3): sensitivity run with the train/test session guard OFF
+# (boundary_policy: keep). Copy of configs/final/windows.yaml (baseline_config, outputs) with only the noted change.
+baseline_config: configs/round5_guardoff/baseline.yaml
+bin_minutes:
+- 1
+- 10
+- 60
+default_bin_minutes: 10
+aggregate: mean
+window_rule: export
+use_src_port: true
+baseline_summary_csv: results/final/baseline_summary.csv
+timeout_mode: fixed
+train_rate: same
+output:
+  summary_csv: results/final/round5/guardoff/window_summary.csv
+  metrics_json: results/final/round5/guardoff/window_metrics.json
+  figure: results/final/round5/guardoff/figures/window_f1_vs_rate.png
+  report_md: results/final/round5/guardoff/window_report.md

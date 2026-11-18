@@ -1,0 +1,57 @@
+\section{Related work}
+\label{sec:related}
+% Every factual statement checked against the full text; quotes in paper/tables/positioning_answers.md.
+
+\subsection{IoT device identification from traffic}
+Most device identifiers assume full traffic.
+IoT Sentinel fingerprints devices from the first packets of their setup phase \cite{miettinen2017}.
+Sivanathan et al.\ classify one device-hour at a time from flow, DNS, NTP and port attributes of unsampled captures, and report accuracy above 99\,\% on 28 devices \cite{sivanathan2019tmc}; hours in which a device sends nothing do not form instances, so they are never scored.
+IoTDevID classifies individual packets from header features and votes over fixed groups of packets \cite{kostas2022iotdevid}, and GeMID studies how such models transfer across networks and capture years \cite{kostas2025gemid}.
+DRID builds graphs of device interactions per time window \cite{liang2026drid}; its robustness tests keep a random subset of whole windows or drop packets, which is not 1-in-$N$ flow sampling.
+Ciechonski et al.\ identify devices from flow features within 10 to 105~s after power-on \cite{ciechonski2026}, a fixed budget in an onboarding setting with full traffic.
+Pashamokhtari et al.\ infer devices from IPFIX records generated from complete lab captures \cite{pashamokhtari2023}; their models detect a device after about two flows, which is close to our first-flow baselines, but the records are not packet-sampled.
+Witt and Habibi Gharakheili show, also on full traffic, how identification evidence accumulates as flows are observed \cite{witt2026}.
+None of these studies evaluates identification on 1-in-$N$ sampled flow records, and none counts a window without evidence as an error.
+
+\subsection{Classification under packet sampling}
+Carela-Espa\~nol et al.\ are the closest prior work on mechanism \cite{carelaespanol2011}.
+For per-flow application classification on sampled NetFlow, they identify three sources of error: biased or noisy flow features, the loss of whole flows (a flow of $n$ packets is missed with probability $(1-p)^n$), and the splitting of sparse flows.
+They rank feature error as the largest, and they show that training at the test sampling rate recovers much of the accuracy (from \N{lit.carela.acc_mismatch}\,\% to \N{lit.carela.acc_retrained}\,\% per flow at $p = 0.01$).
+We build on both results but change the unit of analysis from a flow to a device--time window.
+At that unit the dominant loss is different: whole windows without evidence, which retraining cannot recover.
+Our coverage model applies their Bernoulli argument per window and shows that how long one must wait depends on the packets a device sends in the windows where it is active, not on its calendar-average rate.
+The per-flow miss probability goes back to Duffield et al.\ \cite{duffield2005}.
+In intrusion detection, sampling hides many malicious flows \cite{alikhanov2022} and lowers detection rates \cite{campazas2023}; Campazas-Vega et al.\ train and test at the same rate and note that the probability that a malicious flow is ``gathered and later detected is lower'', without quantifying it.
+Sequential scan detectors also degrade under sampling, because the test receives fewer observations \cite{mai2006,paredesoliva2009}.
+
+Maali et al.\ evaluate published IoT identifiers under packet sampling at \rate{100}, \rate{1000} and \rate{5000} and report AUCPR drops of about \N{lit.maali.drop_lo} to \N{lit.maali.drop_hi}\,\% \cite{maali2025}.
+Their models are trained at \rate{1} and tested on sampled traffic, and accuracy is aggregated per scenario.
+Our results suggest that such losses combine the rate mismatch with missing evidence, and we separate the two.
+
+\subsection{Device detection in sampled ISP data}
+Saidi et al.\ detect IoT products in sampled NetFlow of a large ISP and IPFIX of an IXP \cite{saidi2020}.
+They derive rules from unsampled testbed traffic: the backend endpoints (IP address and port) each product contacts, excluding shared generic services, and declare a product when a fraction of its endpoints appears within a fixed time bin.
+They report that detection improves with the length of the bin (\N{lit.saidi.detect_1h}, \N{lit.saidi.detect_24h} and \N{lit.saidi.detect_72h}\,\% of the devices their method can detect, within 1, 24 and 72 hours in active mode) and note that sampling limits hourly detection.
+Saidi's thesis attributes the devices that were never detected to traffic so sparse that they were ``invisible in the NetFlow data'' \cite{saidi2022thesis}, and IoTFinder identifies devices from DNS traffic at ISP scale while simulating uniform and bursty packet loss \cite{perdisci2020}.
+This is the closest prior evidence that missing evidence, not classification, limits identification under sampling.
+We quantify and model that effect, and replace the fixed bin with rules that stop when evidence arrives; a Saidi-style endpoint rule is one of our baselines.
+
+\subsection{Drift and evaluation practice}
+Device behaviour changes over months.
+Maali et al.\ test from one week to twelve months after training \cite{maali2025}, and Azizi et al.\ maintain identification over two years of drift by labelling a budget of new traffic \cite{azizi2026}.
+Evaluation pitfalls in security ML, including random splits and unrealistic class ratios, are catalogued by Arp et al.\ \cite{arp2022}; TESSERACT introduces time-aware splits and the area under the performance-over-time curve (AUT) \cite{pendlebury2019}.
+We use chronological, session-guarded splits, report AUT over months, and keep the test windows of all sampling rates identical.
+
+\subsection{Sequential decisions}
+Wald's sequential probability ratio test (SPRT) stops sampling as soon as the evidence favours one hypothesis by a set margin \cite{wald1945}, and is optimal in expected sample size for two simple hypotheses \cite{waldwolfowitz1948}.
+Multi-hypothesis versions extend the idea to several classes \cite{baum1994}.
+In IoT security, CUMAD applies an SPRT to the anomaly flags of an autoencoder to detect compromised devices from full packet streams \cite{mainuddin2023cumad}.
+Early traffic classification decides from the first packets of a flow \cite{bernaille2006}, stops once a posterior exceeds a threshold \cite{jaber2009}, or learns when to stop \cite{babaria2025fastflow}; all assume full packet visibility.
+In machine learning, the SPRT and its multi-class form drive early classification from neural estimates of log-likelihood ratios \cite{ebihara2021,miyagawa2021}.
+Zhang et al.\ run a truncated SPRT on 1-in-$k$ sampled packets, but to detect high-rate flows rather than to identify devices \cite{zhang2010}.
+We use an SPRT-style margin test over classifier log-probabilities as one of several evidence-triggered stopping rules.
+Because classifier probabilities are not true likelihoods and flows from one device are not independent, we do not rely on Wald's error guarantees; we set the threshold empirically and compare at matched decision time.
+
+\paragraph{Positioning}
+Table~\ref{tab:positioning} summarises the comparison.
+Each ingredient has precedent, but to our knowledge no prior work combines 1-in-$N$ sampled flow records, window-level scoring in which missing evidence counts as an error, a forecast of the time until evidence arrives, and stopping rules driven by that evidence.

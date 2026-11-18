@@ -1,0 +1,66 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Implications for operators}
+Our results suggest three practical rules.
+First, train at the sampling rate of the deployment.
+A model trained on full traffic sees short, mostly single-packet sampled flows at test time and fails (Section~\ref{sec:sampling}).
+Second, size the observation time from the device's packets per active window, not from its calendar-average rate.
+The coverage model needs only per-window packet counts, which an operator can estimate from a short unsampled capture; estimating them from sampled counts alone is not reliable at \rate{100} and \rate{1000} (Section~\ref{sec:theory}).
+Labelled training flows can come from a lab or a mirror port during onboarding, sampled in software at the deployment rate, which is also how the model can be refreshed under drift.
+Third, decide when evidence arrives, not when a clock expires.
+Under heavy sampling, an SPRT-style test beats a fixed window of the same mean duration, and simpler evidence-triggered rules, such as waiting a few minutes after the first sampled flow, perform about as well.
+The SPRT-style test is the better choice when the operator wants one threshold that trades errors for delay.
+An operator can check all three rules on its own sampled records, because the coverage forecast needs only a short unsampled capture and the stopping rules need only the exported records and a device inventory.
+
+\subsection{Implications for research}
+Results on sampled telemetry are not comparable unless they state three things: the training and test sampling rates, the window length or decision rule, and how windows without evidence are scored.
+Reporting accuracy only on windows that contain traffic hides the dominant loss.
+We also found that the choice of flow-export rule changes window-level results (Section~\ref{sec:setting}); the export rule, which matches what a collector actually receives, should be the default.
+
+\subsection{Why not a larger model}
+A recurrent model on the same flow stream matches the best statistical accumulator but does not exceed it (Section~\ref{sec:deciding}).
+This is expected if the bottleneck is evidence rather than model capacity: no model can classify a window it has not seen.
+
+\subsection{Threats to validity}
+\paragraph{Internal validity}
+Leakage is the main risk in traffic studies.
+We split chronologically, drop flows that cross the train/test boundary, and remove test flows of sessions that began in training.
+Without the session guard, one long camera stream leaks into the test set and makes all rules look faster, so our times at low sampling rates are conservative.
+A data check on D-IoT found that the capture host recorded most packets two to four times; we removed the copies and reran every D-IoT experiment (\ref{app:diot}).
+All runs are deterministic and every reported number is regenerated from stored outputs.
+
+\paragraph{Construct validity}
+Window macro-F1 treats every device equally and counts empty windows as errors, which is the operator's view but penalises quiet devices.
+We therefore also report coverage and covered-window F1.
+The SPRT-style rule uses classifier probabilities rather than likelihoods, so it inherits their calibration; we measure calibration explicitly (Section~\ref{sec:months}).
+
+\paragraph{External validity}
+Both datasets are lab or testbed captures with 12 to 16 devices in the main experiments and about 8 to 11 per week in the long-horizon experiments.
+The 7-day experiments test on two days.
+Effects are therefore reported per device, with intervals, and only two pre-specified tests carry a significance claim.
+The two datasets differ in era (2016--17 and 2023--24), devices and capture method, and the main findings hold on both, but neither represents an enterprise or ISP population.
+Sampling is simulated in software, systematically and as a Bernoulli check; hardware exporters may add effects such as flow-cache eviction that we do not model.
+For sFlow, which exports sampled packets, the delay between the last packet and the visibility of a record is chosen by the collector rather than by the exporter, so the export delay of Section~\ref{sec:setting:export} becomes a collector parameter, while the loss of evidence from sampling is the same.
+The observer is assumed to see each device's records separately; settings with shared addresses behind NAT are out of scope.
+
+\paragraph{Statistical conclusion validity}
+With 12 to 16 devices, per-device tests have little power.
+We therefore restrict confirmatory claims to one primary comparison, the headline UNSW-IoTraffic test that D-IoT replicates, with a decision threshold fixed by a rule that ignores accuracy; we correct it with Holm's method \cite{holm1979}, report Hodges--Lehmann effects with bootstrap intervals \cite{hodges1963}, and treat all other comparisons as exploratory.
+
+\subsection{Limitations and future work}
+\label{sec:discussion:limits}
+\paragraph{Unknown devices}
+Identification is closed-set, and this matters more for the stopping rules than for fixed windows.
+The class probabilities of the classifier sum to one over the known devices, and the SPRT-style rule stops when the best known device leads the second best by the threshold.
+A device that was not seen in training therefore produces evidence for whichever known devices it resembles most.
+Its decision delay stays bounded, because every episode ends at the cap of 240~min, but the decision is always a known label: the rule either stops early on a confident wrong label or reaches the cap and takes the arg-max, and in both cases the new device is accepted falsely.
+Because random-forest probabilities are often overconfident, early false acceptances are the more likely outcome.
+The same holds for every other rule we compare, because each takes an arg-max at the cap (\ref{app:impl:rules}) and none has a way to abstain on a device it has evidence for.
+Extending the rules to an open set is a direction for future work.
+Possible approaches include a reject option on the per-flow probabilities, such as a threshold on the largest probability or on an energy score; an explicit ``none of the known devices'' hypothesis in the sequential test, so that the SPRT can stop on rejection as well as on acceptance; and an evaluation that holds out one device at a time from training and measures how often and how quickly its episodes are accepted falsely.
+
+\paragraph{Other limitations}
+We have not tested the findings on operator data: production sampled records rarely come with a ground-truth inventory, which is why we use two public captures with known devices; repeating the evaluation on an operator's own records is the natural next step.
+The stopping rules cannot repair a stale model; months after training the benefit of waiting shrinks and the classifier becomes miscalibrated.
+Updating the model with few labels under drift, and running identification on gateway and microcontroller hardware, are the subject of our follow-up work.

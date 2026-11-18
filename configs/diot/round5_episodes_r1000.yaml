@@ -1,0 +1,46 @@
+# Round 5 (R5-1a): adaptive non-SPRT baselines on the Task L 7-day episodes.
+# Everything that defines the Task L universe is read from the final accumulators
+# config; this file only adds the new method grids and the Round 5 output paths.
+# New outputs never touch results/final/* except under results/final/round5/.
+accumulators_config: configs/diot/accumulators.yaml
+
+output_dir: results/final/diot/round5_episodes/r1000
+dump_dir: data/interim/diot/round5
+
+# New adaptive methods.
+first_k:
+  - 2
+  - 3
+  - 5
+first_tau_minutes:
+  - 1
+  - 2
+  - 5
+  - 10
+  - 20
+
+# Saidi-style rule: the main arm of scripts/run_saidi.py (domain+endpoint,
+# drop_shared, signature from the rate-1 training split).
+saidi_fractions:
+  - 0.01
+  - 0.1
+  - 0.5
+saidi_arm:
+  kinds:
+    - domain
+    - endpoint
+  drop_shared: true
+  signature_rate: 1
+
+# Outputs (relative to output_dir) and the per-rate dump prefix.
+outputs:
+  adaptive_csv: adaptive_7day.csv
+  matched_time_csv: matched_time_7day.csv
+  wilcoxon_csv: wilcoxon_7day.csv
+dump_prefix: episodes_7day
+
+# Task L reference CSVs the acceptance check reproduces.
+saidi_adaptive_csv: results/final/diot/saidi/adaptive.csv
+
+# SPRT matched-time interpolation target for the per-device Wilcoxon (minutes).
+matched_time_target_minutes: 30.0

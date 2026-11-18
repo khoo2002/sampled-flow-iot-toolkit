@@ -1,0 +1,4 @@
+estimator,mae_packet
+pred_A_insample,0.03232445081659702
+pred_A_oos,0.038527495298372884
+pred_A_sampled,0.19463233811987724

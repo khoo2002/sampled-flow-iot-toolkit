@@ -1,0 +1,18 @@
+# Round 5 follow-up (owner item 3): sensitivity run with the train/test session guard OFF
+# (boundary_policy: keep). Copy of configs/final/split.yaml with only the noted change.
+train_days:
+- '2016-11-18'
+- '2016-11-19'
+- '2016-11-20'
+- '2016-11-21'
+val_days:
+- '2016-11-22'
+test_days:
+- '2016-11-23'
+- '2016-11-24'
+boundary_policy: keep
+session_gap_s: 120
+random_split:
+  train: 0.5714
+  val: 0.1429
+  test: 0.2857

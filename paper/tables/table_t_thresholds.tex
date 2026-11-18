@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Minutes to reach macro-F1 0.9 / 0.8 (7-day window). Fixed-budget methods: log-time interpolation of the F1(t) curve; adaptive families: monotone envelope over their parameter grid. <= : already reached at the fastest grid point (upper bound); --: not reached by 240 min.}
+\label{tab:table_t_thresholds}
+\begin{tabular}{lllllllll}
+\toprule
+method & T9 1:1 & T9 1:10 & T9 1:100 & T9 1:1000 & T8 1:1 & T8 1:10 & T8 1:100 & T8 1:1000 \\
+\midrule
+SPRT & 12.4 & 19.4 & 20.2 & -- & 12.2 & 18.1 & $\le$ 19.6 & -- \\
+fixed window & 73.1 & 162.4 & 93.3 & -- & 11.4 & 16.5 & 25.7 & -- \\
+Bayes & 73.1 & 162.4 & 78.7 & -- & 11.4 & 16.4 & 24.8 & -- \\
+EWMA & 73.1 & 168.2 & 80.0 & -- & 11.4 & 16.4 & 24.7 & -- \\
+HMM & 73.2 & 165.1 & 78.6 & -- & 11.4 & 16.3 & 24.8 & -- \\
+GRU (budget) & 76.6 & 153.9 & 81.3 & -- & 12.6 & 17.0 & 25.0 & -- \\
+GRU (adaptive) & $\le$ 12.9 & 19.5 & $\le$ 20.3 & -- & $\le$ 12.9 & $\le$ 18.6 & $\le$ 20.3 & -- \\
+first flow & -- & -- & -- & -- & -- & -- & 51.2 & -- \\
+first-k vote & -- & 31.8 & $\le$ 33.6 & -- & $\le$ 18.9 & $\le$ 21.2 & $\le$ 33.6 & -- \\
+first flow + wait & $\le$ 13.1 & 21.3 & $\le$ 20.6 & -- & $\le$ 13.1 & $\le$ 18.9 & $\le$ 20.6 & -- \\
+Saidi-style & -- & $\le$ 23.9 & $\le$ 43.9 & -- & $\le$ 31.6 & $\le$ 23.9 & $\le$ 43.9 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

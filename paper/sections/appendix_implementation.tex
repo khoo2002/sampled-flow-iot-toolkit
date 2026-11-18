@@ -1,0 +1,219 @@
+\section{Implementation details}
+\label{app:implementation}
+
+This appendix records the settings that the main text leaves out, so that the experiments can be reproduced from the released code and configuration.
+Every threshold, grid and date below is read from the configuration files of the final run; a number that depends on a result is taken from the registry.
+
+\subsection{Software and data flow}
+\label{app:impl:software}
+
+\paragraph{Language and dependencies}
+The toolkit is written in Python~3.11.
+Flow records are built with NFStream~6.6.0, the classifiers use scikit-learn~1.9.1 and LightGBM~4.7.0, the recurrent network PyTorch~2.14 (CPU), and the statistics SciPy~1.17.1; data are handled with pandas~3.0, NumPy~2.4 and Apache Parquet (PyArrow~25.0).
+All versions are pinned in a lock file, and every experiment is started from a Makefile target.
+All results were produced on a single laptop CPU under Linux (WSL~2); no GPU is needed.
+
+\paragraph{Input}
+The input is the public packet captures of the two datasets, one file per day, converted to UTC-day captures (\ref{app:impl:diot} describes the D-IoT conversion).
+For every sampling rate, the sampler and NFStream turn each day into a table of flow records in Parquet, one row per exported flow, with the 63 features of \ref{app:impl:features}, the device label and the times at which the flow started, ended and became available to the observer.
+Each experiment is described by a YAML configuration file that fixes the dates, devices, sampling rates, seeds, grids and output paths; the configuration files of the final run are part of the release.
+
+\paragraph{Output}
+Each experiment writes its results as CSV tables, one row per device, sampling rate, seed and setting (window length, budget or threshold), with the metrics of the paper (window and covered F1, coverage, recall, decision time and the coverage forecasts).
+The episode experiments also store one row per episode, with the device, the rule and its parameter, the decision time and the predicted label at the decision and at every fixed budget, so that every curve can be recomputed without running the classifiers again.
+Next to every result table, a provenance file records the command line, the Git commit, the configuration, the seeds and the package versions of the run.
+
+\paragraph{The registry of numbers}
+Every number in the text, tables and captions is a key in a registry file.
+An entry names the result table, a filter that selects exactly one row (for example dataset, rate, seed and method), the column, the aggregation and the rounding.
+A script resolves all entries against the stored results and writes them as LaTeX macros, which the manuscript uses instead of typed numbers; an entry that does not match exactly one row stops the build.
+Figures and tables are generated from the same stored results by their own scripts.
+Running the flow export twice on the same day gives identical flow tables (compared by hash), and the random forest and LightGBM run with fixed seeds on one thread, so a re-run gives the same flow-level predictions.
+
+\subsection{Classifiers and features}
+\label{app:impl:features}
+
+\paragraph{Features}
+Each flow record has 63 features: 60 numeric and 3 categorical.
+The numeric features are the IP version, the source and destination port, the duration, the packet and byte counts (in total and per direction), the duration per direction, and, for the bidirectional flow and each direction, the minimum, mean, standard deviation and maximum of the packet size and of the packet inter-arrival time and the counts of SYN, CWR, ECE, URG, ACK, PSH, RST and FIN flags.
+The categorical features are the transport protocol and the application name and category assigned by the dissector of NFStream (nDPI, 20 dissected packets per flow).
+We never use addresses, MAC addresses, flow and session identifiers, absolute timestamps, the requested server name, the VLAN and tunnel identifiers, TCP sequence and acknowledgement numbers, or the rate-multiplied copies of the counts; a blocklist raises an error if any of them reaches the feature matrix.
+Numeric features are median-imputed and standardised, categorical features are one-hot encoded (categories seen fewer than five times in training form one bucket), and both steps are fitted on the training flows only.
+The ablation without the source port removes one numeric feature (Section~\ref{sec:setting:guard}).
+At most 50\,000 training flows per device are used.
+
+\paragraph{Hyperparameters}
+The random forest has 300 trees, no limit on the depth, a minimum leaf size of one and balanced class weights; every other setting is the scikit-learn default.
+LightGBM has 400 trees, learning rate 0.05, 63 leaves per tree and balanced class weights, in its deterministic mode.
+Both use one thread.
+A device enters the label set if it has at least 20 training flows at \rate{1}; the same label set is used at every sampling rate.
+
+\paragraph{From flows to windows}
+A window is scored by the arg-max of the mean of the class probabilities of the flows assigned to it.
+A device--window pair with no exported flow receives \texttt{none}.
+
+\paragraph{Seeds}
+Sampling and flow export contain no randomness, so the flow records at one rate are identical for every seed.
+A seed changes only the random state of the classifier (and of the recurrent network below).
+The 7-day results use seeds 0 to 4 and the long-horizon and episode results seeds 0 to 2.
+
+\subsection{Sampling and flow export}
+\label{app:impl:sampling}
+
+\paragraph{Systematic sampling}
+The sampler keeps packet $i$ of the merged stream of a day if $i \bmod N = 0$ (offset 0), where $i$ counts the packets of all devices together from 0 at the start of each UTC day.
+The counter is global, not per device: a device's packets are interleaved with those of the other devices, so which of its packets are kept depends on all of them.
+Random sampling keeps packet $i$ if a uniform draw $u_i < 1/N$, with one draw per packet from a generator seeded with the seed 0 and the date.
+
+\paragraph{Equation~1 is an approximation}
+Equation~1 treats the packets of a window as kept independently with probability $1/N$ (a Bernoulli model).
+This is exact for random sampling and an approximation for systematic sampling, where exactly every $N$th packet of the whole stream is kept and the kept packets of one device are not independent.
+The approximation is close here: the shortest window length with 90\,\% measured packet coverage at \rate{100} is \N{impl.unsw.tstar.r100.measured_systematic}~min under systematic and \N{impl.unsw.tstar.r100.measured_bernoulli}~min under random sampling on UNSW-IoTraffic (\N{impl.diot.tstar.r100.measured_systematic} and \N{impl.diot.tstar.r100.measured_bernoulli}~min on D-IoT).
+
+\paragraph{Timeouts}
+The main runs use the fixed NFStream timeouts of 120~s (idle) and 1800~s (active), with one flow-meter thread.
+In the scaled-timeout ablation the timeouts at \rate{N} are $\min(120\,N, 3600)$~s and $\min(1800\,N, 7200)$~s.
+A record is available to the observer at its last packet plus the idle timeout, or when the active timeout expires.
+
+\paragraph{The unsampled reference}
+At \rate{1} the window F1 is \N{c1.window.rf.r1.t10.window_f1} although the coverage is \N{c1.window.rf.r1.t10.coverage}.
+The reference set contains exactly the device--window pairs with a flow at \rate{1}, scored under the same window rule, so every pair is covered by construction and the window F1 equals the covered F1.
+The shortfall from 1 is misclassification of covered windows, and it comes from a few devices with very few windows: macro-F1 weights every device equally, and two of the sixteen devices have F1 well below the rest, WithingsSmartScale (\N{impl.unsw.r1.t10.WithingsSmartScale.n_windows} windows, F1 \N{impl.unsw.r1.t10.WithingsSmartScale.F1}) and NestDropCam (\N{impl.unsw.r1.t10.NestDropCam.n_windows} windows, F1 \N{impl.unsw.r1.t10.NestDropCam.F1}); every other device has an F1 of at least \N{impl.unsw.r1.t10.NetatmoWeatherStation.F1}.
+The 1:1 value is therefore a ceiling set by the classifier and by these rare windows, not by missing evidence.
+
+\subsection{Decision rules}
+\label{app:impl:rules}
+
+\paragraph{Probabilities and the SPRT}
+The rules of Section~\ref{sec:deciding} read the class probabilities $p$ of the random forest after a floor: $\tilde p = (p + \varepsilon)/(1 + K\varepsilon)$ with $\varepsilon = 0.001$ and $K$ the number of classes, so no logarithm is infinite.
+The SPRT sums the natural logarithms $\ln \tilde p$ of the flows exported since the episode start and stops at the first flow after which the best class leads the second best by the threshold $h$ (in nats); the decision is the best class.
+The Bayes accumulator sums the same $\ln \tilde p$ over the flows exported in the window.
+All reported rules use these uncalibrated probabilities; none uses temperature scaling.
+
+\paragraph{Behaviour at the 240-min cap}
+Every episode has a cap of 240~min.
+\emph{Fixed window}: the decision at time $T$ is the arg-max of the mean probability of the flows exported in $[0, T)$, and \texttt{none} if there is none.
+\emph{SPRT}: if the threshold is not reached by the cap, the decision is the arg-max of the accumulated score at the cap and the episode counts as undecided, with time 240~min; \texttt{none} only if no flow was exported.
+\emph{First flow}: the first flow exported before the cap decides; without one the decision is \texttt{none} at the cap.
+\emph{First-$k$}: the vote is taken when the $k$th flow is exported; with fewer than $k$ flows before the cap, it is taken over the flows seen and made at the cap, and \texttt{none} if there is no flow.
+\emph{First flow + $\tau$}: the decision time is the first flow's time plus $\tau$, at most the cap, and the label is the arg-max of the mean probability of the flows exported by then.
+\emph{Saidi-style rule}: the first flow at which a candidate reaches the fraction $f$ decides; otherwise, at the cap, the candidate with the highest overlap decides, and \texttt{none} if no signature item was seen.
+\emph{Recurrent network}: the first minute at which its largest class probability reaches $p$ (after the first flow) decides; otherwise the arg-max at the cap, or \texttt{none} if no flow was seen.
+In this way the SPRT, the Saidi-style rule and the network all take an arg-max at the cap, so no rule is penalised by a cap that another rule escapes.
+
+\paragraph{First-$k$ vote}
+The vote is a majority of the per-flow arg-max classes of the first $k$ flows.
+A tie is broken by the tied class with the highest mean probability over these flows, and a remaining tie by the class that comes first in the alphabetical order of the labels.
+
+\paragraph{Parameter grids}
+Window lengths $T \in \{1, 2, 5, 10, 30, 60\}$~min (coverage curves) and, for the theoretical $T^{*}$, $T \in \{1, 2, 3, 5, 7, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240\}$~min.
+Episode budgets $\{1, 2, 5, 10, 20, 30, 60, 120, 240\}$~min, one episode every 10~min.
+SPRT thresholds $h \in \{0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1, 2, 3, 5, 8, 12, 20\}$; the main setting is $h = 5$.
+First-$k$: $k \in \{2, 3, 5\}$ (the first-flow rule is $k = 1$); first flow + wait: $\tau \in \{0, 1, 2, 5, 10, 20\}$~min.
+Saidi-style rule: $f \in \{0.01, 0.02, 0.05, 0.1, 0.2, \dots, 1\}$.
+Recurrent network: confidence $p \in \{0.5, 0.7, 0.8, 0.9, 0.95, 0.99\}$.
+
+\paragraph{Number of episodes}
+A start (every 10~min) is kept for a device if the cap fits before the end of the test period and the device has a flow exported at \rate{1} before the cap.
+The episode set is therefore the same at every sampling rate.
+The 7-day window has \N{impl.unsw.episodes.7day} episodes per rate and seed on UNSW-IoTraffic and \N{impl.diot.episodes.7day} on D-IoT.
+Table~\ref{tab:episodes-long} gives the long-horizon counts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Episodes per sampling rate and seed in the long-horizon experiments (Section~\ref{sec:months}): devices and episodes for the devices present in each test period and for the devices present in every period (common).}
+\label{tab:episodes-long}
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Per period} & \multicolumn{2}{c}{Common} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Dataset & Period & Devices & Episodes & Devices & Episodes \\
+\midrule
+UNSW-IoTraffic & +0 & \N{impl.unsw.episodes.long.plus0.per_horizon.n_devices} & \N{impl.unsw.episodes.long.plus0.per_horizon.n_episodes} & \N{impl.unsw.episodes.long.plus0.core.n_devices} & \N{impl.unsw.episodes.long.plus0.core.n_episodes} \\
+ & +1~mo & \N{impl.unsw.episodes.long.test_p1.per_horizon.n_devices} & \N{impl.unsw.episodes.long.test_p1.per_horizon.n_episodes} & \N{impl.unsw.episodes.long.test_p1.core.n_devices} & \N{impl.unsw.episodes.long.test_p1.core.n_episodes} \\
+ & +2~mo & \N{impl.unsw.episodes.long.test_p2.per_horizon.n_devices} & \N{impl.unsw.episodes.long.test_p2.per_horizon.n_episodes} & \N{impl.unsw.episodes.long.test_p2.core.n_devices} & \N{impl.unsw.episodes.long.test_p2.core.n_episodes} \\
+ & +4~mo & \N{impl.unsw.episodes.long.test_p4.per_horizon.n_devices} & \N{impl.unsw.episodes.long.test_p4.per_horizon.n_episodes} & \N{impl.unsw.episodes.long.test_p4.core.n_devices} & \N{impl.unsw.episodes.long.test_p4.core.n_episodes} \\
+ & latest & \N{impl.unsw.episodes.long.test_latest.per_horizon.n_devices} & \N{impl.unsw.episodes.long.test_latest.per_horizon.n_episodes} & \N{impl.unsw.episodes.long.test_latest.core.n_devices} & \N{impl.unsw.episodes.long.test_latest.core.n_episodes} \\
+\midrule
+D-IoT & +0 & \N{impl.diot.episodes.long.plus0.per_horizon.n_devices} & \N{impl.diot.episodes.long.plus0.per_horizon.n_episodes} & \N{impl.diot.episodes.long.plus0.core.n_devices} & \N{impl.diot.episodes.long.plus0.core.n_episodes} \\
+ & +1~mo & \N{impl.diot.episodes.long.test_p1.per_horizon.n_devices} & \N{impl.diot.episodes.long.test_p1.per_horizon.n_episodes} & \N{impl.diot.episodes.long.test_p1.core.n_devices} & \N{impl.diot.episodes.long.test_p1.core.n_episodes} \\
+ & +8~mo & \N{impl.diot.episodes.long.test_p8.per_horizon.n_devices} & \N{impl.diot.episodes.long.test_p8.per_horizon.n_episodes} & \N{impl.diot.episodes.long.test_p8.core.n_devices} & \N{impl.diot.episodes.long.test_p8.core.n_episodes} \\
+ & +9~mo & \N{impl.diot.episodes.long.test_p9.per_horizon.n_devices} & \N{impl.diot.episodes.long.test_p9.per_horizon.n_episodes} & \N{impl.diot.episodes.long.test_p9.core.n_devices} & \N{impl.diot.episodes.long.test_p9.core.n_episodes} \\
+ & latest & \N{impl.diot.episodes.long.test_latest.per_horizon.n_devices} & \N{impl.diot.episodes.long.test_latest.per_horizon.n_episodes} & \N{impl.diot.episodes.long.test_latest.core.n_devices} & \N{impl.diot.episodes.long.test_latest.core.n_episodes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpolation and matched time}
+A time-to-accuracy such as $T_{0.9}$, and the accuracy of a rule at the mean decision time of another, is read from the rule's curve by linear interpolation in $\log t$ between the two neighbouring grid points; outside the grid the nearest end value is used and the comparison is marked as clamped.
+The SPRT time to 0.9 is read on the monotone envelope of its curve over the thresholds.
+
+\paragraph{The primary threshold}
+The primary comparison uses, on each dataset, the SPRT threshold whose mean decision time at \rate{100} is closest to 30~min; this is $h = 5$ (\N{primary.unsw.t}~min) on UNSW-IoTraffic and $h = 2$ (\N{primary.diot.t}~min) on D-IoT.
+The rule is set before looking at accuracy.
+
+\subsection{Statistics}
+\label{app:impl:stats}
+
+The paired test is the two-sided Wilcoxon signed-rank test (SciPy 1.17, \texttt{zero\_method=wilcox}, so devices with a zero difference are dropped), applied to per-device recall.
+We use the exact null distribution of the signed-rank statistic (\texttt{method=exact}; 15 non-zero differences on UNSW-IoTraffic and 10 on D-IoT), which gives \N{primary.unsw.p_raw} and \N{primary.diot.p_raw}.
+SciPy's default would have used the normal approximation on UNSW-IoTraffic (\N{primary.unsw.p_scipy_auto}); both lead to the same conclusion.
+The Hodges--Lehmann shift is the median of all Walsh averages $(d_i + d_j)/2$, $i \le j$, of the $n$ paired differences, zeros included.
+Its 95\,\% interval is the percentile interval of 10\,000 bootstrap resamples of the devices (seed 0).
+Holm's method is applied to the two exact $p$-values.
+
+\paragraph{Estimating coverage from sampled counts}
+Section~\ref{sec:theory:fit} estimates the packet count of a window with $s > 0$ kept packets as $\hat n = N s$ and corrects for the windows that are invisible because $s = 0$ with a Horvitz--Thompson estimate.
+A window with $\hat n$ packets has inclusion probability $\pi = 1 - (1 - 1/N)^{\hat n}$, so the number of windows is estimated as $\hat M = \sum_{w:\, s_w > 0} 1/\pi_w$ and the coverage as the number of observed windows divided by $\hat M$.
+
+\subsection{The forecast of the decision time}
+\label{app:impl:forecast}
+
+Section~\ref{sec:deciding:link} forecasts the time to the $k$th exported flow of a device from its training days.
+Let $n_w$ be the packet counts of its training windows of length $t$.
+A window holds at least $k$ kept packets with probability $P_k(t) = \overline{\Pr[\mathrm{Bin}(n_w, 1/N) \ge k]}$, the mean over the training windows ($P_1$ is predictor~A).
+The time $\tau_k$ until the $k$th kept packet then satisfies $\Pr[\tau_k \le t] \approx P_k(t)$, and its mean, capped at $C$, is $E[\min(\tau_k, C)] = \int_0^C (1 - P_k(t))\,dt$, evaluated by the trapezoid rule on the grid of window lengths.
+We assume that every kept packet forms its own flow, so that the $k$th exported flow is the one of the $k$th kept packet; it becomes visible one idle timeout (2~min) later, which gives the forecast $E[\min(\tau_k, 240 - 2)] + 2$ minutes.
+The assumption holds when most flows have one packet, as under heavy sampling (\N{c2.single_packet.r100}\,\% of the training flows at \rate{100}); at lighter sampling a flow often holds several kept packets, the $k$th flow arrives later than the $k$th packet, and the forecast is a lower bound.
+This is one reason why the forecast fails at \rate{10}.
+
+\subsection{Baselines}
+\label{app:impl:baselines}
+
+\paragraph{Saidi-style rule}
+The signature of a device is the union of its items in the training days at \rate{1}.
+An item is a destination endpoint, written as IP address and port, or a DNS name.
+A DNS name is the lower-cased server name of a DNS flow, that is, a flow whose application is DNS or whose destination port is 53, as dissected from the packets that the sampler kept; a name is therefore visible only if one of its packets was sampled.
+Items shared by two or more devices are removed from every signature.
+The score of a candidate is the share of its signature observed in the episode, and the rule declares the candidate with the highest score among those that reach $f$; ties are broken by the larger number of observed items and then alphabetically.
+The rule is evaluated on the episodes of Section~\ref{sec:deciding}, at the time the first candidate reaches $f$ (adaptive) and at the fixed budgets.
+The fraction $f$ was not tuned on separate data: we report $f = 0.01$, which is the value with the highest accuracy at matched time on UNSW-IoTraffic at every rate, so it favours the baseline.
+The ports arm of Section~\ref{sec:deciding:baselines} additionally removes endpoints on ports 53 and 123.
+
+\paragraph{Recurrent network}
+The network reads, for every minute of an episode, a vector of $2K + 3$ numbers: the mean and the maximum of the class probabilities of the flows exported in that minute (zeros if there is none), the logarithm of one plus the number of flows, an empty-minute flag, and the logarithm of one plus the minutes since the last non-empty minute.
+The class probabilities come from an auxiliary random forest trained without the calibration days.
+The model is one GRU layer with 64 hidden units and a linear output layer (fewer than 100\,000 parameters).
+It is trained on the episodes of the calibration days at all four sampling rates together, so that every batch mixes the rates, with the Adam optimiser (learning rate $10^{-3}$, batch size 64) and a cross-entropy loss averaged over the minutes after the first flow.
+The last 25\,\% of the episodes in time form the validation set; training stops after four epochs without improvement of the validation loss, or after 30 epochs, and the best state is restored.
+At test time the rule is applied minute by minute (Appendix~\ref{app:impl:rules}).
+It was run on D-IoT at \rate{100} only.
+
+\subsection{D-IoT preparation}
+\label{app:impl:diot}
+
+\paragraph{Labels and label set}
+The 24 devices of D-IoT belong to 19 models, and the label is the model: two units of one model share a name.
+A model is in the label set if it has at least 20 training flows at \rate{1}, which leaves \N{diot.table1.label_set_7day} models in the 7-day window.
+
+\paragraph{Dates}
+All dates are UTC days.
+7-day window: training 26--29 July 2023, validation 30 July, test 31 July and 1 August.
+Long horizon: training 19 July to 1 August and 9 to 14 August 2023; +0: 15--20 August; +1~mo: 1--5 September 2023; +8~mo: 27 March to 1 April 2024; +9~mo: 16--21 April 2024; latest: 22--27 May 2024.
+The UNSW-IoTraffic long horizon trains on 1--23 November 2016 and tests on 24--30 November (+0), 24--30 December 2016 (+1~mo), 22--28 January 2017 (+2~mo), 22--28 March 2017 (+4~mo) and 7--13 April 2017 (latest).
+
+\paragraph{The daily IP-to-MAC table}
+A D-IoT frame carries only the sender's address, so the receiver is recovered from the IP address.
+For each capture file (one Melbourne day) we count, over the packets sent by the 24 known device addresses, the MAC addresses seen as sender of each source IP address, and keep the most frequent one (addresses 0.0.0.0 and :: are ignored); IP addresses claimed by more than one device are counted and reported.
+The table is built per file and used for the packets of that file, so a device whose address changes between days is handled correctly, and a UTC day that spans two files uses the table of each.
+A packet whose destination IP is in the table gets that device's MAC as destination; otherwise a packet addressed to the capture host gets the host's MAC (the most frequent sender of outgoing frames), a multicast or broadcast destination its group address, and anything else the broadcast address.

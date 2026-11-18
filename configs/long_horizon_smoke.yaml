@@ -1,0 +1,54 @@
+# Smoke test for the Task I long-horizon runner on the 7-day Round 1 data.
+# Same experiment keys as configs/long_horizon.yaml, but:
+#   - flows_dir points at the 7-day flow export (data/interim/flows),
+#   - the days are the light end of the 7-day window,
+#   - an inline "periods" override and an inline "design" override are used so
+#     the run does not depend on the long-horizon design JSON (train_devices,
+#     per-horizon and core device sets all fall back to the flow/label set),
+#   - one seed and two rates keep it fast,
+#   - every output goes under results/smoke/ (created by the runner).
+
+experiment:
+  data_config: configs/data.yaml
+  baseline_config: configs/baseline.yaml
+  design_json: results/long_horizon_design.json   # not read: inline design below
+  flows_dir: data/interim/flows
+  train_days: {start: "2016-11-18", end: "2016-11-20"}
+  plus0_days: {start: "2016-11-21", end: "2016-11-21"}
+  horizons: [smoke_h1, smoke_h2, smoke_h3]
+  periods:
+    smoke_h1: ["2016-11-22"]
+    smoke_h2: ["2016-11-23"]
+    smoke_h3: ["2016-11-24"]
+  # Inline design: null fields fall back to the flows / label set, so no long
+  # design JSON is needed. This is the smoke stand-in for the design JSON.
+  design:
+    train_devices: null   # null -> every device with flows in the training days
+    periods: null         # null -> each horizon is scored on the whole label set
+    core: null            # null -> the whole label set
+  rates: [1, 1000]
+  seeds: [0]
+  models: [random_forest, lightgbm, dns_tfidf]
+  bin_minutes: 10
+  aggregate: mean
+  min_train_flows: 20
+  use_src_port: true
+  timeout_mode: fixed
+  drop_device_to_device: false
+  random_split_at_plus0: true
+  dns_tfidf:
+    analyzer: char_wb
+    ngram_min: 3
+    ngram_max: 5
+    min_df: 2
+    C: 1.0
+    max_iter: 2000
+    class_weight: balanced
+
+experiment_output:
+  summary_csv: results/smoke/long_horizon_summary.csv
+  aut_csv: results/smoke/long_horizon_aut.csv
+  metrics_json: results/smoke/long_horizon_metrics.json
+  report_md: results/smoke/long_horizon_report.md
+  fig_horizon: results/smoke/figures/long_horizon_f1_vs_horizon.png
+  fig_rate: results/smoke/figures/long_horizon_f1_vs_rate.png

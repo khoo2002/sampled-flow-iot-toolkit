@@ -1,0 +1,22 @@
+# D-IoT: Task K decomposition / bootstrap on the 7-day sweep (scripts/sweep_report.py, unchanged).
+predictions_parquet: data/interim/diot/sweep7/window_preds.parquet
+universe_parquet: data/interim/diot/sweep7/universe.parquet
+summary_csv: results/final/diot/sweep7/summary.csv
+per_device_csv: results/final/diot/sweep7/per_device.csv
+report_md: results/final/diot/sweep7/report.md
+figures:
+  f1_vs_T: results/final/diot/sweep7/sweep_f1_vs_T.png
+  decomposition: results/final/diot/sweep7/sweep_decomposition.png
+  heatmap: results/final/diot/sweep7/sweep_heatmap.png
+bootstrap:
+  n_resamples: 1000
+  seed: 0
+main_model: random_forest
+main_bin: 10
+main_horizon: 7day
+figure_horizons:
+- 7day
+decomposition_rates:
+- 10
+- 100
+- 1000

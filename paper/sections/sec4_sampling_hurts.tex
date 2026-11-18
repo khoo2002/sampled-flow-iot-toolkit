@@ -1,0 +1,104 @@
+\section{Why sampling hurts identification}
+\label{sec:sampling}
+
+This section asks where the accuracy lost under sampling goes.
+We first separate windows that receive no evidence from windows that are misclassified, and then examine the effect of the sampling rate used in training.
+
+\subsection{Most of the loss is missing evidence}
+\label{sec:sampling:gap}
+
+Figure~\ref{fig:f1cov} shows window F1 and coverage as functions of the window length $T$.
+At \rate{1} the window F1 is high even for 1-minute windows; with 10-minute windows it is \N{c1.window.rf.r1.t10.window_f1} at a coverage of \N{c1.window.rf.r1.t10.coverage}, which is the ceiling of the classifier on the windows that have flows, set by two devices with very few windows (\ref{app:impl:sampling}).
+At \rate{100} and \rate{1000} it is much lower and rises only slowly with $T$.
+The two panels have the same shape: window F1 follows coverage.
+
+\paragraph{Choice of the reporting window}
+We quote numbers at $T = 10$~min.
+This choice is a reporting convention, not an operational standard, and it does not drive the conclusions: Figure~\ref{fig:decomp} (and Figure~\ref{fig:diot-decomp} for D-IoT) shows the same split of the gap at 1, 10 and 60~min.
+We use 10~min because it is the shortest window length on our grid at which light sampling still sees most devices: at \rate{10} the coverage is \N{impl.unsw.r10.t10.coverage} on UNSW-IoTraffic and \N{impl.diot.r10.t10.coverage} on D-IoT, against \N{impl.unsw.r10.t5.coverage} and \N{impl.diot.r10.t5.coverage} at 5~min.
+The losses at \rate{100} and \rate{1000} are therefore caused by the heavier sampling and not by a window that is too short for any sampled observer.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1b_f1_coverage_vs_T_7day.pdf}
+\caption{(a)~Window F1 and (b)~coverage against window length, UNSW-IoTraffic 7-day window.
+Random forest, five seeds, export rule, 95\,\% bootstrap intervals over devices.}
+\label{fig:f1cov}
+\end{figure}
+
+To quantify this, we define the \emph{gap} as the window F1 at \rate{1} minus the window F1 at \rate{N} and split it into two parts.
+The \emph{empty-window loss} is the F1 lost because windows receive no flow; the \emph{misclassification loss} is the F1 lost because covered windows are labelled wrongly.
+Because the two parts interact, the split depends on the order in which they are removed.
+In our main split (order~B) we keep the \rate{1} predictions and mask the windows that are empty at \rate{N}; the F1 lost by masking is the empty-window loss, measured with the classifier held fixed, and the remainder of the gap is the misclassification loss.
+The alternative order (order~A) fills the empty windows with the \rate{1} predictions first and removes the remaining misclassification second; it attributes a slightly larger share to empty windows (\N{orderA.unsw.r100.loss_empty_A} against \N{orderA.unsw.r100.loss_empty_B} at \rate{100} on UNSW-IoTraffic, \N{orderA.diot.r100.loss_empty_A} against \N{orderA.diot.r100.loss_empty_B} on D-IoT), so order~B is the conservative choice (\ref{app:robustness}).
+
+At \rate{100} and $T = 10$~min the gap is \N{round5.c1.7day.rf.r100.t10.gap} (95\,\% interval \N{round5.c1.7day.rf.r100.t10.gap_lo}--\N{round5.c1.7day.rf.r100.t10.gap_hi}).
+Of this, \N{round5.c1.7day.rf.r100.t10.loss_empty} is empty-window loss and only \N{round5.c1.7day.rf.r100.t10.loss_misclass} is misclassification loss (the two sum to the gap up to $\pm 0.001$ rounding).
+Although only \N{round5.c1.7day.rf.r100.t10.coverage} of the windows are covered, the covered windows are classified well (covered F1 \N{round5.c1.7day.rf.r100.t10.covered_f1}).
+At \rate{1000} the gap grows to \N{round5.c1.7day.rf.r1000.t10.gap}, of which \N{round5.c1.7day.rf.r1000.t10.loss_empty} is empty-window loss; only at this rate does misclassification become substantial (covered F1 \N{round5.c1.7day.rf.r1000.t10.covered_f1}).
+Figure~\ref{fig:decomp} shows that the same split holds for 1-, 10- and 60-minute windows.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2b_decomposition_7day.pdf}
+\caption{Gap to \rate{1} split into empty-window loss and misclassification loss (order~B), UNSW-IoTraffic 7-day window,
+(a)--(c)~$T = 1, 10, 60$~min. Error bars are 95\,\% bootstrap intervals of the gap.}
+\label{fig:decomp}
+\end{figure}
+
+\paragraph{Replication on D-IoT}
+\label{sec:sampling:replication}
+D-IoT shows the same pattern (Table~\ref{tab:gap}).
+At \rate{100} and $T = 10$~min the gap is \N{diot.c1.7day.rf.r100.t10.gap}, of which \N{diot.c1.7day.rf.r100.t10.loss_empty} is empty-window loss, and coverage is \N{diot.c1.7day.rf.r100.t10.coverage}.
+Because D-IoT has two test days and twelve devices, its intervals are wide, but the dominance of empty windows holds at every rate.
+
+\begin{table}[!htbp]
+\centering
+\caption{Gap to \rate{1} and its empty-window part (order~B), random forest, $T = 10$~min, 7-day window.}
+\label{tab:gap}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{UNSW-IoTraffic} & \multicolumn{2}{c}{D-IoT}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+rate & gap & empty-window & gap & empty-window\\
+\midrule
+\rate{10} & \N{round5.c1.7day.rf.r10.t10.gap} & \N{round5.c1.7day.rf.r10.t10.loss_empty} & \N{diot.c1.7day.rf.r10.t10.gap} & \N{diot.c1.7day.rf.r10.t10.loss_empty} \\
+\rate{100} & \N{round5.c1.7day.rf.r100.t10.gap} & \N{round5.c1.7day.rf.r100.t10.loss_empty} & \N{diot.c1.7day.rf.r100.t10.gap} & \N{diot.c1.7day.rf.r100.t10.loss_empty}\\
+\rate{1000} & \N{round5.c1.7day.rf.r1000.t10.gap} & \N{round5.c1.7day.rf.r1000.t10.loss_empty} & \N{diot.c1.7day.rf.r1000.t10.gap} & \N{diot.c1.7day.rf.r1000.t10.loss_empty}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training at the wrong sampling rate}
+\label{sec:sampling:mismatch}
+
+The previous result assumes that the classifier is trained at the deployment rate.
+Many published evaluations instead train on unsampled traffic and test on sampled traffic \cite{maali2025}.
+Sampling changes what a flow looks like: it splits flows into short fragments, so that at \rate{100} \N{c2.single_packet.r100}\,\% of the training flows contain a single packet, against \N{c2.single_packet.r10}\,\% at \rate{10} and \N{c2.single_packet.r1}\,\% at \rate{1}.
+A classifier trained on unsampled flows therefore meets an input distribution it has never seen.
+
+Figure~\ref{fig:trainrate} compares the two training choices.
+At \rate{100} and $T = 10$~min the window F1 is \N{c2.r100.t10.window_f1.same} when the classifier is trained at the test rate and \N{c2.r100.t10.window_f1.train1} when it is trained on \rate{1}; at \rate{10} the values are \N{c2.r10.t10.window_f1.same} and \N{c2.r10.t10.window_f1.train1}.
+The collapse is visible in covered F1 as well, so it is a misclassification effect on top of the empty windows.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_train_rate.pdf}
+\caption{(a)~Window F1 and (b)~covered F1 when the classifier is trained at the test rate or on \rate{1}.
+UNSW-IoTraffic 7-day window, random forest, $T = 10$~min.
+Covered F1 is not monotone in the rate because of a selection effect: at a higher $N$ only the busier windows remain covered, and these differ from the windows covered at a lower $N$.}
+\label{fig:trainrate}
+\end{figure}
+
+Training at the deployment rate is not a new remedy: Carela-Espa{\~n}ol et al.\ proposed it for per-flow application classification and raised accuracy from \N{lit.carela.acc_mismatch}\,\% to \N{lit.carela.acc_retrained}\,\% at $p = 0.01$ \cite{carelaespanol2011}.
+Our results confirm the remedy for device identification scored per window and show how large the collapse is without it.
+They also show its limit: retraining repairs misclassification, but it cannot recover the empty windows of Section~\ref{sec:sampling:gap}, which remain the dominant loss.
+
+\paragraph{Replication on D-IoT}
+The collapse repeats on D-IoT: at \rate{100} the window F1 is \N{diot.c2.rf.r100.t10.window_f1_same} with same-rate training and \N{diot.c2.rf.r100.t10.window_f1_train1} with training on \rate{1}, and at \rate{10} it is \N{diot.c2.rf.r10.t10.window_f1_same} against \N{diot.c2.rf.r10.t10.window_f1_train1}.
+Single-packet flows are already common at \rate{1} on D-IoT (\N{diot.c2.single_packet.r1}\,\%, against \N{c2.single_packet.r1}\,\% on UNSW-IoTraffic) and remain so at \rate{10} (\N{diot.c2.single_packet.r10}\,\%), where the share is lower than at \rate{1} because most one-packet flows, such as broadcasts, are not sampled at all; at \rate{100} they dominate on both datasets (\N{diot.c2.single_packet.r100}\,\% on D-IoT).
+
+\paragraph{Summary}
+Under heavy sampling, a correctly trained classifier still loses most of its accuracy because many windows receive no evidence at all.
+The question is therefore not how to classify the evidence better, but how long an observer must wait for it.
+Section~\ref{sec:theory} answers this question with a simple model.

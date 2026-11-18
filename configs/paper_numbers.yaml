@@ -1,0 +1,15 @@
+# F2a: the paper numbers registry (see PAPER1_PLAN.md section 3 and PLAN_ROUND4.md F2).
+#
+# scripts/paper_numbers.py reads the spec (every number the paper quotes) and
+# resolves each entry against the results root, then writes out_json.  All paths
+# are relative to the repository root, or absolute.
+#
+#   spec         the registry itself (paper/numbers.yaml)
+#   results_root the results to read (results/final for the paper)
+#   flows_root   the interim root for the 7-day TRAIN flow parquet files; the
+#                flows live under <flows_root>/flows/rate<N>/<day>.parquet
+#   out_json     the resolved registry (value + source + rounding per key)
+spec: paper/numbers.yaml
+results_root: results/final
+flows_root: data/interim/final
+out_json: results/final/paper_numbers.json

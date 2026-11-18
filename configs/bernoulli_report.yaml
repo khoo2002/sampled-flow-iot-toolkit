@@ -1,0 +1,17 @@
+# F3: systematic vs Bernoulli (random) 1-in-N sampling sensitivity (7-day data).
+#
+# The two roots hold the SAME file names (both written by export_flows,
+# run_windows (export rule), coverage_fit and run_accumulators).  The systematic
+# root is the final deterministic run; the Bernoulli root is its random 1-in-N
+# twin.  See scripts/bernoulli_report.py and PLAN_ROUND4.md (F3).
+#
+# Every path is relative to the repository root.  Like configs/diff_vs_dev.yaml,
+# a missing file becomes a "pending" row instead of an error, so the report can
+# be built while the runs are still in progress.
+systematic_root: results/final
+bernoulli_root: results/final/bernoulli
+
+output:
+  report_md: results/final/bernoulli_report.md
+  summary_csv: results/final/bernoulli_summary.csv
+  figure: results/final/figures/bernoulli_f1_vs_rate.png

@@ -1,0 +1,49 @@
+# Device x time-window evaluation (Task F).
+# Reuses the baseline config for rates, seeds, models, label set, cap and
+# categorical features, and only adds the windowing parameters.
+
+baseline_config: configs/baseline.yaml
+
+# Window lengths in minutes, and which one the report treats as the main table.
+bin_minutes: [1, 10, 60]
+default_bin_minutes: 10
+
+# How flow-level probabilities become one window label: "mean" or "vote".
+aggregate: mean
+
+# Flow-to-window rule (Round 3 Phase 1): start | export | span.
+# "export" is the new main rule -- a window is covered when a flow record is
+# EXPORTED in it, which is what a collector sees.  "start" keeps reproducing
+# Round 2; non-start runs get the rule appended to their output file names.
+#
+# The `--final` CLI flag pins n_jobs=1 for every model (and `deterministic:
+# true` for LightGBM) and appends `_final` to every output name, so the final,
+# reproducible run never overwrites the parallel development files.
+window_rule: export
+
+# false = drop src_port from the features (the Round 2 ablation).
+use_src_port: true
+
+# Input read by the window report: the Task D baseline summary (produced by
+# configs/baseline.yaml).  Config-driven so the final mirror can redirect it
+# under results/final/.
+baseline_summary_csv: results/baseline_summary.csv
+
+# Task H ablation: "fixed" uses the configs/data.yaml timeouts as they are;
+# "scaled" loads the flows exported to <flows out_dir> + scaled_out_suffix,
+# where the timeouts grow with the sampling rate.
+timeout_mode: fixed
+
+# Task M-a: training split for every rate.  "same" (default) trains each rate on
+# its own training split (today's behaviour); "1" trains every rate's model on
+# the RATE-1 training split and tests on that rate's test data.  "1" appends
+# train1 to the output names, e.g. window_summary_train1_export.csv.  The CLI
+# flag --train-rate overrides this key.
+train_rate: same
+
+output:
+  summary_csv: results/window_summary.csv
+  metrics_json: results/window_metrics.json
+  figure: results/figures/window_f1_vs_rate.png
+  report_md: results/window_report.md
+

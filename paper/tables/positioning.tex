@@ -1,0 +1,23 @@
+% source: PAPER1_PLAN.md; results/README.md; scripts/run_saidi.py; src/iotdrift/eval/saidi.py; src/iotdrift/models/dns_tfidf.py; src/iotdrift/eval/aut.py; configs/data.yaml
+% Rows: this paper and every related work named in PAPER1_PLAN.md section 3.  Only cells the repository states are filled; every other cell is "?" -- see
+% positioning_open_questions.md for exactly one question per "?" cell.
+\begin{tabular}{lllllllll}
+\toprule
+paper & input & sampled? & train/test rate & window eval & adaptive & drift & dataset(s) & code \\
+\midrule
+This paper & packets; flows (NFStream); 1-in-N sampled flows & yes & same rate; 1:1-train / sampled-test mismatch studied & yes & yes (capped SPRT) & yes (+0..+4 months and latest) & UNSW-IoTraffic & yes (this repository) \\
+Sivanathan et al. (?, ?) & ? & ? & ? & ? & ? & ? & UNSW-IoTraffic (dataset descriptor co-author, configs/data.yaml) & ? \\
+IoTDevID (?, ?) & ? & ? & ? & ? & ? & ? & ? & ? \\
+GeMID (?, ?) & ? & ? & ? & ? & ? & ? & ? & ? \\
+Maali et al., NDSS 2025 & ? & ? & ? & ? & ? & ? & ? & ? \\
+DRID (?, ?) & ? & ? & ? & ? & ? & ? & ? & ? \\
+Carela-Español et al. (?, ?) & ? & yes & ? & ? & ? & ? & ? & ? \\
+Saidi et al., IMC 2020 & ? & yes & ? & ? & ? & ? & ? & ? \\
+Pashamokhtari et al. (?, ?) & ? & yes & ? & ? & ? & ? & ? & ? \\
+Azizi et al. (?, ?) & ? & ? & ? & ? & ? & yes & ? & ? \\
+TESSERACT (?, ?) & ? & ? & ? & ? & ? & yes & ? & ? \\
+Wald (SPRT) (?, ?) & ? & ? & ? & ? & yes (sequential probability ratio test) & ? & ? & ? \\
+CUMAD (?, ?) & ? & ? & ? & ? & yes & ? & ? & ? \\
+Ciechonski (?, 2026) & ? & ? & ? & ? & ? & ? & ? & ? \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,188 @@
+{
+  "rules": {
+    "start": {
+      "mae_A_flow": 0.060771444935225294,
+      "mae_A_packet": 0.0266204888331757,
+      "mae_A_flow_ge20": 0.040263052170600444,
+      "mae_A_packet_ge20": 0.018620668009552678,
+      "n_devices_ge20": 9,
+      "zero_windows": {
+        "1": 0,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "30": 0,
+        "60": 0
+      },
+      "per_device_A_flow": {
+        "EchoDot4": 0.040091649071910956,
+        "EchoShow8": 0.013933511641947678,
+        "HPEnvyPrinter": 0.014594575629881328,
+        "NetatmoIndoorCamera": 0.023394116590934794,
+        "NetatmoWeatherStation": 0.2831416936365014,
+        "PerfkMotionSensor": 0.04045087134684354,
+        "PixStarPhotoFrame": 0.02874668490712781,
+        "RingDoorbell": 0.10362219724599075,
+        "SamsungPanTiltCamera": 0.08517694853044877,
+        "SamsungSmartMonitorM80B": 0.04329730470395478,
+        "TapoPanTiltCamera": 0.021622252315072747,
+        "TopersunSmartPlug": 0.031185533602089102
+      }
+    },
+    "export": {
+      "mae_A_flow": 0.09225511771062803,
+      "mae_A_packet": 0.02479081363673595,
+      "mae_A_flow_ge20": 0.04802194120150833,
+      "mae_A_packet_ge20": 0.01625620923958083,
+      "n_devices_ge20": 9,
+      "zero_windows": {
+        "1": 32,
+        "2": 19,
+        "5": 12,
+        "10": 6,
+        "30": 6,
+        "60": 6
+      },
+      "per_device_A_flow": {
+        "EchoDot4": 0.03196414576184249,
+        "EchoShow8": 0.01661563568082595,
+        "HPEnvyPrinter": 0.017121356672459054,
+        "NetatmoIndoorCamera": 0.04330771188471996,
+        "NetatmoWeatherStation": 0.281971074695552,
+        "PerfkMotionSensor": 0.1697750286845846,
+        "PixStarPhotoFrame": 0.07054941772538569,
+        "RingDoorbell": 0.09996567935807886,
+        "SamsungPanTiltCamera": 0.08409809760054829,
+        "SamsungSmartMonitorM80B": 0.22311783833382476,
+        "TapoPanTiltCamera": 0.029225241000008735,
+        "TopersunSmartPlug": 0.039350185129705964
+      }
+    },
+    "span": {
+      "mae_A_flow": 0.05588005934362811,
+      "mae_A_packet": 0.02605376340071464,
+      "mae_A_flow_ge20": 0.037189949112306525,
+      "mae_A_packet_ge20": 0.020843365912497636,
+      "n_devices_ge20": 10,
+      "zero_windows": {
+        "1": 0,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "30": 0,
+        "60": 0
+      },
+      "per_device_A_flow": {
+        "EchoDot4": 0.038982412698008284,
+        "EchoShow8": 0.006446053944738285,
+        "HPEnvyPrinter": 0.014633155876794904,
+        "NetatmoIndoorCamera": 0.016847138200407903,
+        "NetatmoWeatherStation": 0.25536391629651717,
+        "PerfkMotionSensor": 0.04118440306609619,
+        "PixStarPhotoFrame": 0.03681330992678064,
+        "RingDoorbell": 0.10362934357364824,
+        "SamsungPanTiltCamera": 0.05174018692929074,
+        "SamsungSmartMonitorM80B": 0.04329730470395478,
+        "TapoPanTiltCamera": 0.020371005552286714,
+        "TopersunSmartPlug": 0.04125248135501338
+      }
+    }
+  },
+  "shifted_export": {
+    "idle_s": 120,
+    "overall": {
+      "A_flow": 0.09225511771062803,
+      "A_shift_flow": 0.11828794726188517
+    },
+    "by_T": {
+      "1": {
+        "A_flow": 0.18676525665466767,
+        "A_shift_flow": 0.19033189349338403
+      },
+      "2": {
+        "A_flow": 0.13614871128129302,
+        "A_shift_flow": 0.16788940381935702
+      },
+      "5": {
+        "A_flow": 0.08109662019337528,
+        "A_shift_flow": 0.11359246366628953
+      },
+      "10": {
+        "A_flow": 0.06166712393546297,
+        "A_shift_flow": 0.09121771358151337
+      },
+      "30": {
+        "A_flow": 0.0486048609420359,
+        "A_shift_flow": 0.07746158726015634
+      },
+      "60": {
+        "A_flow": 0.03924813325693332,
+        "A_shift_flow": 0.06923462175061085
+      }
+    },
+    "by_N": {
+      "10": {
+        "A_flow": 0.10835106110416096,
+        "A_shift_flow": 0.14705893408923043
+      },
+      "100": {
+        "A_flow": 0.10949736957002061,
+        "A_shift_flow": 0.1440220809598095
+      },
+      "1000": {
+        "A_flow": 0.05891692245770251,
+        "A_shift_flow": 0.06378282673661559
+      }
+    },
+    "per_device": {
+      "EchoDot4": {
+        "A_flow": 0.03196414576184249,
+        "A_shift_flow": 0.0389808144174236
+      },
+      "EchoShow8": {
+        "A_flow": 0.01661563568082595,
+        "A_shift_flow": 0.017134867305198687
+      },
+      "HPEnvyPrinter": {
+        "A_flow": 0.017121356672459054,
+        "A_shift_flow": 0.017164818228587786
+      },
+      "NetatmoIndoorCamera": {
+        "A_flow": 0.04330771188471996,
+        "A_shift_flow": 0.03431868545315696
+      },
+      "NetatmoWeatherStation": {
+        "A_flow": 0.281971074695552,
+        "A_shift_flow": 0.2802899367087811
+      },
+      "PerfkMotionSensor": {
+        "A_flow": 0.1697750286845846,
+        "A_shift_flow": 0.21273762326496123
+      },
+      "PixStarPhotoFrame": {
+        "A_flow": 0.07054941772538569,
+        "A_shift_flow": 0.07376517418484983
+      },
+      "RingDoorbell": {
+        "A_flow": 0.09996567935807886,
+        "A_shift_flow": 0.10123856876455356
+      },
+      "SamsungPanTiltCamera": {
+        "A_flow": 0.08409809760054829,
+        "A_shift_flow": 0.07692341446752529
+      },
+      "SamsungSmartMonitorM80B": {
+        "A_flow": 0.22311783833382476,
+        "A_shift_flow": 0.4994028293070035
+      },
+      "TapoPanTiltCamera": {
+        "A_flow": 0.029225241000008735,
+        "A_shift_flow": 0.02824568898683561
+      },
+      "TopersunSmartPlug": {
+        "A_flow": 0.039350185129705964,
+        "A_shift_flow": 0.03925294605374488
+      }
+    }
+  }
+}

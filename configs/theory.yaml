@@ -1,0 +1,50 @@
+# Coverage theory fit (Task P0-1).  Config-driven, no model training.
+#
+# The packet table is one scan of the merged day files (same reader as the
+# systematic sampler), so idx % N reproduces Round 2's sampled packet set.
+# Everything else is derived from that table and from the 1:1 flow parquet
+# files; no NFStream re-export and no model fit happens here.
+
+# Where the label set, the day list, the rates and the split rules come from.
+data_config: configs/data.yaml
+split_config: configs/split.yaml
+baseline_config: configs/baseline.yaml   # only reused for the label_set rule
+
+# Sampling rates to fit (1:1 is trivially covered and is excluded).
+rates: [10, 100, 1000]
+
+# Window widths for the coverage table, in minutes.
+bin_minutes: [1, 2, 5, 10, 30, 60]
+
+# Flow-to-window rule(s) to re-test (Round 3 Phase 1).  Packets do not change
+# with the rule, but the 1:1 universe and the measured flow coverage do, so both
+# are rebuilt per rule.  "start" keeps the Round 2 reproduction assert and the
+# current output files; "export"/"span" write coverage_fit_<rule>.csv.
+window_rule: [start, export, span]
+
+# Fine grid for the T* (target-coverage) search, in minutes.
+tstar_grid_minutes: [1, 2, 3, 5, 7, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240]
+tstar_target: 0.9
+
+# Seed for the i.i.d. Bernoulli(1/N) comparison mask (one draw per packet).
+bernoulli_seed: 0
+
+# Post-hoc export-rule diagnostic: an idle-expired flow is exported this many
+# seconds after its last packet, so the export window at bin b is fed by packets
+# in [w_start - idle, w_end - idle).  This is the rate-1 fixed idle timeout.
+export_shift_idle_s: 120
+
+# The cached packet table (rebuild with --force).
+packets_parquet: data/interim/packets/packets.parquet
+
+output:
+  coverage_csv: results/theory/coverage_fit.csv
+  coverage_all_days_csv: results/theory/coverage_fit_all_days.csv
+  tstar_csv: results/theory/tstar.csv
+  report_md: results/theory/coverage_fit.md
+  coverage_figure: results/figures/coverage_fit.png
+  tstar_figure: results/figures/tstar.png
+  # Machine-readable summary of the per-rule P0-1 re-test and the shifted
+  # export diagnostic, read by scripts/rules_report.py (Task J-c).
+  rules_json: results/theory/coverage_rules.json
+

@@ -1,0 +1,14 @@
+% source: results/final/ablation_summary.csv; results/final/ablation_summary_long.csv
+% RF, T = 10 min, rates 1:10 / 1:100; F1 is the main window macro-F1, each delta is the variant minus main (3 decimals).  The long-horizon rows are the per_horizon device set at +0 and latest.
+\begin{tabular}{llrrrr}
+\toprule
+setting & rate & F1 & no src port & scaled timeouts & d2d dropped \\
+\midrule
+7-day & 1:10 & 0.850 & $-$0.005 & $-$0.237 & $-$0.016 \\
+7-day & 1:100 & 0.719 & $-$0.011 & $-$0.313 & $-$0.051 \\
+long +0 & 1:10 & 0.920 & 0.003 & $-$0.298 & $-$0.002 \\
+long +0 & 1:100 & 0.770 & 0.000 & $-$0.336 & $-$0.030 \\
+long latest & 1:10 & 0.802 & $-$0.028 & $-$0.338 & $-$0.006 \\
+long latest & 1:100 & 0.670 & $-$0.019 & $-$0.447 & $-$0.001 \\
+\bottomrule
+\end{tabular}

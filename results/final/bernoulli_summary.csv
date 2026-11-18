@@ -1,0 +1,116 @@
+section,key,description,unit,systematic,bernoulli,delta,flag
+window,window/random_forest/1/1/window_macro_f1_mean,"RF 1:1, T = 1 min, window macro-F1",f1,0.805,0.805,+0.000,
+window,window/random_forest/1/1/coverage,"RF 1:1, T = 1 min, coverage",share,1.000,1.000,+0.000,
+window,window/random_forest/1/1/covered_macro_f1_mean,"RF 1:1, T = 1 min, covered-window macro-F1",f1,0.805,0.805,+0.000,
+window,window/random_forest/1/10/window_macro_f1_mean,"RF 1:1, T = 10 min, window macro-F1",f1,0.971,0.971,+0.000,
+window,window/random_forest/1/10/coverage,"RF 1:1, T = 10 min, coverage",share,1.000,1.000,+0.000,
+window,window/random_forest/1/10/covered_macro_f1_mean,"RF 1:1, T = 10 min, covered-window macro-F1",f1,0.971,0.971,+0.000,
+window,window/random_forest/1/60/window_macro_f1_mean,"RF 1:1, T = 60 min, window macro-F1",f1,0.994,0.994,+0.000,
+window,window/random_forest/1/60/coverage,"RF 1:1, T = 60 min, coverage",share,1.000,1.000,+0.000,
+window,window/random_forest/1/60/covered_macro_f1_mean,"RF 1:1, T = 60 min, covered-window macro-F1",f1,0.994,0.994,+0.000,
+window,window/random_forest/10/1/window_macro_f1_mean,"RF 1:10, T = 1 min, window macro-F1",f1,0.608,0.633,+0.025,FLAG
+window,window/random_forest/10/1/coverage,"RF 1:10, T = 1 min, coverage",share,0.641,0.625,-0.016,FLAG
+window,window/random_forest/10/1/covered_macro_f1_mean,"RF 1:10, T = 1 min, covered-window macro-F1",f1,0.798,0.853,+0.055,FLAG
+window,window/random_forest/10/10/window_macro_f1_mean,"RF 1:10, T = 10 min, window macro-F1",f1,0.850,0.890,+0.041,FLAG
+window,window/random_forest/10/10/coverage,"RF 1:10, T = 10 min, coverage",share,0.939,0.936,-0.003,
+window,window/random_forest/10/10/covered_macro_f1_mean,"RF 1:10, T = 10 min, covered-window macro-F1",f1,0.892,0.949,+0.057,FLAG
+window,window/random_forest/10/60/window_macro_f1_mean,"RF 1:10, T = 60 min, window macro-F1",f1,0.913,0.944,+0.031,FLAG
+window,window/random_forest/10/60/coverage,"RF 1:10, T = 60 min, coverage",share,0.983,0.988,+0.005,
+window,window/random_forest/10/60/covered_macro_f1_mean,"RF 1:10, T = 60 min, covered-window macro-F1",f1,0.923,0.964,+0.041,FLAG
+window,window/random_forest/100/1/window_macro_f1_mean,"RF 1:100, T = 1 min, window macro-F1",f1,0.312,0.284,-0.028,FLAG
+window,window/random_forest/100/1/coverage,"RF 1:100, T = 1 min, coverage",share,0.243,0.222,-0.021,FLAG
+window,window/random_forest/100/1/covered_macro_f1_mean,"RF 1:100, T = 1 min, covered-window macro-F1",f1,0.792,0.774,-0.018,FLAG
+window,window/random_forest/100/10/window_macro_f1_mean,"RF 1:100, T = 10 min, window macro-F1",f1,0.719,0.723,+0.004,
+window,window/random_forest/100/10/coverage,"RF 1:100, T = 10 min, coverage",share,0.677,0.678,+0.001,
+window,window/random_forest/100/10/covered_macro_f1_mean,"RF 1:100, T = 10 min, covered-window macro-F1",f1,0.938,0.938,+0.000,
+window,window/random_forest/100/60/window_macro_f1_mean,"RF 1:100, T = 60 min, window macro-F1",f1,0.916,0.932,+0.016,FLAG
+window,window/random_forest/100/60/coverage,"RF 1:100, T = 60 min, coverage",share,0.925,0.932,+0.008,
+window,window/random_forest/100/60/covered_macro_f1_mean,"RF 1:100, T = 60 min, covered-window macro-F1",f1,0.973,0.996,+0.023,FLAG
+window,window/random_forest/1000/1/window_macro_f1_mean,"RF 1:1000, T = 1 min, window macro-F1",f1,0.041,0.034,-0.008,
+window,window/random_forest/1000/1/coverage,"RF 1:1000, T = 1 min, coverage",share,0.031,0.031,-0.001,
+window,window/random_forest/1000/1/covered_macro_f1_mean,"RF 1:1000, T = 1 min, covered-window macro-F1",f1,0.619,0.613,-0.005,
+window,window/random_forest/1000/10/window_macro_f1_mean,"RF 1:1000, T = 10 min, window macro-F1",f1,0.243,0.235,-0.008,
+window,window/random_forest/1000/10/coverage,"RF 1:1000, T = 10 min, coverage",share,0.175,0.171,-0.005,
+window,window/random_forest/1000/10/covered_macro_f1_mean,"RF 1:1000, T = 10 min, covered-window macro-F1",f1,0.716,0.717,+0.000,
+window,window/random_forest/1000/60/window_macro_f1_mean,"RF 1:1000, T = 60 min, window macro-F1",f1,0.545,0.570,+0.025,FLAG
+window,window/random_forest/1000/60/coverage,"RF 1:1000, T = 60 min, coverage",share,0.579,0.571,-0.008,
+window,window/random_forest/1000/60/covered_macro_f1_mean,"RF 1:1000, T = 60 min, covered-window macro-F1",f1,0.761,0.808,+0.047,FLAG
+window,window/lightgbm/1/1/window_macro_f1_mean,"LightGBM 1:1, T = 1 min, window macro-F1",f1,0.800,0.800,+0.000,
+window,window/lightgbm/1/1/coverage,"LightGBM 1:1, T = 1 min, coverage",share,1.000,1.000,+0.000,
+window,window/lightgbm/1/1/covered_macro_f1_mean,"LightGBM 1:1, T = 1 min, covered-window macro-F1",f1,0.800,0.800,+0.000,
+window,window/lightgbm/1/10/window_macro_f1_mean,"LightGBM 1:1, T = 10 min, window macro-F1",f1,0.970,0.970,+0.000,
+window,window/lightgbm/1/10/coverage,"LightGBM 1:1, T = 10 min, coverage",share,1.000,1.000,+0.000,
+window,window/lightgbm/1/10/covered_macro_f1_mean,"LightGBM 1:1, T = 10 min, covered-window macro-F1",f1,0.970,0.970,+0.000,
+window,window/lightgbm/1/60/window_macro_f1_mean,"LightGBM 1:1, T = 60 min, window macro-F1",f1,0.994,0.994,+0.000,
+window,window/lightgbm/1/60/coverage,"LightGBM 1:1, T = 60 min, coverage",share,1.000,1.000,+0.000,
+window,window/lightgbm/1/60/covered_macro_f1_mean,"LightGBM 1:1, T = 60 min, covered-window macro-F1",f1,0.994,0.994,+0.000,
+window,window/lightgbm/10/1/window_macro_f1_mean,"LightGBM 1:10, T = 1 min, window macro-F1",f1,0.598,0.604,+0.006,
+window,window/lightgbm/10/1/coverage,"LightGBM 1:10, T = 1 min, coverage",share,0.641,0.625,-0.016,FLAG
+window,window/lightgbm/10/1/covered_macro_f1_mean,"LightGBM 1:10, T = 1 min, covered-window macro-F1",f1,0.784,0.818,+0.034,FLAG
+window,window/lightgbm/10/10/window_macro_f1_mean,"LightGBM 1:10, T = 10 min, window macro-F1",f1,0.846,0.872,+0.027,FLAG
+window,window/lightgbm/10/10/coverage,"LightGBM 1:10, T = 10 min, coverage",share,0.939,0.936,-0.003,
+window,window/lightgbm/10/10/covered_macro_f1_mean,"LightGBM 1:10, T = 10 min, covered-window macro-F1",f1,0.888,0.930,+0.042,FLAG
+window,window/lightgbm/10/60/window_macro_f1_mean,"LightGBM 1:10, T = 60 min, window macro-F1",f1,0.912,0.929,+0.017,FLAG
+window,window/lightgbm/10/60/coverage,"LightGBM 1:10, T = 60 min, coverage",share,0.983,0.988,+0.005,
+window,window/lightgbm/10/60/covered_macro_f1_mean,"LightGBM 1:10, T = 60 min, covered-window macro-F1",f1,0.922,0.948,+0.026,FLAG
+window,window/lightgbm/100/1/window_macro_f1_mean,"LightGBM 1:100, T = 1 min, window macro-F1",f1,0.302,0.282,-0.020,FLAG
+window,window/lightgbm/100/1/coverage,"LightGBM 1:100, T = 1 min, coverage",share,0.243,0.222,-0.021,FLAG
+window,window/lightgbm/100/1/covered_macro_f1_mean,"LightGBM 1:100, T = 1 min, covered-window macro-F1",f1,0.782,0.783,+0.001,
+window,window/lightgbm/100/10/window_macro_f1_mean,"LightGBM 1:100, T = 10 min, window macro-F1",f1,0.716,0.721,+0.005,
+window,window/lightgbm/100/10/coverage,"LightGBM 1:100, T = 10 min, coverage",share,0.677,0.678,+0.001,
+window,window/lightgbm/100/10/covered_macro_f1_mean,"LightGBM 1:100, T = 10 min, covered-window macro-F1",f1,0.944,0.937,-0.007,
+window,window/lightgbm/100/60/window_macro_f1_mean,"LightGBM 1:100, T = 60 min, window macro-F1",f1,0.923,0.932,+0.009,
+window,window/lightgbm/100/60/coverage,"LightGBM 1:100, T = 60 min, coverage",share,0.925,0.932,+0.008,
+window,window/lightgbm/100/60/covered_macro_f1_mean,"LightGBM 1:100, T = 60 min, covered-window macro-F1",f1,0.981,0.996,+0.015,FLAG
+window,window/lightgbm/1000/1/window_macro_f1_mean,"LightGBM 1:1000, T = 1 min, window macro-F1",f1,0.045,0.034,-0.011,FLAG
+window,window/lightgbm/1000/1/coverage,"LightGBM 1:1000, T = 1 min, coverage",share,0.031,0.031,-0.001,
+window,window/lightgbm/1000/1/covered_macro_f1_mean,"LightGBM 1:1000, T = 1 min, covered-window macro-F1",f1,0.686,0.680,-0.006,
+window,window/lightgbm/1000/10/window_macro_f1_mean,"LightGBM 1:1000, T = 10 min, window macro-F1",f1,0.250,0.246,-0.004,
+window,window/lightgbm/1000/10/coverage,"LightGBM 1:1000, T = 10 min, coverage",share,0.175,0.171,-0.005,
+window,window/lightgbm/1000/10/covered_macro_f1_mean,"LightGBM 1:1000, T = 10 min, covered-window macro-F1",f1,0.732,0.768,+0.036,FLAG
+window,window/lightgbm/1000/60/window_macro_f1_mean,"LightGBM 1:1000, T = 60 min, window macro-F1",f1,0.544,0.582,+0.038,FLAG
+window,window/lightgbm/1000/60/coverage,"LightGBM 1:1000, T = 60 min, coverage",share,0.579,0.571,-0.008,
+window,window/lightgbm/1000/60/covered_macro_f1_mean,"LightGBM 1:1000, T = 60 min, covered-window macro-F1",f1,0.772,0.831,+0.059,FLAG
+theory,theory/mae_A_packet,"MAE(A, packet coverage): systematic mask vs Bernoulli mask (same run)",f1,0.032,0.033,+0.001,
+theory,theory/mae_A_flow_export,"MAE(A, flow coverage), export rule (each root)",f1,0.121,0.112,-0.010,
+theory,theory/tstar/pred_A/10,"T* at 90 % coverage, 1:10, predicted (predictor A, in-sample)",min,1.8,1.8,+0.0,
+theory,theory/tstar/measured_packet/10,"T* at 90 % coverage, 1:10, measured packet (systematic vs Bernoulli mask)",min,1.6,1.8,+0.2,
+theory,theory/tstar/measured_flow/10,"T* at 90 % coverage, 1:10, measured flow (each root)",min,5.5,5.8,+0.3,
+theory,theory/tstar/pred_A/100,"T* at 90 % coverage, 1:100, predicted (predictor A, in-sample)",min,24.1,24.1,+0.0,
+theory,theory/tstar/measured_packet/100,"T* at 90 % coverage, 1:100, measured packet (systematic vs Bernoulli mask)",min,24.1,23.9,-0.2,
+theory,theory/tstar/measured_flow/100,"T* at 90 % coverage, 1:100, measured flow (each root)",min,37.4,34.8,-2.7,FLAG
+theory,theory/tstar/pred_A/1000,"T* at 90 % coverage, 1:1000, predicted (predictor A, in-sample)",min,pending,pending,,
+theory,theory/tstar/measured_packet/1000,"T* at 90 % coverage, 1:1000, measured packet (systematic vs Bernoulli mask)",min,pending,198.1,,
+theory,theory/tstar/measured_flow/1000,"T* at 90 % coverage, 1:1000, measured flow (each root)",min,pending,pending,,
+accumulators,acc/t09/sprt/1,"T_0.9, 1:1, sprt",min,12.4,12.4,+0.0,
+accumulators,acc/t09/sprt/10,"T_0.9, 1:10, sprt",min,19.4,18.2,-1.2,FLAG
+accumulators,acc/t09/sprt/100,"T_0.9, 1:100, sprt",min,20.2,18.7,-1.6,FLAG
+accumulators,acc/t09/sprt/1000,"T_0.9, 1:1000, sprt",min,pending,pending,,
+accumulators,acc/t09/fixed/1,"T_0.9, 1:1, fixed",min,73.1,73.1,+0.0,
+accumulators,acc/t09/fixed/10,"T_0.9, 1:10, fixed",min,162.4,117.4,-45.0,FLAG
+accumulators,acc/t09/fixed/100,"T_0.9, 1:100, fixed",min,93.3,73.5,-19.8,FLAG
+accumulators,acc/t09/fixed/1000,"T_0.9, 1:1000, fixed",min,pending,pending,,
+accumulators,acc/t09/bayes/1,"T_0.9, 1:1, bayes",min,73.1,73.1,+0.0,
+accumulators,acc/t09/bayes/10,"T_0.9, 1:10, bayes",min,162.4,116.7,-45.7,FLAG
+accumulators,acc/t09/bayes/100,"T_0.9, 1:100, bayes",min,78.7,74.1,-4.6,FLAG
+accumulators,acc/t09/bayes/1000,"T_0.9, 1:1000, bayes",min,pending,pending,,
+accumulators,acc/t09/hmm/1,"T_0.9, 1:1, hmm",min,73.2,73.2,+0.0,
+accumulators,acc/t09/hmm/10,"T_0.9, 1:10, hmm",min,165.1,121.1,-44.0,FLAG
+accumulators,acc/t09/hmm/100,"T_0.9, 1:100, hmm",min,78.6,74.0,-4.6,FLAG
+accumulators,acc/t09/hmm/1000,"T_0.9, 1:1000, hmm",min,pending,pending,,
+accumulators,acc/sprt/macro_f1/0.5,"SPRT macro-F1, threshold 0.5, 1:100",f1,0.925,0.922,-0.003,
+accumulators,acc/sprt/time/0.5,"SPRT mean time (min), threshold 0.5, 1:100",min,20.9,19.0,-1.8,FLAG
+accumulators,acc/sprt/macro_f1/1,"SPRT macro-F1, threshold 1, 1:100",f1,0.945,0.938,-0.007,
+accumulators,acc/sprt/time/1,"SPRT mean time (min), threshold 1, 1:100",min,21.6,20.1,-1.5,FLAG
+accumulators,acc/sprt/macro_f1/2,"SPRT macro-F1, threshold 2, 1:100",f1,0.960,0.961,+0.000,
+accumulators,acc/sprt/time/2,"SPRT mean time (min), threshold 2, 1:100",min,24.3,21.8,-2.5,FLAG
+accumulators,acc/sprt/macro_f1/3,"SPRT macro-F1, threshold 3, 1:100",f1,0.965,0.964,-0.001,
+accumulators,acc/sprt/time/3,"SPRT mean time (min), threshold 3, 1:100",min,26.5,22.9,-3.6,FLAG
+accumulators,acc/sprt/macro_f1/5,"SPRT macro-F1, threshold 5, 1:100",f1,0.975,0.975,+0.001,
+accumulators,acc/sprt/time/5,"SPRT mean time (min), threshold 5, 1:100",min,29.7,27.0,-2.6,FLAG
+accumulators,acc/sprt/macro_f1/8,"SPRT macro-F1, threshold 8, 1:100",f1,0.980,0.982,+0.001,
+accumulators,acc/sprt/time/8,"SPRT mean time (min), threshold 8, 1:100",min,43.1,40.6,-2.5,FLAG
+accumulators,acc/sprt/macro_f1/12,"SPRT macro-F1, threshold 12, 1:100",f1,0.981,0.983,+0.001,
+accumulators,acc/sprt/time/12,"SPRT mean time (min), threshold 12, 1:100",min,48.9,48.0,-1.0,
+accumulators,acc/sprt/macro_f1/20,"SPRT macro-F1, threshold 20, 1:100",f1,0.981,0.983,+0.002,
+accumulators,acc/sprt/time/20,"SPRT mean time (min), threshold 20, 1:100",min,63.9,66.3,+2.3,FLAG

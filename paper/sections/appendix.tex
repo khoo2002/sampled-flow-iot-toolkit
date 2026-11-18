@@ -1,0 +1,26 @@
+\appendix
+
+\section{Exploratory comparisons}
+\label{app:exploratory}
+
+Tables~\ref{tab:exploratory} and~\ref{tab:exploratory-long} summarise the exploratory comparisons of the SPRT with the fixed window and with the other evidence-triggered rules.
+They are exploratory: the intervals are 95\,\% paired bootstrap intervals over devices, nothing is corrected for multiple comparisons, and no claim in the text rests on them.
+The effect is the median over devices of the per-device recall difference at matched mean decision time.
+This median differs from the macro-F1 differences in Section~\ref{sec:months} (Table~\ref{tab:long}):
+macro-F1 combines precision and recall and is moved by the few devices with large gains, while the median over about ten devices ignores them, so the median can be near zero where the macro-F1 lead is clear.
+The full lists, with raw $p$-values of the paired Wilcoxon tests, are in the supplementary files \texttt{exploratory\_7day.csv} and \texttt{exploratory\_long.csv}.
+
+\input{tables/table_appendix_a}
+
+\section{Calibration and overconfidence}
+\label{app:calibration}
+
+Because the stopping rules read the classifier's probabilities, an over-confident model could make the SPRT stop early on wrong evidence.
+If so, its wrong decisions would be made earlier than its correct ones.
+We compared the decision times of wrong and correct decisions at \rate{100} and found the opposite: wrong decisions take longer, and on UNSW-IoTraffic many of them reach the 240-min cap.
+On D-IoT at +8~mo the mean decision time is \N{trackA.diot.wc.sprt.r100.test_p8.mean_time_wrong} min for wrong decisions
+and \N{trackA.diot.wc.sprt.r100.test_p8.mean_time_correct} min for correct ones.
+On UNSW in the latest week it is \N{trackA.unsw.wc.sprt.r100.test_latest.mean_time_wrong} min against \N{trackA.unsw.wc.sprt.r100.test_latest.mean_time_correct} min.
+A global temperature scaling of the log-probabilities divides every log-likelihood ratio between classes by the same constant, which is the same as rescaling the SPRT threshold, so it cannot change the ranking of the rules.
+
+The decision-time check does not support over-confidence as an explanation for the differences between stopping rules.

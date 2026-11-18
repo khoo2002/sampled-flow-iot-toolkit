@@ -1,0 +1,47 @@
+\section{D-IoT data preparation and figures}
+\label{app:diot}
+
+\paragraph{Capture format}
+The D-IoT captures are Linux cooked captures (link type 113) with one file per Melbourne local day.
+They record only the sender address of each frame, so we rebuild Ethernet frames: the source address is the recorded sender, and the destination address is the IoT device that owns the destination IP address that day, or the capture host, a multicast or the broadcast address.
+We keep IPv4, IPv6 and 802.1Q-tagged frames, sort by time and write one file per UTC day.
+For every day the number of frames sent by each device is checked before and after the conversion.
+
+\paragraph{Duplicate packets}
+The capture host recorded each packet on up to four interfaces.
+In the two days we checked, only 7\,\% of IP packets appear once in the raw file, 64\,\% appear twice and 29\,\% four times, with identical IP content a few microseconds apart.
+Left in place, the copies inflate packet counts, bytes and flow lengths by a factor of two to four, put zero inter-arrival times inside conversations, and make 1-in-$N$ sampling pick copies of one packet independently.
+We therefore keep the first copy of every packet with identical IP content (time-to-live and header checksum masked) within 5~ms.
+Keeping the first copy within 1, 5 or 20~ms leaves 298\,731, 298\,613 or 298\,440 packets of one day, so the window is not critical, and the masked rule removes no packet that the exact rule keeps.
+After removal, the share of single-packet flows at \rate{1} is \N{diot.c2.single_packet.r1}\,\% on the training days.
+
+\paragraph{Figures}
+Figures~\ref{fig:diot-f1cov}, \ref{fig:diot-decomp}, \ref{fig:diot-trainrate} and~\ref{fig:diot-theory} repeat Figures~\ref{fig:f1cov}, \ref{fig:decomp}, \ref{fig:trainrate} and~\ref{fig:theory} on D-IoT.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig1b_f1_coverage_vs_T_7day.pdf}
+\caption{As Figure~\ref{fig:f1cov}, D-IoT 7-day window.}
+\label{fig:diot-f1cov}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig2b_decomposition_7day.pdf}
+\caption{As Figure~\ref{fig:decomp}, D-IoT 7-day window. The main text quotes $T = 10$~min; Section~\ref{sec:sampling:gap} explains this choice.}
+\label{fig:diot-decomp}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig3_train_rate.pdf}
+\caption{As Figure~\ref{fig:trainrate}, D-IoT 7-day window.}
+\label{fig:diot-trainrate}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig4_coverage_theory.pdf}
+\caption{As Figure~\ref{fig:theory}, D-IoT 7-day window, packet level. In (b) the axes cover every plotted point; devices without a finite $T^{*}$ are not drawn: at \rate{100}, 1 of 12 devices for each predictor; at \rate{1000}, 6 for A and for B with active windows and 5 for B with the calendar rate.}
+\label{fig:diot-theory}
+\end{figure}

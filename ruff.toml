@@ -1,0 +1,9 @@
+# Ruff settings: one linter and formatter for the whole project.
+line-length = 100
+target-version = "py311"
+# Notebooks are exploratory, not shipped code.
+exclude = ["notebooks"]
+
+[lint]
+# E/F: pycodestyle + pyflakes, I: import order, B: bugbear, UP: pyupgrade.
+select = ["E", "F", "I", "B", "UP"]

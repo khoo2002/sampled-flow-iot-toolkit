@@ -1,0 +1,8 @@
+key,value,source
+carela.acc_mismatch,46.96,"Carela-Espanol et al., Computer Networks 55(5), 2011: per-flow accuracy with a model trained on unsampled traffic, p = 0.01 (paper/tables/positioning_answers.md item 1)"
+carela.acc_retrained,82.38,"same: accuracy after training at the sampling rate, p = 0.01"
+saidi.detect_1h,72,"Saidi et al., IMC 2020: share of devices detected within 1 hour, active mode (positioning_answers.md)"
+saidi.detect_24h,93,"same, within 24 hours"
+saidi.detect_72h,96,"same, within 72 hours"
+maali.drop_lo,66,"Maali et al., NDSS 2025: lowest AUCPR drop under packet sampling (positioning_answers.md)"
+maali.drop_hi,74,"same: highest AUCPR drop"

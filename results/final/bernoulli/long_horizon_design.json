@@ -1,0 +1,555 @@
+{
+  "design": {
+    "coverage_csv": "results/day_coverage.csv",
+    "min_packets_per_day": 100,
+    "first_valid_day": "2016-09-22",
+    "train_month_candidates": [
+      "2016-10",
+      "2016-11"
+    ],
+    "min_train_days": 20,
+    "horizons_months": [
+      1,
+      2,
+      4
+    ],
+    "search_radius_days": 21,
+    "latest_lookback_days": 30,
+    "week_days": 7,
+    "min_week_days": 5,
+    "top_k_per_horizon": 5
+  },
+  "designs": {
+    "2016-10": {
+      "train_month": "2016-10",
+      "train_devices": [
+        "AmazonEcho",
+        "BelkinWemoMotionSensor",
+        "BelkinWemoSwitch",
+        "HPPrinter",
+        "LiFXBulb",
+        "NestDropCam",
+        "NestProtectSmokeAlarm",
+        "NetatmoWeatherStation",
+        "NetatmoWelcome",
+        "SamsungCamera",
+        "SamsungSmartThings",
+        "TribySpeaker",
+        "WithingsSleepSensor",
+        "WithingsSmartScale"
+      ],
+      "weeks": {
+        "+1": {
+          "start": "2016-11-20",
+          "end": "2016-11-26",
+          "nominal_start": "2016-11-15",
+          "offset_days": 5,
+          "n_devices": 14,
+          "devices": [
+            "AmazonEcho",
+            "BelkinWemoMotionSensor",
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "SamsungSmartThings",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "start": "2016-11-30",
+          "end": "2016-12-06",
+          "nominal_start": "2016-12-15",
+          "offset_days": -15,
+          "n_devices": 12,
+          "devices": [
+            "AmazonEcho",
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungSmartThings",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "start": "2017-02-09",
+          "end": "2017-02-15",
+          "nominal_start": "2017-02-15",
+          "offset_days": -6,
+          "n_devices": 6,
+          "devices": [
+            "HPPrinter",
+            "NestDropCam",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "start": "2017-03-20",
+          "end": "2017-03-26",
+          "nominal_start": "2017-04-07",
+          "offset_days": -18,
+          "n_devices": 11,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        }
+      },
+      "survivors": [
+        "HPPrinter",
+        "NestDropCam",
+        "NetatmoWeatherStation",
+        "NetatmoWelcome",
+        "WithingsSmartScale"
+      ],
+      "n_survivors": 5,
+      "best_alone": {
+        "+1": {
+          "start": "2016-11-20",
+          "end": "2016-11-26",
+          "n_devices": 14,
+          "devices": [
+            "AmazonEcho",
+            "BelkinWemoMotionSensor",
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "SamsungSmartThings",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "start": "2016-11-24",
+          "end": "2016-11-30",
+          "n_devices": 14,
+          "devices": [
+            "AmazonEcho",
+            "BelkinWemoMotionSensor",
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "SamsungSmartThings",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "start": "2017-02-09",
+          "end": "2017-02-15",
+          "n_devices": 6,
+          "devices": [
+            "HPPrinter",
+            "NestDropCam",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "start": "2017-03-20",
+          "end": "2017-03-26",
+          "n_devices": 11,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        }
+      },
+      "drop_one": {
+        "+1": {
+          "n_survivors": 6,
+          "survivors": [
+            "HPPrinter",
+            "NestDropCam",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "n_survivors": 6,
+          "survivors": [
+            "HPPrinter",
+            "NestDropCam",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "n_survivors": 10,
+          "survivors": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "TribySpeaker",
+            "WithingsSleepSensor",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "n_survivors": 5,
+          "survivors": [
+            "HPPrinter",
+            "NestDropCam",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "WithingsSmartScale"
+          ]
+        }
+      }
+    },
+    "2016-11": {
+      "train_month": "2016-11",
+      "train_devices": [
+        "AmazonEcho",
+        "AwairAirQuality",
+        "BelkinWemoMotionSensor",
+        "BelkinWemoSwitch",
+        "HPPrinter",
+        "LiFXBulb",
+        "NestDropCam",
+        "NestProtectSmokeAlarm",
+        "NetatmoWeatherStation",
+        "NetatmoWelcome",
+        "SamsungCamera",
+        "SamsungSmartThings",
+        "TribySpeaker",
+        "WithingsSmartScale"
+      ],
+      "weeks": {
+        "+1": {
+          "start": "2016-12-23",
+          "end": "2016-12-29",
+          "nominal_start": "2016-12-15",
+          "offset_days": 8,
+          "n_devices": 8,
+          "devices": [
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungSmartThings",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "start": "2017-01-16",
+          "end": "2017-01-22",
+          "nominal_start": "2017-01-15",
+          "offset_days": 1,
+          "n_devices": 8,
+          "devices": [
+            "BelkinWemoMotionSensor",
+            "BelkinWemoSwitch",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "start": "2017-03-13",
+          "end": "2017-03-19",
+          "nominal_start": "2017-03-15",
+          "offset_days": -2,
+          "n_devices": 9,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "start": "2017-03-20",
+          "end": "2017-03-26",
+          "nominal_start": "2017-04-07",
+          "offset_days": -18,
+          "n_devices": 10,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        }
+      },
+      "survivors": [
+        "NestDropCam",
+        "NestProtectSmokeAlarm",
+        "NetatmoWeatherStation",
+        "NetatmoWelcome",
+        "WithingsSmartScale"
+      ],
+      "n_survivors": 5,
+      "best_alone": {
+        "+1": {
+          "start": "2016-12-23",
+          "end": "2016-12-29",
+          "n_devices": 8,
+          "devices": [
+            "BelkinWemoSwitch",
+            "HPPrinter",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungSmartThings",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "start": "2017-01-16",
+          "end": "2017-01-22",
+          "n_devices": 8,
+          "devices": [
+            "BelkinWemoMotionSensor",
+            "BelkinWemoSwitch",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "start": "2017-03-20",
+          "end": "2017-03-26",
+          "n_devices": 10,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "start": "2017-03-20",
+          "end": "2017-03-26",
+          "n_devices": 10,
+          "devices": [
+            "AmazonEcho",
+            "HPPrinter",
+            "LiFXBulb",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "SamsungCamera",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        }
+      },
+      "drop_one": {
+        "+1": {
+          "n_survivors": 6,
+          "survivors": [
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "TribySpeaker",
+            "WithingsSmartScale"
+          ]
+        },
+        "+2": {
+          "n_survivors": 6,
+          "survivors": [
+            "HPPrinter",
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "WithingsSmartScale"
+          ]
+        },
+        "+4": {
+          "n_survivors": 5,
+          "survivors": [
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "WithingsSmartScale"
+          ]
+        },
+        "latest": {
+          "n_survivors": 5,
+          "survivors": [
+            "NestDropCam",
+            "NestProtectSmokeAlarm",
+            "NetatmoWeatherStation",
+            "NetatmoWelcome",
+            "WithingsSmartScale"
+          ]
+        }
+      }
+    }
+  },
+  "chosen": {
+    "approved": "2026-10-03",
+    "train_month": "2016-11",
+    "train_devices": [
+      "AmazonEcho",
+      "AwairAirQuality",
+      "BelkinWemoMotionSensor",
+      "BelkinWemoSwitch",
+      "HPPrinter",
+      "LiFXBulb",
+      "NestDropCam",
+      "NestProtect",
+      "NetatmoWeatherStation",
+      "NetatmoWelcome",
+      "SamsungCamera",
+      "SamsungSmartThings",
+      "TribySpeaker",
+      "WithingsSmartScale"
+    ],
+    "periods": {
+      "test_p1": {
+        "start": "2016-12-24",
+        "end": "2016-12-30",
+        "devices": [
+          "BelkinWemoSwitch",
+          "HPPrinter",
+          "NestDropCam",
+          "NestProtect",
+          "NetatmoWeatherStation",
+          "NetatmoWelcome",
+          "SamsungSmartThings",
+          "WithingsSmartScale"
+        ],
+        "n_devices": 8
+      },
+      "test_p2": {
+        "start": "2017-01-22",
+        "end": "2017-01-28",
+        "devices": [
+          "BelkinWemoMotionSensor",
+          "BelkinWemoSwitch",
+          "NestDropCam",
+          "NestProtect",
+          "NetatmoWeatherStation",
+          "NetatmoWelcome",
+          "TribySpeaker",
+          "WithingsSmartScale"
+        ],
+        "n_devices": 8
+      },
+      "test_p4": {
+        "start": "2017-03-22",
+        "end": "2017-03-28",
+        "devices": [
+          "HPPrinter",
+          "LiFXBulb",
+          "NestDropCam",
+          "NestProtect",
+          "NetatmoWeatherStation",
+          "NetatmoWelcome",
+          "SamsungCamera",
+          "WithingsSmartScale"
+        ],
+        "n_devices": 8
+      },
+      "test_latest": {
+        "start": "2017-04-07",
+        "end": "2017-04-13",
+        "devices": [
+          "HPPrinter",
+          "LiFXBulb",
+          "NestDropCam",
+          "NestProtect",
+          "NetatmoWeatherStation",
+          "SamsungCamera",
+          "SamsungSmartThings",
+          "WithingsSmartScale"
+        ],
+        "n_devices": 8
+      }
+    },
+    "core": [
+      "NestDropCam",
+      "NestProtect",
+      "NetatmoWeatherStation",
+      "WithingsSmartScale"
+    ],
+    "n_core": 4
+  }
+}

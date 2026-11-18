@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "sanity_day": "2016-11-18",
+  "rate": 100,
+  "softflowd_flows_rate": 2367,
+  "softflowd_flows_rate_1": 26306,
+  "nfstream_flows_rate": 3455,
+  "nfstream_flows_rate_1": 34723,
+  "generated": "2026-10-06"
+}

@@ -1,0 +1,29 @@
+# Task J-c: the window-rule report (results/rules_report.md).
+#
+# Every path is relative to the repository root.  `fixed` is the main run
+# (the configs/data.yaml timeouts as they are) and `scaled` is the Task H
+# ablation, where the NFStream timeouts grow with the sampling rate.  Each mode
+# has one window-summary CSV per flow-to-window rule (start | export | span);
+# a non-start rule has the rule appended to its file name.
+#
+# Any input that does not exist yet is written as "missing: <path>" in the
+# markdown (and warned about on stderr); the script always exits 0.
+
+inputs:
+  fixed:
+    start: results/window_summary.csv
+    export: results/window_summary_export.csv
+    span: results/window_summary_span.csv
+  scaled:
+    start: results/window_summary_scaled-timeouts.csv
+    export: results/window_summary_scaled-timeouts_export.csv
+    span: results/window_summary_scaled-timeouts_span.csv
+  p01_json: results/theory/coverage_rules.json
+  determinism_md: results/determinism.md
+
+output:
+  report_md: results/rules_report.md
+  summary_csv: results/rules_summary.csv
+
+default_bin_minutes: 10
+mae_bar: 0.10

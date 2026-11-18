@@ -1,0 +1,13 @@
+% source: results/final/round5/sprt_low/t09.csv; results/final/saidi/adaptive.csv; results/final/gru_accumulator/adaptive.csv
+% The fixed/Bayes/EWMA/HMM/first-flow/SPRT columns come from accumulators/t09.csv; its T_0.9 is the smallest time where the seed-mean curve reaches 0.9 (reached_x, interpolated in log-time).
+% Saidi-style (saidi/adaptive.csv, arm main) and GRU (gru_accumulator/adaptive.csv, seed-mean per p) are instead the smallest mean decision time with macro-F1 >= 0.9 on the adaptive curve -- NOT interpolated like t09.csv.
+\begin{tabular}{lrrrrrrrr}
+\toprule
+rate & fixed & Bayes & EWMA & HMM & first flow & SPRT & Saidi-style & GRU \\
+\midrule
+1:1 & 73.1 & 73.1 & 73.1 & 73.2 & — & 12.4 & — & 12.9 \\
+1:10 & 162.4 & 162.4 & 168.2 & 165.1 & — & 19.4 & 23.9 & 19.5 \\
+1:100 & 93.3 & 78.7 & 80.0 & 78.6 & — & 20.2 & 43.9 & 20.3 \\
+1:1000 & — & — & — & — & — & — & — & — \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,15 @@
+# Round 5 follow-up (owner item 3): sensitivity run with the train/test session guard OFF
+# (boundary_policy: keep). Copy of configs/final/../round5_sweep7.yaml (windows_config, no acceptance, outputs) with only the noted change.
+windows_config: configs/round5_guardoff/windows.yaml
+model: random_forest
+bin_minutes:
+- 1
+- 2
+- 5
+- 10
+- 30
+- 60
+acceptance_csv: null
+output:
+  universe_parquet: data/interim/final/round5/guardoff/sweep7/universe.parquet
+  predictions_parquet: data/interim/final/round5/guardoff/sweep7/window_preds.parquet

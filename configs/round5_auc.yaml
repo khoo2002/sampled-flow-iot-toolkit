@@ -1,0 +1,14 @@
+# Round 5 (R5-3): anytime macro-F1 AUC + paired bootstrap + T_0.9 / T_0.8,
+# computed from the R5-1a / R5-1b per-episode dumps. Outputs go to results/final/round5/.
+dump_dir: data/interim/final/round5
+output_dir: results/final/round5
+rates_7day: [1, 10, 100, 1000]
+rates_long: [1, 10, 100]
+budgets_minutes: [1, 2, 5, 10, 20, 30, 60, 120, 240]
+n_boot: 1000
+rng_seed: 20261007
+targets: [0.9, 0.8]
+# Owner item 2: SPRT T thresholds from the Task L re-run with lower thresholds (0.02-0.3 added);
+# the overridden SPRT T_0.9 must equal that run's t09.csv.
+sprt_curve_csv: results/final/round5/sprt_low/sprt.csv
+sprt_t09_csv: results/final/round5/sprt_low/t09.csv

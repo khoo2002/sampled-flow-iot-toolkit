@@ -1,0 +1,11 @@
+# F2c: the paper tables (scripts/paper_tables.py).
+#
+# Every table reads only from results_root (the results to publish) and, for
+# table 1, from the interim flows root that holds the export logs.  All paths are
+# relative to the repository root, or absolute; --results-root / --out-dir
+# override them.  The 7-day train/val/test days of table 1 come from split_config
+# (the same split the runs use), so no day is hard-coded in the script.
+results_root: results/final
+flows_root: data/interim/final
+out_dir: paper/tables
+split_config: configs/split.yaml

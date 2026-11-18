@@ -1,0 +1,24 @@
+# Chronological train/validation/test split for the Task D baselines.
+# Days are calendar days of the 2016-11-18 .. 2016-11-24 window.
+
+train_days: ["2016-11-18", "2016-11-19", "2016-11-20", "2016-11-21"]
+val_days: ["2016-11-22"]
+test_days: ["2016-11-23", "2016-11-24"]
+
+# What to do with a conversation group that appears in more than one split:
+#   drop -> earlier split wins; later rows are removed (leakage-safe).
+#   keep -> leave rows where they are (deliberately leaky baseline).
+boundary_policy: drop
+
+# A session = flow records that are pieces of ONE continuous flow: same 5-tuple
+# and device, next record starting within 120 s (the NFStream idle timeout) of
+# the previous one ending. This joins records cut by the 1800 s active timeout
+# or by the midnight cut of the daily files. Larger gaps chain separate polling
+# episodes into week-long "sessions" (600 s dropped 45% of the test set).
+session_gap_s: 120
+
+# Same proportions as the 4/1/2 day chronological split, for the random split.
+random_split:
+  train: 0.5714
+  val: 0.1429
+  test: 0.2857

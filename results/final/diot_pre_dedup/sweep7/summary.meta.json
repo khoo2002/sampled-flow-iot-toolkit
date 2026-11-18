@@ -1,0 +1,79 @@
+{
+  "timestamp_utc": "2026-10-07T22:55:13.573389+00:00",
+  "git_commit": "4dbbbd9d52cef9676930f0403bcd972259ead0bf",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/sweep_report.py",
+    "--config",
+    "configs/diot/sweep7_report.yaml"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "configs": {
+    "configs/diot/sweep7_report.yaml": {
+      "predictions_parquet": "data/interim/diot/sweep7/window_preds.parquet",
+      "universe_parquet": "data/interim/diot/sweep7/universe.parquet",
+      "summary_csv": "results/final/diot/sweep7/summary.csv",
+      "per_device_csv": "results/final/diot/sweep7/per_device.csv",
+      "report_md": "results/final/diot/sweep7/report.md",
+      "figures": {
+        "f1_vs_T": "results/final/diot/sweep7/sweep_f1_vs_T.png",
+        "decomposition": "results/final/diot/sweep7/sweep_decomposition.png",
+        "heatmap": "results/final/diot/sweep7/sweep_heatmap.png"
+      },
+      "bootstrap": {
+        "n_resamples": 1000,
+        "seed": 0
+      },
+      "main_model": "random_forest",
+      "main_bin": 10,
+      "main_horizon": "7day",
+      "figure_horizons": [
+        "7day"
+      ],
+      "decomposition_rates": [
+        10,
+        100,
+        1000
+      ]
+    }
+  },
+  "extra": {
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 0
+    },
+    "main_model": "random_forest",
+    "main_bin": 10,
+    "main_horizon": "7day",
+    "figure_horizons": [
+      "7day"
+    ],
+    "rates": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "models": [
+      "random_forest"
+    ]
+  }
+}

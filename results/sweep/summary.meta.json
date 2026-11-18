@@ -1,0 +1,80 @@
+{
+  "timestamp_utc": "2026-10-05T13:32:34.219563+00:00",
+  "git_commit": "53b2b756be97a0ef982848d0ff2295e7555fc5e9",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/sweep_report.py",
+    "--config",
+    "configs/sweep_report.yaml"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "configs": {
+    "configs/sweep_report.yaml": {
+      "predictions_parquet": "data/interim/sweep/window_preds.parquet",
+      "universe_parquet": "data/interim/sweep/universe.parquet",
+      "summary_csv": "results/sweep/summary.csv",
+      "per_device_csv": "results/sweep/per_device.csv",
+      "report_md": "results/sweep/report.md",
+      "figures": {
+        "f1_vs_T": "results/figures/sweep_f1_vs_T.png",
+        "decomposition": "results/figures/sweep_decomposition.png",
+        "heatmap": "results/figures/sweep_heatmap.png"
+      },
+      "bootstrap": {
+        "n_resamples": 1000,
+        "seed": 0
+      },
+      "main_model": "random_forest",
+      "main_bin": 10,
+      "main_horizon": "plus0",
+      "figure_horizons": [
+        "plus0",
+        "test_latest"
+      ],
+      "decomposition_rates": [
+        10,
+        100,
+        1000
+      ]
+    }
+  },
+  "extra": {
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 0
+    },
+    "main_model": "random_forest",
+    "main_bin": 10,
+    "main_horizon": "plus0",
+    "figure_horizons": [
+      "plus0",
+      "test_latest"
+    ],
+    "rates": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "models": [
+      "lightgbm",
+      "random_forest"
+    ]
+  }
+}

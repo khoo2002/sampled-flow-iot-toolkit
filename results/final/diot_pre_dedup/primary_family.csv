@@ -1,0 +1,3 @@
+rate,t,method_a,method_b,n_devices,statistic,p_value,median_difference,k_improved,n_tied,ci_lo,ci_hi,dataset,p_holm
+100,29.662241660721715,sprt@5,fixed@matched,16,18.0,0.0170587185314945,0.0448545727608923,11,1,0.0,0.2344882080609696,unsw,0.03125
+100,35.36545841375897,sprt@8,fixed@matched,12,1.0,0.015625,0.0822751582319296,7,4,0.0,0.3390200053195715,diot,0.03125

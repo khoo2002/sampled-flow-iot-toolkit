@@ -1,0 +1,216 @@
+{
+  "rules": {
+    "start": {
+      "mae_A_flow": 0.09206534273759338,
+      "mae_A_packet": 0.03232445081659702,
+      "mae_A_flow_ge20": 0.06857548071914808,
+      "mae_A_packet_ge20": 0.01792271880282827,
+      "n_devices_ge20": 13,
+      "zero_windows": {
+        "1": 0,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "30": 0,
+        "60": 0
+      },
+      "per_device_A_flow": {
+        "AmazonEcho": 0.03395129950759774,
+        "AwairAirQuality": 0.12121586901813049,
+        "BelkinWemoMotionSensor": 0.06357811982861175,
+        "BelkinWemoSwitch": 0.07157817841116437,
+        "HPPrinter": 0.049426323521198495,
+        "LiFXBulb": 0.028934358171313797,
+        "NestDropCam": 0.3560486982387332,
+        "NestProtect": 0.12288457989002749,
+        "NetatmoWeatherStation": 0.07897936557387501,
+        "NetatmoWelcome": 0.06235152850158977,
+        "PhilipsHue": 0.04464850661396727,
+        "SamsungCamera": 0.05451200016373569,
+        "SamsungSmartThings": 0.1390165659045657,
+        "TPLinkSmartPlug": 0.051008342871041064,
+        "TribySpeaker": 0.09228079126213405,
+        "WithingsSmartScale": 0.1026309563238082
+      }
+    },
+    "export": {
+      "mae_A_flow": 0.11179695243964725,
+      "mae_A_packet": 0.024272067934234462,
+      "mae_A_flow_ge20": 0.07000971967379888,
+      "mae_A_packet_ge20": 0.016873914551533333,
+      "n_devices_ge20": 13,
+      "zero_windows": {
+        "1": 1078,
+        "2": 736,
+        "5": 100,
+        "10": 16,
+        "30": 14,
+        "60": 14
+      },
+      "per_device_A_flow": {
+        "AmazonEcho": 0.02893010579364699,
+        "AwairAirQuality": 0.11437559199635568,
+        "BelkinWemoMotionSensor": 0.0639395796182375,
+        "BelkinWemoSwitch": 0.06910362972599236,
+        "HPPrinter": 0.050215938089410495,
+        "LiFXBulb": 0.031565587937095345,
+        "NestDropCam": 0.3815391953595345,
+        "NestProtect": 0.2993822075026161,
+        "NetatmoWeatherStation": 0.1201335998409589,
+        "NetatmoWelcome": 0.06030123355829314,
+        "PhilipsHue": 0.03611189476881125,
+        "SamsungCamera": 0.05594925951370763,
+        "SamsungSmartThings": 0.13304726589040713,
+        "TPLinkSmartPlug": 0.07311250415627833,
+        "TribySpeaker": 0.0733401648701904,
+        "WithingsSmartScale": 0.19770348041282057
+      }
+    },
+    "span": {
+      "mae_A_flow": 0.06392396745465367,
+      "mae_A_packet": 0.03167131605367711,
+      "mae_A_flow_ge20": 0.04238721170980535,
+      "mae_A_packet_ge20": 0.017238870237309543,
+      "n_devices_ge20": 13,
+      "zero_windows": {
+        "1": 107,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "30": 0,
+        "60": 0
+      },
+      "per_device_A_flow": {
+        "AmazonEcho": 0.01579036846252858,
+        "AwairAirQuality": 0.009824708458987625,
+        "BelkinWemoMotionSensor": 0.057741613806042986,
+        "BelkinWemoSwitch": 0.06404520437313403,
+        "HPPrinter": 0.046402172999258744,
+        "LiFXBulb": 0.01801959041137853,
+        "NestDropCam": 0.24378098150957975,
+        "NestProtect": 0.12288457989002749,
+        "NetatmoWeatherStation": 0.07853842766914508,
+        "NetatmoWelcome": 0.04140913709686336,
+        "PhilipsHue": 0.034453962684047386,
+        "SamsungCamera": 0.022212628292619985,
+        "SamsungSmartThings": 0.029484528434492514,
+        "TPLinkSmartPlug": 0.05171983040884255,
+        "TribySpeaker": 0.08139157913012807,
+        "WithingsSmartScale": 0.10508416564738211
+      }
+    }
+  },
+  "shifted_export": {
+    "idle_s": 120,
+    "overall": {
+      "A_flow": 0.11179695243964725,
+      "A_shift_flow": 0.11567723065904605
+    },
+    "by_T": {
+      "1": {
+        "A_flow": 0.16866487455417464,
+        "A_shift_flow": 0.16436843036874452
+      },
+      "2": {
+        "A_flow": 0.15179941210707762,
+        "A_shift_flow": 0.17718522085785415
+      },
+      "5": {
+        "A_flow": 0.11564545763335443,
+        "A_shift_flow": 0.11812970813476342
+      },
+      "10": {
+        "A_flow": 0.09636220966146221,
+        "A_shift_flow": 0.09617915060922734
+      },
+      "30": {
+        "A_flow": 0.0712189428701602,
+        "A_shift_flow": 0.07114085367826262
+      },
+      "60": {
+        "A_flow": 0.0670908178116546,
+        "A_shift_flow": 0.06706002030542424
+      }
+    },
+    "by_N": {
+      "10": {
+        "A_flow": 0.1795497826099394,
+        "A_shift_flow": 0.18594822973006728
+      },
+      "100": {
+        "A_flow": 0.09965853999003398,
+        "A_shift_flow": 0.10434534328616969
+      },
+      "1000": {
+        "A_flow": 0.056182534718968474,
+        "A_shift_flow": 0.056738118960901196
+      }
+    },
+    "per_device": {
+      "AmazonEcho": {
+        "A_flow": 0.02893010579364699,
+        "A_shift_flow": 0.029166217598593884
+      },
+      "AwairAirQuality": {
+        "A_flow": 0.11437559199635568,
+        "A_shift_flow": 0.11392894190894262
+      },
+      "BelkinWemoMotionSensor": {
+        "A_flow": 0.0639395796182375,
+        "A_shift_flow": 0.061942666704625275
+      },
+      "BelkinWemoSwitch": {
+        "A_flow": 0.06910362972599236,
+        "A_shift_flow": 0.06763259340829664
+      },
+      "HPPrinter": {
+        "A_flow": 0.050215938089410495,
+        "A_shift_flow": 0.0489815820121808
+      },
+      "LiFXBulb": {
+        "A_flow": 0.031565587937095345,
+        "A_shift_flow": 0.033686376122461247
+      },
+      "NestDropCam": {
+        "A_flow": 0.3815391953595345,
+        "A_shift_flow": 0.38096240226862516
+      },
+      "NestProtect": {
+        "A_flow": 0.2993822075026161,
+        "A_shift_flow": 0.3543182584108618
+      },
+      "NetatmoWeatherStation": {
+        "A_flow": 0.1201335998409589,
+        "A_shift_flow": 0.14983116708591726
+      },
+      "NetatmoWelcome": {
+        "A_flow": 0.06030123355829314,
+        "A_shift_flow": 0.059448076867221644
+      },
+      "PhilipsHue": {
+        "A_flow": 0.03611189476881125,
+        "A_shift_flow": 0.03887246952452997
+      },
+      "SamsungCamera": {
+        "A_flow": 0.05594925951370763,
+        "A_shift_flow": 0.055557592778260584
+      },
+      "SamsungSmartThings": {
+        "A_flow": 0.13304726589040713,
+        "A_shift_flow": 0.13127893550899122
+      },
+      "TPLinkSmartPlug": {
+        "A_flow": 0.07311250415627833,
+        "A_shift_flow": 0.046611516587249234
+      },
+      "TribySpeaker": {
+        "A_flow": 0.0733401648701904,
+        "A_shift_flow": 0.07451927150451138
+      },
+      "WithingsSmartScale": {
+        "A_flow": 0.19770348041282057,
+        "A_shift_flow": 0.2040976222534681
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# D-IoT extraction (scripts/extract_diot.py): IoT_<local date>.pcap (Linux SLL) -> one Ethernet pcapng per UTC day.
+pcap_dir: data/raw/diot/pcap
+mac_csv: data/raw/diot/macAddresses.csv
+days_dir: data/raw/diot/days
+devices_csv: data/raw/diot/devices.csv
+results_dir: results/final/diot
+# Each packet is recorded on up to four interfaces (item 13, results/final/diot/item13_check.md): keep the first copy of
+# packets with identical IP content (TTL and IPv4 header checksum masked) within dedup_ms.  0 = off.
+dedup_ms: 5
+dedup_masked: true

@@ -1,0 +1,12 @@
+metric,rate,value
+window_days,0,7.0
+packets_1to1,1,2036100.0
+flows,1,159126.0
+single_packet_share_train,1,63.16159199174588
+flows,10,65732.0
+single_packet_share_train,10,57.351065767899435
+flows,100,16775.0
+single_packet_share_train,100,90.30996087872406
+flows,1000,1896.0
+single_packet_share_train,1000,99.91134751773049
+label_set_7day,0,12.0

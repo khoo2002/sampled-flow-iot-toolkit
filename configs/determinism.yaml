@@ -1,0 +1,26 @@
+# Task J-b: NFStream and Random Forest determinism check.
+#
+# For each sampling rate the merged day pcap is exported with NFStream `repeats`
+# times per meter count and the canonical flow tables are hashed (a canonical
+# table drops the running id_flow_id and sorts by flow content).  Then the
+# Random Forest pipeline (same label set / chronological split / aligned proba
+# as run_windows.py, seed 0) is re-fit per n_jobs value and the test probability
+# matrix is hashed.  Outputs: results/determinism.md and results/determinism.csv.
+
+data_config: configs/data.yaml
+baseline_config: configs/baseline.yaml
+split_config: configs/split.yaml
+
+day: '2016-11-23'
+rates: [1, 100]
+n_meters: [0, 1]
+repeats: 2
+
+# Random Forest determinism: fit at this rate, seed 0, for each n_jobs value.
+rf_rate: 100
+rf_n_jobs: [8, 1]
+rf_repeats: 2
+
+output:
+  report_md: results/determinism.md
+  csv: results/determinism.csv

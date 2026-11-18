@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Exploratory comparisons, 7-day window. Each cell is the median over devices of the per-device recall difference at matched mean decision time, [95\,\% paired bootstrap CI] and the number of devices that improve out of the devices paired. SPRT$-$fixed: SPRT minus the fixed window. Last column: smallest to largest median of the first-$k$ and first-flow-plus-wait rules minus the SPRT; the best and worst rule with their intervals are in \texttt{supplementary/exploratory\_summary.csv}, all rows in \texttt{exploratory\_7day.csv} and \texttt{exploratory\_long.csv}. Uncorrected for multiple comparisons; no claim in the text rests on these intervals.}
+\label{tab:exploratory}
+\begin{tabular}{llcc}
+\toprule
+dataset & rate & SPRT$-$fixed & rules$-$SPRT, range\\
+\midrule
+UNSW & 1:1 & 0.000 [0.000, 0.184] 5/16 & $-$0.006 to 0.002\\
+ & 1:10 & 0.000 [0.000, 0.037] 5/16 & $-$0.010 to 0.000\\
+ & 1:100 & 0.045 [0.000, 0.234] 11/16 & $-$0.007 to 0.000\\
+ & 1:1000 & 0.018 [0.000, 0.189] 11/16 & $-$0.030 to 0.000\\
+\addlinespace
+D-IoT & 1:1 & $-$0.001 [$-$0.011, 0.582] 4/12 & $-$0.002 to 0.003\\
+ & 1:10 & 0.000 [0.000, 0.108] 6/12 & $-$0.008 to 0.000\\
+ & 1:100 & 0.176 [0.000, 0.437] 8/12 & $-$0.015 to 0.000\\
+ & 1:1000 & 0.095 [0.000, 0.180] 8/12 & 0.000 to 0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Exploratory comparisons, long horizon at \rate{100}. Same quantities as Table~\ref{tab:exploratory}.}
+\label{tab:exploratory-long}
+\begin{tabular}{llcc}
+\toprule
+dataset & horizon & SPRT$-$fixed & rules$-$SPRT, range\\
+\midrule
+UNSW & +0 & 0.117 [0.014, 0.259] 11/14 & $-$0.007 to $-$0.001\\
+ & +1 mo & 0.092 [0.044, 0.567] 8/8 & $-$0.002 to 0.000\\
+ & +2 mo & 0.136 [$-$0.002, 0.616] 5/8 & $-$0.035 to $-$0.007\\
+ & +4 mo & 0.060 [0.000, 0.257] 6/8 & $-$0.019 to $-$0.001\\
+ & latest & 0.080 [$-$0.004, 0.274] 5/8 & $-$0.012 to 0.000\\
+\addlinespace
+D-IoT & +0 & 0.236 [0.197, 0.324] 10/10 & $-$0.005 to 0.000\\
+ & +1 mo & 0.008 [$-$0.014, 0.267] 6/10 & 0.000 to 0.000\\
+ & +8 mo & 0.021 [$-$0.013, 0.214] 6/10 & $-$0.011 to 0.000\\
+ & +9 mo & 0.153 [$-$0.004, 0.195] 7/9 & $-$0.006 to 0.000\\
+ & latest & $-$0.005 [$-$0.059, 0.083] 4/10 & $-$0.002 to 0.015\\
+\bottomrule
+\end{tabular}
+\end{table}

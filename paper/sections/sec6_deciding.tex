@@ -1,0 +1,161 @@
+\section{Deciding sooner: stopping on evidence}
+\label{sec:deciding}
+
+Sections~\ref{sec:sampling} and~\ref{sec:theory} fixed the window length in advance, so a window without a flow was simply lost.
+This section asks whether an observer does better by letting the evidence decide when to stop.
+
+\paragraph{From windows to episodes}
+A window fixes the time and leaves the amount of evidence to chance; an \emph{episode} fixes only the start and lets a rule decide when it has seen enough.
+An episode starts at one device at a given moment and follows the flow records the observer receives from then on, until the rule decides or a cap of 240~min is reached.
+We start one episode every 10~min on each test day; this spacing only sets how many episodes are evaluated and is unrelated to the window length $T$ of Sections~\ref{sec:sampling} and~\ref{sec:theory}.
+A start is kept for a device if the full cap fits before the end of the test period and the device has at least one flow at \rate{1} that is exported before the cap, so that every kept episode contains evidence in the unsampled reference.
+Because this condition is evaluated at \rate{1}, the same episodes are used at every sampling rate: \N{impl.unsw.episodes.7day} per rate and seed on UNSW-IoTraffic and \N{impl.diot.episodes.7day} on D-IoT in the 7-day window (the long-horizon counts are in \ref{app:impl:rules}).
+We score the decision of every episode with macro-F1 over devices.
+Because waiting longer almost always improves accuracy, rules must be compared at equal cost: we compare them at the \emph{same mean decision time}, reading each rule's accuracy at the mean time of the rule it is compared with.
+
+\subsection{Stopping on the clock and stopping on evidence}
+\label{sec:deciding:rules}
+
+All rules below use the same per-flow class probabilities of the random forest; they differ only in when they stop and how they combine flows.
+\begin{itemize}
+\item \emph{Fixed window} (clock): decide at time $T$ from the mean probability of all flows exported since the episode started.
+\item \emph{Bayes accumulator} (clock): decide at time $T$ from the sum of the smoothed log-probabilities of the flows exported since the episode started.
+\item \emph{First flow + wait} (evidence): decide $\tau$ minutes after the first exported flow, from the mean probability of all flows exported by then; $\tau = 0$ uses the first flow alone.
+\item \emph{First-$k$} (evidence): decide when the $k$-th flow is exported, by majority vote of the first $k$ flows.
+\item \emph{SPRT-style sequential test} (evidence; SPRT for short): add the log-probabilities of the flows as they are exported and stop when the best class leads the second best by a threshold \cite{wald1945,baum1994}.
+\end{itemize}
+The first two rules stop on the clock; the last three stop on evidence, because the arrival of flows, not the passage of time, triggers the decision.
+Our SPRT borrows Wald's stopping idea but not his guarantees: classifier probabilities are not likelihoods and the flows of one device are not independent, so Wald's error bounds do not apply, and we set the threshold empirically.
+Summing per-flow log-probabilities would count the class prior once per flow; because the forest is trained with balanced class weights, this prior is uniform and does not favour any class.
+Section~\ref{sec:deciding:baselines} adds two baselines of a different design: a Saidi-style endpoint rule \cite{saidi2020} and a small recurrent network.
+
+\subsection{Time to a useful decision}
+\label{sec:deciding:t09}
+
+Table~\ref{tab:t09} reports the time until macro-F1 reaches 0.9.
+Under heavy sampling, stopping on evidence is several times faster than stopping on the clock: at \rate{100} the SPRT needs \N{round5.t09.sprt_low.r100.sprt}~min on UNSW-IoTraffic against \N{c4.t09.r100.fixed}~min for the fixed window, and \N{diot.t09.r100.sprt} against \N{diot.t09.r100.fixed}~min on D-IoT.
+At \rate{1000} no rule reaches 0.9 within the 240-min cap.
+
+\begin{table}[!htbp]
+\centering
+\caption{Time (min) until macro-F1 reaches 0.9, 7-day window, random forest, export rule. Times are interpolated on the grid of window lengths; the SPRT time is read on its monotone envelope.}
+\label{tab:t09}
+\begin{tabular}{llrrr}
+\toprule
+dataset & rate & SPRT & fixed window & Bayes\\
+\midrule
+UNSW-IoTraffic & \rate{1} & \N{round5.t09.sprt_low.r1.sprt} & \N{c4.t09.r1.fixed} & \N{c4.t09.r1.bayes}\\
+ & \rate{10} & \N{round5.t09.sprt_low.r10.sprt} & \N{c4.t09.r10.fixed} & \N{c4.t09.r10.bayes}\\
+ & \rate{100} & \N{round5.t09.sprt_low.r100.sprt} & \N{c4.t09.r100.fixed} & \N{c4.t09.r100.bayes}\\
+D-IoT & \rate{1} & \N{diot.t09.r1.sprt} & \N{diot.t09.r1.fixed} & \N{diot.t09.r1.bayes}\\
+ & \rate{10} & \N{diot.t09.r10.sprt} & \N{diot.t09.r10.fixed} & \N{diot.t09.r10.bayes}\\
+ & \rate{100} & \N{diot.t09.r100.sprt} & \N{diot.t09.r100.fixed} & \N{diot.t09.r100.bayes}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three entries in Table~\ref{tab:t09} need explanation.
+\emph{First}, the time to 0.9 is not always monotone in the sampling rate.
+On UNSW-IoTraffic the fixed window is slower at \rate{10} than at \rate{100} because its curve flattens just below 0.9 between 60 and 120~min (Table~\ref{tab:fixedcurve}): one camera stream is removed by the session guard, and two sparse devices need up to four hours to be recognised.
+On D-IoT every rule is slower at \rate{1} than at \rate{10}, because a few devices keep one long connection whose single flow is exported only when the active timeout expires; sampling splits such connections into short flows that are exported earlier.
+Both effects come from export timing, not from the classifier, and show that a single threshold time is fragile when a curve flattens near it.
+\emph{Second}, the Bayes accumulator equals the fixed window at \rate{1} and \rate{10} on UNSW-IoTraffic.
+With many flows per window, averaging probabilities and summing log-probabilities pick the same class at the grid points around 0.9; the two differ only at \rate{100}, where windows hold few flows.
+\emph{Third}, the session guard makes our times conservative: without it, one long camera stream leaks from training into testing and the UNSW SPRT reaches 0.9 at \rate{1} in \N{round5.guardoff.t09.r1.sprt}~min instead of \N{round5.t09.sprt_low.r1.sprt}.
+
+\input{tables/table_fixed_curve}
+
+\subsection{The primary test}
+\label{sec:deciding:primary}
+
+The primary comparison (Section~\ref{sec:setting:stats}) asks whether the SPRT beats a fixed clock of equal mean duration at \rate{100}.
+On UNSW-IoTraffic the mean decision time is \N{primary.unsw.t}~min; the Hodges--Lehmann shift in per-device recall (SPRT minus fixed window) is \N{primary.unsw.hl} (95\,\% bootstrap interval \N{primary.unsw.hl_lo} to \N{primary.unsw.hl_hi}), and of \N{primary.unsw.n_devices} devices \N{primary.unsw.k_improved} improve, \N{primary.unsw.k_tied} ties and \N{primary.unsw.k_worse} get worse.
+On D-IoT the mean time is \N{primary.diot.t}~min and the shift is \N{primary.diot.hl} (bootstrap interval \N{primary.diot.hl_lo} to \N{primary.diot.hl_hi}); of \N{primary.diot.n_devices} devices \N{primary.diot.k_improved} improve, \N{primary.diot.k_tied} tie and \N{primary.diot.k_worse} get worse.
+The Holm-corrected $p$-values are \N{primary.unsw.p_holm} and \N{primary.diot.p_holm}.
+Stopping on evidence therefore beats stopping on the clock on both datasets; this is the one confirmatory result of the paper.
+At equal mean time the two rules spend the time differently: the fixed window gives every device the same wait, whereas the SPRT stops early for a device whose flows arrive quickly and keeps the time it saves for devices that need longer, so it reallocates a fixed mean time budget across devices.
+
+\subsection{Evidence-triggered rules perform alike}
+\label{sec:deciding:adaptive}
+
+Is the SPRT better than simpler evidence-triggered rules?
+Figure~\ref{fig:adaptive} (UNSW-IoTraffic) and Figure~\ref{fig:adaptive-diot} (D-IoT) show macro-F1 against mean decision time for all rules.
+At matched time, the SPRT, first flow + wait and first-$k$ lie close together, well above the clock-based rules under heavy sampling.
+Table~\ref{tab:adaptive} quantifies the differences: every median difference is at most a few hundredths of per-device recall, and every interval includes or touches zero.
+We therefore do not claim that the SPRT beats the other evidence-triggered rules.
+The finding is that \emph{waiting for evidence} beats waiting for the clock; the SPRT is a convenient way to tune the wait, because one threshold sets the trade-off between errors and delay.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5b_adaptive_baselines.pdf}
+\caption{Macro-F1 against mean decision time per sampling rate: SPRT, fixed window, Bayes accumulator, first flow, first-$k$, first flow + wait, the Saidi-style rule (ports arm) and a small recurrent network (GRU, Section~\ref{sec:deciding:baselines}). UNSW-IoTraffic 7-day window, one episode every 10 min (\N{impl.unsw.episodes.7day} episodes per rate and seed), cap 240 min. Panels (a)--(d) are the four rates. Panels (a)--(c) share the vertical range 0.6--1.0, so the fixed-window and Bayes curves leave them for short budgets, and the dashed line marks F1 = 0.9. Panel (d) has its own range, 0.2--0.85, and no F1 = 0.9 line because no rule reaches it.}
+\label{fig:adaptive}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig5b_adaptive_baselines.pdf}
+\caption{As Figure~\ref{fig:adaptive}, D-IoT 7-day window. The GRU was run at \rate{100} only, so it appears in panel (c) alone.}
+\label{fig:adaptive-diot}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Rule minus SPRT at matched mean decision time, 7-day window: median over devices of the per-device recall difference [95\,\% bootstrap interval], and devices that improve out of devices paired. Exploratory and uncorrected; full lists in the supplementary file \texttt{exploratory\_7day.csv}, summary in \ref{app:exploratory}.}
+\label{tab:adaptive}
+\begin{tabular}{llllr}
+\toprule
+dataset & rate & rule$-$SPRT & median [95\,\% CI] & $k$/$n$\\
+\midrule
+UNSW-IoTraffic & \rate{100} & first flow + 5 min & \N{expl.unsw.7day.first_tau5.r100.med} [\N{expl.unsw.7day.first_tau5.r100.lo}, \N{expl.unsw.7day.first_tau5.r100.hi}] & \N{expl.unsw.7day.first_tau5.r100.k}/\N{expl.unsw.7day.first_tau5.r100.n}\\
+ & \rate{100} & first-3 & \N{expl.unsw.7day.first_k3.r100.med} [\N{expl.unsw.7day.first_k3.r100.lo}, \N{expl.unsw.7day.first_k3.r100.hi}] & \N{expl.unsw.7day.first_k3.r100.k}/\N{expl.unsw.7day.first_k3.r100.n}\\
+ & \rate{1} & first flow + 5 min & \N{expl.unsw.7day.first_tau5.r1.med} [\N{expl.unsw.7day.first_tau5.r1.lo}, \N{expl.unsw.7day.first_tau5.r1.hi}] & \N{expl.unsw.7day.first_tau5.r1.k}/\N{expl.unsw.7day.first_tau5.r1.n}\\
+D-IoT & \rate{100} & first flow + 5 min & \N{expl.diot.7day.first_tau5.r100.med} [\N{expl.diot.7day.first_tau5.r100.lo}, \N{expl.diot.7day.first_tau5.r100.hi}] & \N{expl.diot.7day.first_tau5.r100.k}/\N{expl.diot.7day.first_tau5.r100.n}\\
+ & \rate{100} & first-3 & \N{expl.diot.7day.first_k3.r100.med} [\N{expl.diot.7day.first_k3.r100.lo}, \N{expl.diot.7day.first_k3.r100.hi}] & \N{expl.diot.7day.first_k3.r100.k}/\N{expl.diot.7day.first_k3.r100.n}\\
+ & \rate{1} & first flow + 5 min & \N{expl.diot.7day.first_tau5.r1.med} [\N{expl.diot.7day.first_tau5.r1.lo}, \N{expl.diot.7day.first_tau5.r1.hi}] & \N{expl.diot.7day.first_tau5.r1.k}/\N{expl.diot.7day.first_tau5.r1.n}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines of a different design}
+\label{sec:deciding:baselines}
+
+\paragraph{Saidi-style endpoint rule}
+Saidi et al.\ detect IoT products in ISP and IXP flow data by matching the backend endpoints each product contacts \cite{saidi2020}.
+Their setting differs from ours (product detection across a whole ISP), so our baseline follows their design rather than reproducing their full method (\ref{app:impl:baselines} gives the details of this baseline and of the recurrent network).
+For each device we build a signature from the training period at \rate{1}: the destination IP:port endpoints of its flows and the DNS names in its own queries, removing any item shared by two or more devices.
+An episode collects the items of the flows exported so far and declares a device once a fraction $f$ of its signature has been seen; if several devices qualify, the best-scoring one wins, and if none does by the cap, the device with the highest score is declared, as the capped SPRT does (\ref{app:impl:rules}).
+We use $f = 0.01$, the best setting on UNSW-IoTraffic at every rate (chosen on the test episodes, which favours the baseline); on D-IoT a larger $f$ helps by a few hundredths at \rate{1} and \rate{10}, which does not change the comparison.
+The \emph{main} arm uses this design, and the \emph{ports} arm, our reference baseline, additionally removes NTP (port 123) and DNS (port 53) endpoints, which many devices share.
+Table~\ref{tab:saidi} shows that the endpoint rule is below the SPRT at matched time in seven of the eight dataset--rate cells; the exception is UNSW-IoTraffic at \rate{10}.
+
+\input{tables/table_saidi}
+
+\paragraph{Recurrent network}
+A small GRU that reads the same flow stream comes within a few F1 points of the best accumulator on UNSW-IoTraffic (from \N{c4.gru_minus_best.min} to \N{c4.gru_minus_best.max} over rates and budgets).
+On D-IoT, run at \rate{100} only, it differs from the SPRT at matched time by \N{diot.gru.r100.p50.delta_f1} to \N{diot.gru.r100.p99.delta_f1}, depending on its stopping probability.
+A learned accumulator thus offers no clear gain over the simple rules.
+
+\subsection{The coverage model predicts when evidence-triggered rules decide}
+\label{sec:deciding:link}
+
+If evidence-triggered rules stop when evidence arrives, their decision time should follow the coverage model of Section~\ref{sec:theory}.
+For each device and rate we use only the training days to forecast the mean time until the first and the third exported flow: the time to the $k$-th kept packet follows from $P_A$, and we add the export delay of one idle timeout (2~min); \ref{app:impl:forecast} gives the derivation and its assumption that every kept packet forms its own flow.
+Figure~\ref{fig:link} compares this forecast with the measured mean decision time of the first-flow rule, the first-3 rule and the SPRT; for the SPRT the first-flow forecast is a lower bound, since it cannot decide before the first flow.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_decision_time_link.pdf}
+\caption{Forecast against measured mean decision time per device, UNSW-IoTraffic, 7-day window. The forecast uses only the training days and the sampling rate; the dashed line is $y = x$. The SPRT (threshold 5, the primary setting) is compared with the first-flow forecast, a lower bound for its decision time.}
+\label{fig:link}
+\end{figure}
+
+At \rate{100} the forecast tracks the first-flow rule closely: the median ratio of measured to forecast time is \N{link.unsw.first_flow.r100.median_ratio}, the rank correlation is \N{link.unsw.first_flow.r100.spearman}, and \N{link.unsw.first_flow.r100.within_factor2} of the devices lie within a factor of two.
+The agreement holds at \rate{1000} (rank correlation \N{link.unsw.first_flow.r1000.spearman}) and for the first-3 rule at \rate{100} (\N{link.unsw.first_k3.r100.within_factor2} within a factor of two), and on D-IoT (rank correlation \N{link.diot.first_flow.r100.spearman} at \rate{100} and \N{link.diot.first_flow.r1000.spearman} at \rate{1000}).
+The SPRT decides between the first-flow and the third-flow forecast for \N{link.unsw.sprt.r100.bracket_share} of the devices at \rate{100}.
+At \rate{10} the forecast fails (rank correlation \N{link.unsw.first_flow.r10.spearman}): flows that are already open when an episode starts are exported almost at once, an effect the model does not include.
+
+\paragraph{Summary}
+Under heavy sampling, rules that stop when evidence arrives reach a useful accuracy several times sooner than a fixed clock and beat it at equal mean time on both datasets.
+Which evidence-triggered rule is used matters little, and the coverage model forecasts when they decide.
+Section~\ref{sec:months} asks whether this advantage survives as devices change over months.

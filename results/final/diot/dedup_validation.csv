@@ -1,0 +1,3 @@
+day,raw_ip_packets,kept_1ms,kept_5ms,kept_20ms,single_packet_flows_raw,single_packet_flows_kept,zero_iat_raw,zero_iat_kept
+2023-07-27,752778,298731,298613,298440,0.000,0.632,0.3088,0.0007
+2023-07-31,757536,301308,301097,300932,0.001,0.627,0.3013,0.0003

@@ -1,0 +1,5 @@
+rate,macro_f1,n_episodes,declared,false_declarations,false_share_of_declared,undecided,median_time_declared,median_items_seen_declared,median_trigger_packets_correct,median_trigger_packets_false,false_with_true_count_0
+1,0.887725714882728,3738,3417,57,0.016681299385425813,321,1.91415,2.0,2.0,2.0,48
+10,0.9352601536868321,3738,3566,5,0.0014021312394840158,172,3.768125,2.0,1.0,1.0,4
+100,0.9596073757040822,3738,3549,0,0.0,189,15.651633333333333,2.0,1.0,,0
+1000,0.7182573388093472,3738,2475,0,0.0,1263,59.226483333333334,1.0,1.0,,0

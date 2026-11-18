@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-10-09T02:56:25.201025+00:00",
+  "git_commit": "4dbbbd9d52cef9676930f0403bcd972259ead0bf",
+  "git_dirty": true,
+  "command_line": [
+    "scripts/train_rate_report.py",
+    "--config",
+    "configs/diot/train_rate_report.yaml"
+  ],
+  "python_version": "3.11.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "scipy": "1.17.1",
+    "nfstream": "6.6.0",
+    "dpkt": "1.9.8",
+    "pyarrow": "25.0.1"
+  },
+  "seeds": [],
+  "configs": {
+    "configs/diot/train_rate_report.yaml": {
+      "inputs": {
+        "window": {
+          "same": "results/final/diot/window_summary_export.csv",
+          "train1": "results/final/diot/window_summary_train1_export.csv"
+        },
+        "long_horizon": {
+          "same": "results/final/diot/long_horizon_summary_export.csv",
+          "train1": "results/final/diot/long_horizon_summary_train1_export.csv"
+        }
+      },
+      "output": {
+        "report_md": "results/final/diot/train_rate_report.md",
+        "summary_csv": "results/final/diot/train_rate_summary.csv"
+      }
+    }
+  },
+  "extra": {
+    "inputs": {
+      "window": {
+        "same": "results/final/diot/window_summary_export.csv",
+        "train1": "results/final/diot/window_summary_train1_export.csv"
+      },
+      "long_horizon": {
+        "same": "results/final/diot/long_horizon_summary_export.csv",
+        "train1": "results/final/diot/long_horizon_summary_train1_export.csv"
+      }
+    }
+  }
+}

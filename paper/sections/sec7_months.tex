@@ -1,0 +1,88 @@
+\section{Months later: drift sets the limit}
+\label{sec:months}
+
+Devices receive firmware updates and change the services they contact, so a model trained once becomes stale.
+This section asks whether the advantage of stopping on evidence survives such drift.
+
+\subsection{Long-horizon design}
+\label{sec:months:design}
+
+We train once and test on later weeks without retraining, and name each test week by its distance from training.
+On UNSW-IoTraffic the model is trained on November 2016 and tested on the following week (+0), late December (+1~mo), late January (+2~mo), late March (+4~mo) and the latest week (April 2017).
+On D-IoT it is trained on 19 July to 14 August 2023 and tested on +0, early September 2023 (+1~mo), late March and mid April 2024 (+8 and +9~mo) and the latest week (May 2024, about +10~mo).
+D-IoT has no IoT-only capture days between September 2023 and March 2024, so there is no horizon between +1 and +8 months.
+Each horizon is scored on the devices present that week: about 8 on UNSW-IoTraffic and 9 to 11 on D-IoT.
+Because these sets change from week to week, we report per-device results alongside macro-F1.
+
+\subsection{Accuracy decays with the horizon}
+\label{sec:months:decay}
+
+Figure~\ref{fig:long} (UNSW-IoTraffic) and Figure~\ref{fig:long-diot} (D-IoT) show macro-F1 per horizon at \rate{100} and \rate{10}.
+On UNSW-IoTraffic the SPRT keeps most of its accuracy: its macro-F1 at \rate{100} falls from \N{c5.sprt.r100.plus0.f1} in the +0 week to \N{c5.sprt.r100.test_latest.f1} in the latest week.
+On D-IoT the decay is larger: from \N{diot.c5.sprt5.r100.plus0.macro_f1} at +0 to \N{diot.c5.sprt5.r100.test_p1.macro_f1} one month later, and to \N{diot.c5.sprt5.r100.test_p8.macro_f1}, \N{diot.c5.sprt5.r100.test_p9.macro_f1} and \N{diot.c5.sprt5.r100.test_latest.macro_f1} after the capture gap, a loss of more than a third that the other rules share.
+
+The random forest on fixed windows shows the same decay.
+We summarise it with the area under the F1-versus-horizon curve (AUT) \cite{pendlebury2019}, normalised so that it reads as a mean F1, over the four horizons after training (+1~mo to the latest week), treated as equally spaced.
+The AUT excludes the +0 week, which lies next to the training period.
+The time-weighted AUT, which weights the intervals by the days between the test weeks, is close to it (at \rate{100}, random forest, per-horizon devices: \N{aut.unsw.per_horizon.rf.r100.aut_time} against \N{aut.unsw.per_horizon.rf.r100.aut_equal} on UNSW-IoTraffic and \N{aut.diot.per_horizon.rf.r100.aut_time} against \N{aut.diot.per_horizon.rf.r100.aut_equal} on D-IoT; all rates and device sets are in Table~\ref{tab:aut}).
+On D-IoT the equal-spacing AUT is \N{diot.c5.aut_equal.random_forest.r1} at \rate{1}, \N{diot.c5.aut_equal.random_forest.r100} at \rate{100} and \N{diot.c5.aut_equal.random_forest.r1000} at \rate{1000}: drift and sampling compound.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6b_long_horizon.pdf}
+\caption{Long horizon, UNSW-IoTraffic: macro-F1 per test horizon for the fixed window at the SPRT's mean time, first flow, first-$k$, first flow + 5 min and the SPRT (threshold 5) in (a) \rate{100} and (b) \rate{10}; (c) random-forest window F1 ($T = 10$ min) per horizon and rate. The SPRT's mean decision times (min) at +0, +1, +2, +4 and latest are 26, 49, 32, 45, 44 at \rate{100} and 16, 50, 32, 46, 48 at \rate{10}.}
+\label{fig:long}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures_diot/fig6b_long_horizon.pdf}
+\caption{As Figure~\ref{fig:long}, D-IoT. The SPRT's mean decision times (min) at +0, +1, +8, +9 and latest are 70, 48, 51, 85, 60 at \rate{100} and 44, 13, 14, 38, 13 at \rate{10}. There is no horizon between +1 and +8 months because the capture has no IoT-only days in between.}
+\label{fig:long-diot}
+\end{figure}
+
+\subsection{Waiting for evidence helps until the model is stale}
+\label{sec:months:sprt}
+
+Table~\ref{tab:long} compares the SPRT with the fixed window at the SPRT's own mean decision time.
+On UNSW-IoTraffic the SPRT keeps a lead of \N{longf1.unsw.r100.test_p4.delta_sprt_fixed} to \N{longf1.unsw.r100.test_p2.delta_sprt_fixed} in macro-F1 at every horizon.
+On D-IoT the lead shrinks with time, from \N{longf1.diot.r100.plus0.delta_sprt_fixed} at +0 to \N{longf1.diot.r100.test_p8.delta_sprt_fixed} and \N{longf1.diot.r100.test_p9.delta_sprt_fixed} at +8 and +9~mo, and disappears in the latest week (\N{longf1.diot.r100.test_latest.delta_sprt_fixed}).
+Per device the picture is more cautious: the median difference is near zero at several horizons and most intervals include zero (\ref{app:exploratory}), because macro-F1 is moved by a few devices with large gains.
+Among the evidence-triggered rules, first flow + 5~min stays within about two F1 points of the SPRT at every horizon on both datasets, so no rule recovers what drift takes away.
+Restricting the comparison to the devices present in every horizon (\N{longf1.core.unsw.r100.plus0.n_devices} on UNSW-IoTraffic, \N{longf1.core.diot.r100.plus0.n_devices} on D-IoT) gives the same pattern: the SPRT leads the fixed window at every horizon on UNSW-IoTraffic, and on D-IoT the lead shrinks and is gone in the latest week (Table~\ref{tab:long-core}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Long horizon at \rate{100}: differences in macro-F1 at matched mean decision time.
+SPRT$-$fixed: SPRT minus the fixed window at the SPRT's mean time. First+5$-$SPRT: first flow + 5 min minus the SPRT at the rule's own mean time.
+Differences of seed means, without intervals.}
+\label{tab:long}
+\begin{tabular}{llrr}
+\toprule
+dataset & horizon & SPRT$-$fixed & first+5$-$SPRT\\
+\midrule
+UNSW-IoTraffic & +0 & \N{longf1.unsw.r100.plus0.delta_sprt_fixed} & \N{longf1.unsw.r100.plus0.delta_tau5}\\
+ & +1 mo & \N{longf1.unsw.r100.test_p1.delta_sprt_fixed} & \N{longf1.unsw.r100.test_p1.delta_tau5}\\
+ & +2 mo & \N{longf1.unsw.r100.test_p2.delta_sprt_fixed} & \N{longf1.unsw.r100.test_p2.delta_tau5}\\
+ & +4 mo & \N{longf1.unsw.r100.test_p4.delta_sprt_fixed} & \N{longf1.unsw.r100.test_p4.delta_tau5}\\
+ & latest & \N{longf1.unsw.r100.test_latest.delta_sprt_fixed} & \N{longf1.unsw.r100.test_latest.delta_tau5}\\
+D-IoT & +0 & \N{longf1.diot.r100.plus0.delta_sprt_fixed} & \N{longf1.diot.r100.plus0.delta_tau5}\\
+ & +1 mo & \N{longf1.diot.r100.test_p1.delta_sprt_fixed} & \N{longf1.diot.r100.test_p1.delta_tau5}\\
+ & +8 mo & \N{longf1.diot.r100.test_p8.delta_sprt_fixed} & \N{longf1.diot.r100.test_p8.delta_tau5}\\
+ & +9 mo & \N{longf1.diot.r100.test_p9.delta_sprt_fixed} & \N{longf1.diot.r100.test_p9.delta_tau5}\\
+ & latest & \N{longf1.diot.r100.test_latest.delta_sprt_fixed} & \N{longf1.diot.r100.test_latest.delta_tau5}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calibration under drift}
+\label{sec:months:calibration}
+
+Because the stopping rules read the classifier's probabilities, we also measure how well calibrated these probabilities remain, using the expected calibration error (ECE) at \rate{100}.
+On D-IoT the ECE rises from \N{trackA.diot.cal.r100.plus0.ece} at +0 to \N{trackA.diot.cal.r100.test_p8.ece} at +8~mo and \N{trackA.diot.cal.r100.test_latest.ece} in the latest week; at +8~mo the mean maximum probability is \N{trackA.diot.cal.r100.test_p8.mean_max_prob} while the accuracy is only \N{trackA.diot.cal.r100.test_p8.accuracy}, so the model is over-confident.
+On UNSW-IoTraffic the direction is reversed: in the latest week the mean maximum probability is \N{trackA.unsw.cal.r100.test_latest.mean_max_prob} against an accuracy of \N{trackA.unsw.cal.r100.test_latest.accuracy}.
+Miscalibration is thus a sign that the model is going stale, but its direction depends on the data; \ref{app:calibration} shows that it does not explain the differences between stopping rules.
+
+\paragraph{Summary}
+Stopping on evidence removes the cost of waiting, but it cannot repair a model that no longer matches the devices.
+Months after training, the model itself must be updated, which is the subject of our follow-up work.

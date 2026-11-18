@@ -1,0 +1,57 @@
+# Task M-b: Saidi-style rule baseline (simplified Saidi et al., IMC 2020).
+#
+# For every device a signature is the set of items it talks to in the training
+# period: DNS names ("dom:<name>") and destination IP:port pairs ("ep:<ip>:<port>").
+# At test time a device is declared when a fraction f of a candidate's signature
+# is observed among its rate-N test flows available in the episode window, under
+# the same export rule, episode grid, cap and budgets as Task L.  Everything else
+# (windows/baseline/data/split configs, rates, budgets, cap, episode step) is read
+# from the Task L accumulators config; only the fractions and the signature arms
+# live here.
+accumulators_config: configs/accumulators.yaml
+
+# Fraction-of-signature thresholds to sweep (deterministic, no seeds).  The
+# owner's range is 10-100%; 0.01/0.02/0.05 are added so devices with large
+# signatures (AmazonEcho ~200 items) are not penalised by needing 20+ items.
+fractions: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+# Signature arms, each written to its own output block.  "signature_rate: same"
+# builds the signature from the same-rate training split (the model-rate arm);
+# any number builds it once from that rate's training split (the reference rate).
+arms:
+  - name: main
+    kinds: [domain, endpoint]
+    drop_shared: true
+    signature_rate: 1
+  - name: domain
+    kinds: [domain]
+    drop_shared: true
+    signature_rate: 1
+  - name: endpoint
+    kinds: [endpoint]
+    drop_shared: true
+    signature_rate: 1
+  - name: keep_shared
+    kinds: [domain, endpoint]
+    drop_shared: false
+    signature_rate: 1
+  - name: same_rate
+    kinds: [domain, endpoint]
+    drop_shared: true
+    signature_rate: same
+
+# Task L outputs read back for the comparison table (produced by
+# scripts/run_accumulators.py).  Config-driven so the final mirror can redirect
+# them under results/final/.
+accumulators_summary_csv: results/accumulators/summary.csv
+accumulators_sprt_csv: results/accumulators/sprt.csv
+
+output:
+  signatures_csv: results/saidi/signatures.csv
+  fixed_csv: results/saidi/fixed.csv
+  adaptive_csv: results/saidi/adaptive.csv
+  per_device_csv: results/saidi/per_device.csv
+  compare_csv: results/saidi/compare.csv
+  report_md: results/saidi/report.md
+  figure: results/figures/saidi_acc_vs_time.png
+

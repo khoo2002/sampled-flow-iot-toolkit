@@ -1,0 +1,24 @@
+\section{Robustness and ablations}
+\label{app:robustness}
+Table~\ref{tab:bernoulli} compares systematic and Bernoulli sampling, Table~\ref{tab:rules} the three window rules and the effect of scaling the flow timeouts with $N$, and Table~\ref{tab:ablation} the feature and labelling ablations. All are UNSW-IoTraffic, random forest, $T = 10$~min.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Systematic versus Bernoulli 1-in-$N$ sampling.}
+\label{tab:bernoulli}
+\resizebox{\linewidth}{!}{\input{tables/table_bernoulli}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Window rules (start, export, span): window macro-F1, coverage and covered-window F1, and window macro-F1 when the flow timeouts are scaled with $N$.}
+\label{tab:rules}
+\resizebox{\linewidth}{!}{\input{tables/table_rules}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Ablations: window macro-F1 of the main setting and the change when the source port is removed, the timeouts are scaled with $N$, or device-to-device flows are dropped.}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{\input{tables/table_ablation}}
+\end{table}

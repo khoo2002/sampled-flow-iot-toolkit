@@ -1,0 +1,6 @@
+row,label,rate,t09_minutes,reached,n_episodes,undecided_share,operating_threshold
+0,Phase 0,1,2.7051466468388985,True,3992,0.0,1.0
+1,raw scores,1,2.7047366820953123,True,3992,0.0,1.0
+2,export timing,1,3.390170583683904,True,3992,0.000250501002004008,1.0
+3,availability universe,1,3.3704649733736676,True,3995,0.0,1.0
+4,240-min cap,1,6.878739299969909,True,3833,0.0,1.0

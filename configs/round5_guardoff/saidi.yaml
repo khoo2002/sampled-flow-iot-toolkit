@@ -1,0 +1,56 @@
+# Round 5 follow-up (owner item 3): sensitivity run with the train/test session guard OFF
+# (boundary_policy: keep). Copy of configs/final/saidi.yaml (accumulators_config, outputs) with only the noted change.
+accumulators_config: configs/round5_guardoff/accumulators.yaml
+fractions:
+- 0.01
+- 0.02
+- 0.05
+- 0.1
+- 0.2
+- 0.3
+- 0.4
+- 0.5
+- 0.6
+- 0.7
+- 0.8
+- 0.9
+- 1.0
+arms:
+- name: main
+  kinds:
+  - domain
+  - endpoint
+  drop_shared: true
+  signature_rate: 1
+- name: domain
+  kinds:
+  - domain
+  drop_shared: true
+  signature_rate: 1
+- name: endpoint
+  kinds:
+  - endpoint
+  drop_shared: true
+  signature_rate: 1
+- name: keep_shared
+  kinds:
+  - domain
+  - endpoint
+  drop_shared: false
+  signature_rate: 1
+- name: same_rate
+  kinds:
+  - domain
+  - endpoint
+  drop_shared: true
+  signature_rate: same
+accumulators_summary_csv: results/final/round5/guardoff/accumulators/summary.csv
+accumulators_sprt_csv: results/final/round5/guardoff/accumulators/sprt.csv
+output:
+  signatures_csv: results/final/round5/guardoff/saidi/signatures.csv
+  fixed_csv: results/final/round5/guardoff/saidi/fixed.csv
+  adaptive_csv: results/final/round5/guardoff/saidi/adaptive.csv
+  per_device_csv: results/final/round5/guardoff/saidi/per_device.csv
+  compare_csv: results/final/round5/guardoff/saidi/compare.csv
+  report_md: results/final/round5/guardoff/saidi/report.md
+  figure: results/final/round5/guardoff/saidi/saidi_acc_vs_time.png

@@ -1,0 +1,13 @@
+N,method,tstar_minutes,flag
+10,measured_packet,3.651334343832214,reached
+10,pred_A_insample,3.8383563072609745,reached
+10,pred_A_oos,3.943983607470349,reached
+10,pred_A_sampled,3.7775304806872514,reached
+100,measured_packet,40.880632005819464,reached
+100,pred_A_insample,46.362418964695344,reached
+100,pred_A_oos,46.497362371682115,reached
+100,pred_A_sampled,43.959169110344156,reached
+1000,measured_packet,,not_reached
+1000,pred_A_insample,,not_reached
+1000,pred_A_oos,,not_reached
+1000,pred_A_sampled,,not_reached

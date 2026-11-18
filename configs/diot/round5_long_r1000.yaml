@@ -1,0 +1,46 @@
+# Round 5 (R5-1b): adaptive non-SPRT baselines on the Task L-b LONG-HORIZON
+# episodes.  Everything that defines the Task L-b universe (rates, seeds, model,
+# budgets, SPRT thresholds, horizon episode grid, device sets) is read from the
+# final accumulators-long config; this file only adds the new method grids, the
+# anytime budget grid and the Round 5 output paths.
+# New outputs never touch results/final/* except under results/final/round5/.
+accumulators_long_config: configs/diot/accumulators_long.yaml
+
+output_dir: results/final/diot/round5_episodes/long_r1000
+dump_dir: data/interim/diot/round5
+
+# New adaptive methods (same grids as R5-1a).
+first_k:
+  - 2
+  - 3
+  - 5
+first_tau_minutes:
+  - 1
+  - 2
+  - 5
+  - 10
+  - 20
+
+# Budgets used for the per-episode anytime columns of the dump (minutes).
+anytime_budgets_minutes:
+  - 1
+  - 2
+  - 5
+  - 10
+  - 20
+  - 30
+  - 60
+  - 120
+  - 240
+
+# Outputs (relative to output_dir) and the per-rate dump prefix.
+outputs:
+  adaptive_csv: adaptive_long.csv
+  matched_time_csv: matched_time_long.csv
+  wilcoxon_csv: wilcoxon_long.csv
+dump_prefix: episodes_long
+
+# SPRT matched-time interpolation target (minutes); kept for parity with the
+# R5-1a config.  The long-horizon matched-time table reads SPRT at each new
+# method's own seed-mean decision time instead.
+matched_time_target_minutes: 30.0

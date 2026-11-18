@@ -1,0 +1,49 @@
+# Task O: compact learned accumulator (GRU) on the Task L episodes.
+#
+# The episode grid, cap, budgets, label set, calibration days, model family and
+# the export timing are all read from the Task L accumulators config; only the
+# GRU itself and its comparisons live here.  The GRU trains on the calibration
+# episodes (2016-11-21/22) using the AUXILIARY per-rate RF probabilities, and is
+# tested on the Task L test episodes with the MAIN per-rate RF probabilities.
+accumulators_config: configs/accumulators.yaml
+
+# Sampling augmentation: the GRU sees the union of the calibration sequences at
+# these rates, mixed in every batch.  This list is fixed (the augmentation set),
+# independently of the --rates used for the test side.
+augment_rates: [1, 10, 100, 1000]
+
+# Model and optimisation (1-layer GRU, hidden 64, Adam, early stopping).
+hidden: 64
+learning_rate: 0.001
+batch_size: 64
+max_epochs: 30
+patience: 4
+# Validation = calibration episodes whose start is in the last 25% of the grid.
+validation_share: 0.25
+
+# CPU threads for the RF fits and GRU training; the single-step inference probe
+# always uses 1 thread.  4 = the performance-core threads of this i5-1235U (2 P
+# + 8 E cores); 10 threads made the small GRU much slower (E-core stragglers).
+threads: 4
+
+# Adaptive-stopping confidence thresholds.
+p_values: [0.5, 0.7, 0.8, 0.9, 0.95, 0.99]
+
+# Single-step CPU inference probe.
+time_repetitions: 10000
+
+# Comparison settings against Task L.
+compare_budgets: [5, 10, 30, 60]
+best_at_minutes: 10
+matched_time_target_minutes: 30.0
+task_l_dir: results/accumulators
+
+output:
+  summary_csv: results/gru_accumulator/summary.csv
+  adaptive_csv: results/gru_accumulator/adaptive.csv
+  training_csv: results/gru_accumulator/training.csv
+  wilcoxon_csv: results/gru_accumulator/wilcoxon.csv
+  matched_time_csv: results/gru_accumulator/matched_time.csv
+  report_md: results/gru_accumulator/report.md
+  figure: results/figures/gru_acc.png
+

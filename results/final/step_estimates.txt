@@ -1,0 +1,61 @@
+# Step estimates (minutes) made 2026-10-06 16:10 after the 7-day exports (35 min vs 25 est.).
+# Stop rule (owner): any step > 3x its estimate, or total > 12 h (start 15:32 -> stop by 03:32).
+seven:crosscheck 5
+seven:sanity 5
+seven:baseline 20
+seven:windows 30
+seven:windows-scaled 30
+seven:windows-train1 20
+seven:ablations 40
+seven:rules-report 3
+seven:coverage-fit 20
+seven:accumulate 15
+seven:accumulators 50
+seven:saidi 5
+seven:gru 25
+seven:determinism 15
+long:flows-long-1 30
+long:flows-long-sampled 60
+long:sanity-long 3
+long:long 75
+long:long-train1 60
+long:sweep 90
+long:sweep-report 10
+long:accumulators-long 25
+longabl:flows-long-scaled 150
+longabl:ablations-long 240
+reports:train-rate-report 5
+# Re-estimate 2026-10-06 17:15 after the baseline stop (baseline: 9/80 jobs in 39 min single-threaded,
+# load ~6.5). 7-day steps re-planned over three lanes (scripts/run_final_v2.sh); later lines override.
+seven:windows 75
+seven:windows-scaled 75
+seven:windows-train1 60
+seven:ablations 150
+seven:coverage-fit 30
+seven:accumulate 30
+seven:accumulators 90
+seven:saidi 10
+seven:gru 40
+seven:determinism 20
+seven:baseline 270
+bernoulli:flows 30
+bernoulli:windows 75
+bernoulli:coverage-fit 30
+bernoulli:accumulators 90
+# Re-estimate 2026-10-06 20:20 (v4 launcher; ~10 single-threaded processes in parallel, so x1.3 on the long runs).
+long:flows-long-sampled 15
+long:sanity-long 5
+long:long 100
+long:long-train1 80
+long:sweep 120
+long:sweep-report 15
+long:accumulators-long 35
+seven:abl-no-src-port 75
+seven:abl-d2d-dropped 75
+seven:ablations 10
+seven:rules-report 5
+longabl:abl-no-src-port 100
+longabl:abl-d2d-dropped 100
+longabl:flows-long-scaled 150
+longabl:abl-scaled 100
+longabl:ablations-long 10

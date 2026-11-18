@@ -1,0 +1,10 @@
+# Round 5 (R5-2): window-length sweep on the 7-day setup (scripts/run_sweep_7day.py).
+# Setup = the final 7-day window run (configs/final/windows.yaml: export rule, same-rate
+# training, RF n_jobs=1, baseline seeds); only the T grid is the Task K one.
+windows_config: configs/final/windows.yaml
+model: random_forest
+bin_minutes: [1, 2, 5, 10, 30, 60]
+acceptance_csv: results/final/window_summary_export.csv
+output:
+  universe_parquet: data/interim/final/round5/sweep7/universe.parquet
+  predictions_parquet: data/interim/final/round5/sweep7/window_preds.parquet

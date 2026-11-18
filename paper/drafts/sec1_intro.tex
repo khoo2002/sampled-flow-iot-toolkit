@@ -1,0 +1,48 @@
+\section{Introduction}
+\label{sec:intro}
+
+Networks now carry far more IoT devices than they were designed to manage.
+Operators need an inventory of these devices to apply per-type access policies, to find models with known vulnerabilities, and to notice when a device begins to behave like something else.
+Botnets built from unmanaged devices have shown what the absence of such an inventory costs \cite{antonakakis2017}.
+A long line of work therefore identifies devices from their network traffic and reports accuracies close to 100\,\% \cite{miettinen2017,sivanathan2019tmc,kostas2022iotdevid,kostas2025gemid}.
+
+\paragraph{The telemetry operators actually have}
+These results assume that the observer sees every packet, which operators rarely do.
+Routers and switches export flow records, and at non-trivial link speeds they build those records from a sample of the packets: sampled NetFlow and IPFIX select one packet in $N$ \cite{rfc3954,rfc7011,rfc5475}, and sFlow is built around 1-in-$N$ packet sampling \cite{rfc3176}; sFlow exports the sampled packets themselves rather than flow records, and a collector that builds flows from them sees the same kept packets as the flow meter in our setting.
+Sampling is a deliberate design choice of the exporter and the normal input of flow collectors.
+Device identification additionally needs per-device visibility, and two common settings provide both.
+In enterprise and campus networks, access and distribution switches export sFlow or sampled NetFlow from inside the LAN, before address translation, so each record carries the device's own address.
+Operators that see subscriber traffic without NAT, for example over native IPv6, likewise observe distinct device addresses.
+This paper studies identification in this setting: per-device sampled flow records, a closed set of known devices, and an observer that must decide which device it is observing.
+
+\paragraph{What is known, and what is missing}
+Sampling is known to hurt traffic classification.
+Carela-Espa{\~n}ol et al.\ showed that it degrades per-flow application classification, traced the damage to feature-estimation error, flow loss and flow splitting, and recovered much of the accuracy by training at the sampling rate used at test time \cite{carelaespanol2011}.
+For device identification, Maali et al.\ found AUCPR drops of about two thirds at \rate{100} for published models trained on unsampled traffic \cite{maali2025}, and Saidi et al.\ observed that detecting IoT products in sampled ISP data takes hours to days \cite{saidi2020}.
+None of these studies explains \emph{why} device identification fails under sampling, or \emph{how long} a device must be observed before a decision can be trusted.
+
+\paragraph{Our observation}
+We answer both questions by scoring identification as an operator experiences it: per device and per time window, with a window that contains no sampled flow counted as an error.
+Seen this way, sampling mainly removes evidence rather than confusing the classifier.
+At \rate{100} with 10-minute windows on UNSW-IoTraffic, \N{round5.c1.7day.rf.r100.t10.loss_empty} of the \N{round5.c1.7day.rf.r100.t10.gap} macro-F1 gap to unsampled traffic comes from windows without any sampled flow, while windows that contain a flow are classified with macro-F1 \N{round5.c1.7day.rf.r100.t10.covered_f1} (Figure~\ref{fig:f1cov}).
+The same holds on the D-IoT dataset, recorded seven years later (\N{diot.c1.7day.rf.r100.t10.loss_empty} of \N{diot.c1.7day.rf.r100.t10.gap}).
+The central question therefore shifts from \emph{which model} to \emph{when to decide}.
+
+\paragraph{Approach and findings}
+Three results follow.
+First, published losses under sampling mix two effects: windows without evidence, and a mismatch between training and test sampling rates; training at the deployment rate removes the second but not the first, because an empty window stays empty.
+Second, the waiting time for evidence is predictable: a window with $n$ packets is empty with probability $(1-1/N)^n$, and with a device's packet counts per active window, estimated from past traffic, this forecasts coverage accurately, whereas a Poisson model with the calendar-average rate underestimates it for sparse devices.
+Third, rules that stop when evidence arrives, rather than when a clock expires, reach a useful accuracy several times sooner, beat a fixed window at equal mean decision time on both datasets, and decide close to the time the coverage model forecasts.
+
+\paragraph{Contributions}\sloppy
+\begin{itemize}
+\item \textbf{A window-level evaluation of identification under packet sampling}, with a decomposition of the accuracy loss into missing evidence and misclassification; missing evidence dominates on both datasets (Section~\ref{sec:sampling}).
+\item \textbf{The size and the limit of rate mismatch.} Training on unsampled flows lowers window macro-F1 at \rate{100} from \N{c2.r100.t10.window_f1.same} to \N{c2.r100.t10.window_f1.train1}; same-rate training, proposed by Carela-Espa{\~n}ol et al.\ for flows, repairs this for device windows but leaves the empty-window loss untouched (Section~\ref{sec:sampling}).
+\item \textbf{A count-based coverage model} fitted on past traffic, which forecasts coverage on later days with a packet-level mean absolute error of \N{oos.unsw.mae.pred_A_oos} (UNSW-IoTraffic) and \N{oos.diot.mae.pred_A_oos} (D-IoT), and an account of when a Poisson shortcut works and when it does not (Section~\ref{sec:theory}).
+\item \textbf{Stopping on evidence.} Evidence-triggered rules reach macro-F1 0.9 at \rate{100} in \N{round5.t9.7day.r100.sprt} instead of \N{round5.t9.7day.r100.fixed}~minutes (\N{diot.t09.r100.sprt} instead of \N{diot.t09.r100.fixed} on D-IoT) and beat a fixed window at equal mean time on both datasets. Simple rules and an SPRT-style test perform alike; the latter offers one threshold for the error--delay trade-off (Section~\ref{sec:deciding}).
+\item \textbf{The limit over months.} Up to ten months after training the benefit of waiting shrinks and the classifier becomes miscalibrated, so a stale model, not the stopping rule, becomes the bottleneck (Section~\ref{sec:months}).
+\item \textbf{An open, deterministic toolkit} in which every number in this paper is generated from stored experiment outputs (\ref{app:impl:software} describes its software, inputs, outputs and registry of numbers; the code is at \url{https://github.com/khoo2002/sampled-flow-iot-toolkit}).
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work and Section~\ref{sec:setting} defines the setting, data and evaluation.
+Sections~\ref{sec:sampling} to~\ref{sec:months} present the findings in the order above, Section~\ref{sec:discussion} discusses implications and threats to validity, and Section~\ref{sec:conclusion} concludes.

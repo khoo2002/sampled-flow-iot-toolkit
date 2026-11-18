@@ -1,0 +1,63 @@
+% Paper 1 scaffold (elsarticle). Sections 3-5 only; abstract, introduction, related work, sections 6-9 come later.
+% Build: python scripts/make_tex_numbers.py  (writes generated/numbers.tex), then pdflatex/bibtex twice.
+% Every number is \N{registry.key}; see generated/numbers_index.md. Never type a number by hand.
+% % CLAIM   = a claim sentence the author must check and own.
+% % TODO(author) = a place that needs the author's judgement.
+\documentclass[preprint,review,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\input{generated/numbers.tex}
+% \N{key}: value of a registry key. \detokenize lets keys contain "_".
+\newcommand{\N}[1]{\csname num@\detokenize{#1}\endcsname}
+\newcommand{\rate}[1]{1\!:\!#1}
+
+\graphicspath{{figures/}{figures_diot/}}
+
+\journal{Computer Networks}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Identifying IoT Devices from Sampled Flow Telemetry: Coverage Loss and Adaptive Stopping}
+\author{[Author]}
+\address{Xiamen University Malaysia}
+\begin{abstract}
+\input{drafts/abstract}
+\end{abstract}
+\begin{keyword}
+IoT device identification \sep sampled flow telemetry \sep NetFlow \sep sequential testing
+\end{keyword}
+\end{frontmatter}
+
+\input{drafts/sec1_intro}
+\input{drafts/sec2_related}
+\input{tables/positioning_table}
+
+\input{sections/sec3_setting}
+\input{sections/sec4_sampling_hurts}
+\input{sections/sec5_coverage_theory}
+
+\input{sections/sec6_deciding}
+\input{sections/sec7_months}
+\input{drafts/sec8_discussion}
+\input{drafts/sec9_conclusion}
+\section*{Data and code availability}
+UNSW-IoTraffic and Deakin D-IoT are public datasets. The code, configuration and the registry that generates every number in this paper are available at \textit{[repository URL]}. % TODO(author)
+
+
+
+\input{sections/appendix}
+\input{drafts/appendix_robustness}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs,drafts/refs_new}
+
+\end{document}

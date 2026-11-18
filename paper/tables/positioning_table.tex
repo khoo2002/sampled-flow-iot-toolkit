@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Positioning. \emph{Sampled}: evaluated on 1-in-$N$ packet-sampled flow records. \emph{Miss = error}: per device--time window, with a window without evidence counted as an error. \emph{Stops on evidence}: the decision time adapts to the evidence. Details and quotes: \texttt{paper/tables/positioning\_answers.md} in the code archive.}
+\label{tab:positioning}
+\resizebox{\linewidth}{!}{\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright}p{2.6cm}ccc>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Work & Input & Sampled & Miss = error & Stops on evidence & Drift tested \\
+\midrule
+Sivanathan et al.\ \cite{sivanathan2019tmc} & hourly flows, DNS, NTP (full) & -- & -- & -- & -- \\
+IoTDevID \cite{kostas2022iotdevid} & packet headers (full) & -- & -- & -- & -- \\
+GeMID \cite{kostas2025gemid} & packet headers (full) & -- & -- & -- & cross-year only \\
+DRID \cite{liang2026drid} & window graphs (full) & window subsets & -- & -- & -- \\
+Ciechonski et al.\ \cite{ciechonski2026} & flows after power-on (full) & -- & -- & fixed 10--105\,s & -- \\
+Pashamokhtari et al.\ \cite{pashamokhtari2023} & IPFIX from full captures & -- & -- & partly & 1--3 months \\
+Carela-Espa\~nol et al.\ \cite{carelaespanol2011} & NetFlow v5 (applications) & $\checkmark$ & per flow & -- & 3 months \\
+Saidi et al.\ \cite{saidi2020} & sampled ISP/IXP flows & $\checkmark$ & fixed bins & -- & 2 weeks \\
+Maali et al.\ \cite{maali2025} & flow features & $\checkmark$ & -- & -- & 1 week--12 months \\
+Azizi et al.\ \cite{azizi2026} & IPFIX (full) & -- & -- & -- & 24 months \\
+CUMAD \cite{mainuddin2023cumad} & packet statistics (full) & -- & -- & SPRT & -- \\
+\midrule
+This paper & 1-in-$N$ sampled flows & $\checkmark$ & $\checkmark$ & $\checkmark$ & up to 10 months \\
+\bottomrule
+\end{tabular}}
+\end{table}

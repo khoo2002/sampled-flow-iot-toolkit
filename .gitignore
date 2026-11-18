@@ -1,0 +1,87 @@
+# --- Python caches and virtualenvs ---
+__pycache__/
+*.pyc
+.venv
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Data ---
+# Large data files are never committed. The .gitkeep placeholder keeps each
+# otherwise-empty directory present in the repository.
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Results ---
+# Keep the placeholder, written notes and the baseline summary table.
+results/*
+!results/.gitkeep
+!results/*.md
+!results/baseline_summary.csv
+!results/baseline_summary_*.csv
+# Round 2 summary tables (small).
+!results/window_summary*.csv
+!results/ablation_summary*.csv
+!results/long_horizon_summary*.csv
+!results/long_horizon_aut*.csv
+!results/availability.csv
+!results/baseline_report.md
+!results/figures/
+!results/figures/*.png
+# Round 3 Phase 0 outputs (small CSV / markdown).
+!results/theory/
+!results/accumulate/
+# Task L accumulators (small CSV / markdown).
+!results/accumulators/
+# Task M-b Saidi rule baseline (small CSV / markdown / JSON).
+!results/saidi/
+# Task O GRU accumulator (small CSV / markdown / JSON).
+!results/gru_accumulator/
+# Task J-b determinism table and the provenance sidecars (small JSON).
+!results/determinism.csv
+!results/*.meta.json
+!results/theory/*.meta.json
+!results/accumulate/*.meta.json
+!results/accumulators/*.meta.json
+!results/gru_accumulator/*.meta.json
+# Task K sweep provenance (small JSON).
+!results/sweep/
+!results/sweep/*.meta.json
+# Task J-c window-rule summary table.
+!results/rules_summary.csv
+
+# --- Captures and archives ---
+*.pcap
+*.pcapng
+*.zip
+
+# Round 4: the final paper results are committed in full (11 MB, 227 files).
+!results/final/
+!results/final/**
+
+# Run logs (keep out of commits; a few older ones are already tracked and stay as they are)
+results/final/**/*.log
+results/final/**/*_log.txt
+results/final/**/*run_log*.txt
+results/final/**/activity_log.txt
+results/final/**/watchdog_log.txt
+
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz
+paper/sections/*.aux
+
+# --- Review rounds: build folder of scripts/review_docx.py ---
+paper/review/_build/

@@ -1,0 +1,39 @@
+{
+  "table1_datasets": [
+    "data/interim/final/flows/export_log.csv",
+    "data/interim/final/flows_long/export_log.csv",
+    "results/final/sampling_sanity_flows.csv",
+    "results/final/long_horizon_design.json",
+    "results/final/availability.csv"
+  ],
+  "table_rules": [
+    "results/final/rules_summary.csv"
+  ],
+  "table_t09": [
+    "results/final/accumulators/t09.csv",
+    "results/final/saidi/adaptive.csv",
+    "results/final/gru_accumulator/adaptive.csv"
+  ],
+  "table_long_horizon": [
+    "results/final/accumulators_long/summary.csv",
+    "results/final/accumulators_long/sprt.csv",
+    "results/final/accumulators_long/first_flow.csv",
+    "results/final/accumulators_long/wilcoxon.csv"
+  ],
+  "table_ablation": [
+    "results/final/ablation_summary.csv",
+    "results/final/ablation_summary_long.csv"
+  ],
+  "table_bernoulli": [
+    "results/final/bernoulli_summary.csv"
+  ],
+  "positioning": [
+    "PAPER1_PLAN.md",
+    "results/README.md",
+    "scripts/run_saidi.py",
+    "src/iotdrift/eval/saidi.py",
+    "src/iotdrift/models/dns_tfidf.py",
+    "src/iotdrift/eval/aut.py",
+    "configs/data.yaml"
+  ]
+}

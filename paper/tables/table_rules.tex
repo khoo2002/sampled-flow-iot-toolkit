@@ -1,0 +1,14 @@
+% source: results/final/rules_summary.csv
+% RF, T = 10 min, fixed timeouts; window F1 / coverage / covered-window F1 per window rule, plus the scaled-timeout window F1 per rule (3 decimals).
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{start} & \multicolumn{3}{c}{export} & \multicolumn{3}{c}{span} & \multicolumn{3}{c}{scaled win F1} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10} \cmidrule(lr){11-13}
+rate & win F1 & cov & cF1 & win F1 & cov & cF1 & win F1 & cov & cF1 & start & export & span \\
+\midrule
+1:1 & 0.996 & 1.000 & 0.996 & 0.971 & 1.000 & 0.971 & 0.996 & 1.000 & 0.996 & 0.996 & 0.971 & 0.996 \\
+1:10 & 0.871 & 0.941 & 0.903 & 0.850 & 0.939 & 0.892 & 0.901 & 0.971 & 0.913 & 0.706 & 0.613 & 0.874 \\
+1:100 & 0.739 & 0.681 & 0.944 & 0.719 & 0.677 & 0.938 & 0.771 & 0.691 & 0.953 & 0.504 & 0.406 & 0.825 \\
+1:1000 & 0.252 & 0.174 & 0.735 & 0.243 & 0.175 & 0.716 & 0.248 & 0.174 & 0.735 & 0.157 & 0.153 & 0.286 \\
+\bottomrule
+\end{tabular}

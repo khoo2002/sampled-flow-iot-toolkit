@@ -1,0 +1,9 @@
+# D-IoT: window-length sweep on the 7-day setup (scripts/run_sweep_7day.py), as configs/round5_sweep7.yaml.
+# The acceptance check reproduces the D-IoT 7-day window run (seven:windows step).
+windows_config: configs/diot/windows.yaml
+model: random_forest
+bin_minutes: [1, 2, 5, 10, 30, 60]
+acceptance_csv: results/final/diot/window_summary_export.csv
+output:
+  universe_parquet: data/interim/diot/sweep7/universe.parquet
+  predictions_parquet: data/interim/diot/sweep7/window_preds.parquet

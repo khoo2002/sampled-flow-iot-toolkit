@@ -1,0 +1,6 @@
+metric,rate,value
+packets_1to1,1,5678343
+flows,1,258046
+flows,10,129313
+flows,100,26924
+flows,1000,4251

@@ -1,0 +1,67 @@
+# Evidence-accumulation test (Task P0-2): config-driven.
+#
+# Reuses the Round 2 window pipeline (same label set, chronological split,
+# train at the test rate, mean-probability H-minute windows) and adds
+# calibration, sliding / Bayesian accumulation and SPRT stopping.
+
+windows_config: configs/windows.yaml   # for baseline_config, use_src_port, timeout_mode
+
+# Task P0-2 is a Phase 0 record: it keeps the Round 2 flow-start rule, so its
+# reproduction check against results/window_metrics.json stays exact.  The
+# Round 3 main rule is "export" (see configs/windows.yaml).
+window_rule: start
+
+# Input read back for the Round 2 sanity check: the Task F window metrics
+# (produced by configs/windows.yaml).  Config-driven so the final mirror can
+# redirect it under results/final/.
+window_metrics_json: results/window_metrics.json
+
+# The `--final` flag pins n_jobs=1 for the model (and `deterministic: true` for
+# LightGBM) and appends `_final` to every output name (summary_final.csv, ...),
+# so a final reproducible run never overwrites the development outputs.
+model: random_forest
+rates: [1, 10, 100, 1000]
+seeds: [0]
+
+# Extra seeds only at this rate, to report the seed spread of the go/no-go rate.
+extra_seeds_rate: 100
+extra_seeds: [1, 2]
+
+# Minute grid step for the sliding/Bayesian decisions (1 = every minute).
+step_minutes: 1
+
+# Decision horizons in minutes (the fixed method's non-overlapping window bins).
+horizons: [1, 2, 5, 10, 20, 30, 60]
+
+# Calibration: smoothing floor and the bounded temperature search.
+smoothing_eps: 0.001
+temperature_bounds: [0.05, 20]
+ece_bins: 15
+
+# SPRT episodes: starts every 10 min, decision window 60 min.
+sprt:
+  episode_every_minutes: 10
+  max_minutes: 60
+  thresholds: [0.5, 1, 2, 3, 5, 8, 12, 20]
+
+# GO / NO-GO thresholds.
+go:
+  rate: 100
+  target_f1: 0.9
+  saving: 0.30
+  f1_gain: 0.05
+  min_h_for_gain: 5
+  match_horizons: [5, 10, 20, 30, 60]
+
+output:
+  summary_csv: results/accumulate/summary.csv
+  sprt_csv: results/accumulate/sprt.csv
+  calibration_csv: results/accumulate/calibration.csv
+  t09_csv: results/accumulate/t09.csv
+  episode_csv: results/accumulate/episode.csv
+  sprt_export_csv: results/accumulate/sprt_export.csv
+  report_md: results/accumulate/report.md
+  f1_figure: results/figures/accum_f1_vs_H.png
+  sprt_figure: results/figures/accum_sprt.png
+  reliability_figure: results/figures/reliability.png
+  episode_figure: results/figures/accum_episode.png

@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Macro-F1 of the fixed window against its length $T$ (minutes), seed mean, 7-day window. Values of 0.9 or more in bold.}
+\label{tab:fixedcurve}
+\begin{tabular}{llrrrrr}
+\toprule
+dataset & rate & 10 & 30 & 60 & 120 & 240\\
+\midrule
+UNSW-IoTraffic & 1:1 & 0.794 & 0.849 & 0.887 & \textbf{0.933} & \textbf{0.993}\\
+ & 1:10 & 0.769 & 0.832 & 0.855 & 0.884 & \textbf{0.921}\\
+ & 1:100 & 0.672 & 0.818 & 0.872 & \textbf{0.916} & \textbf{0.960}\\
+\addlinespace
+D-IoT & 1:1 & 0.697 & 0.792 & 0.866 & \textbf{0.932} & \textbf{1.000}\\
+ & 1:10 & 0.800 & 0.861 & 0.897 & \textbf{0.930} & \textbf{0.969}\\
+ & 1:100 & 0.564 & 0.732 & 0.826 & 0.888 & \textbf{0.926}\\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

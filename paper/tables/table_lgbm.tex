@@ -1,0 +1,17 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+dataset & rate & \multicolumn{2}{c}{window F1} & \multicolumn{2}{c}{coverage} & \multicolumn{2}{c}{covered F1}\\
+ & & RF & LightGBM & RF & LightGBM & RF & LightGBM\\
+\midrule
+UNSW-IoTraffic & 1:1 & 0.971 & 0.970 & 1.000 & 1.000 & 0.971 & 0.970\\
+ & 1:10 & 0.850 & 0.846 & 0.939 & 0.939 & 0.892 & 0.888\\
+ & 1:100 & 0.719 & 0.716 & 0.677 & 0.677 & 0.938 & 0.944\\
+ & 1:1000 & 0.243 & 0.250 & 0.175 & 0.175 & 0.716 & 0.732\\
+\addlinespace
+D-IoT & 1:1 & 0.959 & 0.975 & 1.000 & 1.000 & 0.959 & 0.975\\
+ & 1:10 & 0.915 & 0.890 & 0.906 & 0.906 & 0.957 & 0.932\\
+ & 1:100 & 0.613 & 0.608 & 0.596 & 0.596 & 0.904 & 0.895\\
+ & 1:1000 & 0.188 & 0.171 & 0.166 & 0.166 & 0.640 & 0.632\\
+\addlinespace
+\bottomrule
+\end{tabular}

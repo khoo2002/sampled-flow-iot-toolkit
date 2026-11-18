@@ -1,0 +1,17 @@
+rate,true_device,declared,trigger_items,n,median_time,median_trigger_packets
+1,SamsungSmartThings,TPLinkSmartPlug,ep:176.58.109.199:123,24,118.13276666666667,2.0
+1,SamsungSmartThings,TPLinkSmartPlug,ep:46.101.52.119:123,7,32.12585,2.0
+1,LiFXBulb,AwairAirQuality,ep:204.2.134.163:123,5,12.725033333333334,2.0
+1,SamsungSmartThings,TPLinkSmartPlug,ep:178.62.16.103:123,5,22.534566666666667,2.0
+1,LiFXBulb,SamsungCamera,ep:209.133.217.165:123,3,7.719516666666666,2.0
+1,SamsungSmartThings,TPLinkSmartPlug,ep:82.219.4.31:123,3,12.506366666666667,2.0
+1,LiFXBulb,SamsungSmartThings,ep:85.214.194.162:123,2,7.729799999999999,2.0
+1,LiFXBulb,SamsungSmartThings,ep:91.121.165.146:123,2,7.708600000000001,2.0
+1,SamsungSmartThings,TPLinkSmartPlug,ep:178.79.160.57:123,2,7.581099999999999,2.0
+1,SamsungSmartThings,TPLinkSmartPlug,ep:193.188.205.101:123,2,7.489266666666667,2.0
+1,LiFXBulb,SamsungSmartThings,ep:146.0.32.144:123,1,7.714283333333333,2.0
+1,LiFXBulb,TPLinkSmartPlug,ep:82.219.4.31:123,1,7.729583333333333,2.0
+10,AwairAirQuality,TPLinkSmartPlug,ep:46.101.52.119:123,2,72.12533333333333,1.0
+10,LiFXBulb,SamsungSmartThings,ep:85.214.194.162:123,1,2.723116666666667,1.0
+10,LiFXBulb,TPLinkSmartPlug,ep:82.219.4.31:123,1,7.724816666666666,1.0
+10,SamsungSmartThings,TPLinkSmartPlug,ep:193.188.205.101:123,1,2.4842833333333334,1.0

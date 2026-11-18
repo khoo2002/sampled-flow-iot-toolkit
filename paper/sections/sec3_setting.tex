@@ -1,0 +1,151 @@
+\section{Setting, data and evaluation}
+\label{sec:setting}
+
+This section defines what the observer sees, which data we use, how flow records are formed under sampling, and how identification is scored.
+Figure~\ref{fig:pipeline} summarises the pipeline, Figure~\ref{fig:timeline} follows one device through it, and Table~\ref{tab:notation} lists the notation.
+
+\subsection{Observer and task}
+\label{sec:setting:setting}
+
+We consider an observer that receives IoT traffic only as sampled flow records.
+A router or switch keeps one packet in $N$ and builds flow records from the kept packets; Section~\ref{sec:intro} describes the deployments in which this occurs.
+The observer can attribute each record to a device, for example by its MAC or IP address inside the network, and must name the device from the records it has received.
+On UNSW-IoTraffic each device is a distinct product, so the label is the device itself; on D-IoT, where two units of the same model are present, the label is the device model.
+The label set is closed and consists of the devices seen in training.
+A device outside this set is always assigned one of the known labels, and the stopping rules of Section~\ref{sec:deciding} cannot detect it; we discuss this risk in Section~\ref{sec:discussion:limits} and leave open-set identification to future work.
+
+We write the sampling rate as \rate{N} with $N \in \{1, 10, 100, 1000\}$, where \rate{1} is the unsampled reference.
+All main results use systematic sampling (every $N$th packet); random (Bernoulli) sampling is reported as a sensitivity check in \ref{app:robustness} and leads to the same conclusions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig0_pipeline.pdf}
+\caption{The pipeline studied in this paper. Packets are sampled one in $N$; a flow meter (NFStream) builds flow records and exports each record when its flow ends, that is, at its last packet plus the idle timeout. The records are then evaluated either in fixed windows (a; Sections~\ref{sec:sampling} and~\ref{sec:theory}) or in episodes ended by a stopping rule (b; Sections~\ref{sec:deciding} and~\ref{sec:months}).}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig0b_timeline.pdf}
+\caption{One device (AwairAirQuality, UNSW-IoTraffic) over 30 min at \rate{100}. Grey ticks are the packets of the device and black ticks the packets kept by the sampler. Each exported flow is drawn from its first to its last kept packet and is dashed until its export one idle timeout later (triangle). The first 10-min window contains kept packets but no exported flow, so it is empty for the observer. The first-flow rule decides when the first flow is exported; the SPRT (threshold 5, the primary setting) waits for further flows.}
+\label{fig:timeline}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}lp{0.8\linewidth}@{}}
+\toprule
+symbol & meaning\\
+\midrule
+$N$ & sampling rate: one packet in $N$ is kept (written \rate{N})\\
+$T$ & window length in minutes\\
+$n_w$ & number of packets a device sends in window $w$ at \rate{1}\\
+$P_A$, $P_B$ & predicted coverage of a window by predictor~A (packet counts) and predictor~B (Poisson rate)\\
+$T^{*}$ & shortest window length at which coverage reaches 90\,\%\\
+$\tau$ & wait after the first exported flow (minutes)\\
+$k$ & number of flows used by the first-$k$ rule\\
+window F1 & macro-F1 over devices on all device--window pairs, an empty window counting as an error\\
+coverage & share of device--window pairs with at least one exported flow\\
+covered F1 & macro-F1 over the covered pairs only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data}
+\label{sec:setting:data}
+
+\paragraph{UNSW-IoTraffic (main dataset)}
+UNSW-IoTraffic contains packet captures of one laboratory network recorded from 2016 to 2017 \cite{wannigama2025unswiotraffic}.
+Our \emph{7-day window} runs from 2016-11-18 to 2016-11-24 and contains \N{count.devices.7day} devices: 18--21 November are used for training, 22 November for validation, and 23--24 November for testing.
+Because this window tests on two days only, we also use a \emph{long-horizon} setting, which trains on the whole of November 2016 (\N{count.devices.long_train} devices) and tests on four later weeks in December 2016 and January, March and April 2017.
+
+\paragraph{D-IoT (replication dataset)}
+We repeat every experiment on the Deakin IoT Traffic dataset \cite{diot2025}, which contains 24 devices of 19 models captured from May 2023 to May 2024.
+We use the days on which only IoT devices were captured.
+The 7-day window runs from 2023-07-26 to 2023-08-01 and contains the \N{diot.table1.label_set_7day} devices with enough training flows: 26--29 July train, 30 July validates, and 31 July and 1 August test.
+The long-horizon setting trains on 19 July to 14 August 2023 and tests on weeks in September 2023 and March, April and May 2024.
+Two properties of the raw captures require preparation.
+First, they record only the sender address of each frame, so we rebuild Ethernet frames while keeping the per-device packet counts exact.
+Second, the capture host recorded most packets on up to four interfaces; we keep the first copy of packets with identical IP content within 5~ms.
+\ref{app:diot} describes both steps and shows that the result is insensitive to the 5-ms choice; \ref{app:impl:diot} gives the labels, the exact dates and the IP-to-MAC table.
+
+Table~\ref{tab:datasets} summarises the 7-day windows of both datasets.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The 7-day windows. Packets are counted at \rate{1}; flows are NFStream flows at each sampling rate.}
+\label{tab:datasets}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+dataset & devices & packets \rate{1} & flows \rate{1} & flows \rate{10} & flows \rate{100} & flows \rate{1000}\\
+\midrule
+UNSW-IoTraffic & \N{count.devices.7day} & \N{unsw.table1.packets_1to1} & \N{unsw.table1.flows.r1} & \N{unsw.table1.flows.r10} & \N{unsw.table1.flows.r100} & \N{unsw.table1.flows.r1000} \\
+D-IoT & \N{diot.table1.label_set_7day} & \N{diot.table1.packets_1to1} & \N{diot.table1.flows.r1} & \N{diot.table1.flows.r10} & \N{diot.table1.flows.r100} & \N{diot.table1.flows.r1000}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Flow records and when they become visible}
+\label{sec:setting:export}
+
+Flow records are built with NFStream \cite{aouini2022nfstream} using an idle timeout of 120~s and an active timeout of 1800~s.
+A record is exported when its flow ends, that is, one idle timeout after its last packet or when the active timeout expires.
+Since the observer cannot use a record before it is exported, we assign each flow to the window in which it is exported (the \emph{export rule}).
+Two alternatives, assigning a flow to the window of its first packet (\emph{start}) or to every window it spans (\emph{span}), assume knowledge the observer does not have at decision time.
+They change the level of the results slightly but not the conclusions: at \rate{100} and $T = 10$~min the window F1 is \N{ctx.rules.export} under the export rule, \N{ctx.rules.start} under start and \N{ctx.rules.span} under span (\ref{app:robustness}).
+
+\subsection{Scoring identification per device and window}
+\label{sec:setting:metric}
+
+The unit of evaluation is a device--window pair.
+We divide the test days into windows of length $T$ and define the \emph{reference set} as all device--window pairs with at least one flow at \rate{1}, so that every sampling rate is scored on the same pairs.
+At rate \rate{N} the classifier labels every pair that has at least one exported flow.
+A pair without an exported flow is \emph{empty} and receives the label \texttt{none}, which counts as an error.
+An empty window is not a misclassification in the narrow sense, but it is a failure for an observer who must name the device; Section~\ref{sec:discussion} returns to this choice.
+We report three quantities: \emph{window F1}, the macro-F1 over devices on the full reference set; \emph{coverage}, the share of non-empty pairs; and \emph{covered F1}, the macro-F1 on the non-empty pairs only.
+Intervals are 95\,\% bootstrap intervals with devices as the resampling unit.
+
+\subsection{Classifier and training}
+\label{sec:setting:models}
+
+The classifier is a random forest on per-flow features (packet sizes, inter-arrival times, flag counts, ports and protocol); LightGBM gives the same picture (\ref{app:robustness}); \ref{app:impl:features} lists the features and hyperparameters.
+Unless stated otherwise, the classifier is trained on flows sampled at the test rate.
+The 7-day results average five seeds and the long-horizon and episode results three.
+All runs are deterministic (one forest thread and one flow-meter thread).
+
+\subsection{Guarding against leakage}
+\label{sec:setting:guard}
+
+Three measures prevent information from the training period reaching the test.
+First, all splits are chronological.
+Second, flows that cross the train/test boundary are dropped, and flows separated by less than 120~s are treated as one session, so that test flows of a session that began in training are removed (the \emph{session guard}).
+Third, device-to-device flows are labelled with the initiating device.
+\ref{app:robustness} reports the effect of these and related design choices.
+Removing the source port as a feature changes the window F1 by \N{ctx.ablation.no_src_port} and dropping device-to-device flows by \N{ctx.ablation.d2d_dropped} (7-day window, \rate{100}, $T = 10$~min).
+Scaling the flow timeouts with $N$ changes it by \N{ctx.ablation.scaled_timeouts}, because longer timeouts delay every export, often beyond the window in which the packets were seen; we therefore keep the timeouts fixed.
+
+\subsection{Statistical protocol}
+\label{sec:setting:stats}
+
+With 12 to 16 devices per comparison, a study can support only a few confirmatory claims.
+We therefore declare one primary comparison and treat everything else as exploratory.
+
+\paragraph{Primary comparison}
+The primary comparison is the headline test that we reported on UNSW-IoTraffic before the second dataset was processed; D-IoT replicates it.
+It compares the SPRT with the fixed window at the same mean decision time (Section~\ref{sec:deciding}), at \rate{100} on the 7-day window, once per dataset.
+The SPRT threshold is fixed by one rule set in advance: the threshold whose mean decision time is closest to 30~min.
+The rule does not look at accuracy; because the datasets differ in traffic volume, it selects different thresholds on the two datasets.
+The test is a paired Wilcoxon signed-rank test over devices, applied to per-device recall averaged over seeds; we use recall because macro-F1 has no per-device value, and recall is the per-device quantity under a closed label set.
+The two $p$-values are corrected with Holm's method \cite{holm1979}.
+We report the effect as the Hodges--Lehmann shift \cite{hodges1963}, computed over all paired differences including ties, with a 95\,\% percentile bootstrap interval (10\,000 resamples, devices as the unit), and as the numbers of devices that improve, tie and get worse.
+The $p$-values are exact two-sided signed-rank $p$-values with zero differences dropped (\ref{app:impl:stats}); the interval is not derived from them.
+
+\paragraph{Exploratory comparisons}
+For every other comparison we report the median per-device difference, a 95\,\% paired bootstrap interval (10\,000 resamples, devices as the unit) and the number of devices that improve.
+Raw $p$-values appear only in the supplementary tables, marked as exploratory and uncorrected, and no claim in the text rests on them.

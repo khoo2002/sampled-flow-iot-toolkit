@@ -1,0 +1,24 @@
+== data/raw/diot/pcap/IoT_2023-07-27.pcap: 977914 frames, 752778 IP packets
+   exact   1 ms: kept 298731
+   exact   5 ms: kept 298613
+   exact  20 ms: kept 298440
+   masked  1 ms: kept 298731
+   masked  5 ms: kept 298613
+   masked 20 ms: kept 298440
+   masked removes 0 more packets than exact at 5 ms (of 752778)
+   extra (non-identical) copies removed by the masked rule: TTL differs 0, TTL equal 0
+   raw (no removal): IP 752778, conversations 16128 (single 0.000), flows 22753 (single 0.000), zero-IAT share 0.3088; top devices d5:f9:168261, 4b:49:149061, 89:7b:144092, a2:0b:80970
+         exact 5 ms: IP 298613, conversations 16128 (single 0.706), flows 22753 (single 0.632), zero-IAT share 0.0007; top devices 4b:49:73016, 89:7b:69751, d5:f9:43868, a2:0b:23212
+        masked 5 ms: IP 298613, conversations 16128 (single 0.706), flows 22753 (single 0.632), zero-IAT share 0.0007; top devices 4b:49:73016, 89:7b:69751, d5:f9:43868, a2:0b:23212
+== data/raw/diot/pcap/IoT_2023-07-31.pcap: 989056 frames, 757536 IP packets
+   exact   1 ms: kept 301308
+   exact   5 ms: kept 301097
+   exact  20 ms: kept 300932
+   masked  1 ms: kept 301308
+   masked  5 ms: kept 301097
+   masked 20 ms: kept 300932
+   masked removes 0 more packets than exact at 5 ms (of 757536)
+   extra (non-identical) copies removed by the masked rule: TTL differs 0, TTL equal 0
+   raw (no removal): IP 757536, conversations 16370 (single 0.000), flows 22993 (single 0.001), zero-IAT share 0.3013; top devices d5:f9:168408, 4b:49:153647, 89:7b:141281, a2:0b:80316
+         exact 5 ms: IP 301097, conversations 16370 (single 0.697), flows 22993 (single 0.627), zero-IAT share 0.0003; top devices 4b:49:75367, 89:7b:68500, d5:f9:43928, a2:0b:22885
+        masked 5 ms: IP 301097, conversations 16370 (single 0.697), flows 22993 (single 0.627), zero-IAT share 0.0003; top devices 4b:49:75367, 89:7b:68500, d5:f9:43928, a2:0b:22885

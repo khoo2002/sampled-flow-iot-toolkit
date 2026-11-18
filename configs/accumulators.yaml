@@ -1,0 +1,74 @@
+# Task L-a: calibration + statistical accumulators on episodes (7-day data).
+#
+# Episodes start every 10 min per device on the test grid; a start needs a 1:1
+# test flow *available* in [s, s + cap) under the export rule (avail_ms =
+# flow_end_ms + idle timeout).  A method at budget t may only use the device's
+# rate-N flows with avail_ms in [s, s + t).  Every method uses the same episode
+# universe; fixed/bayes/ewma/hmm use raw (smoothed) probabilities except the HMM,
+# which uses tau_main-scaled probabilities.
+
+# Reused for baseline_config (label set, models) and the src_port flag.
+windows_config: configs/windows.yaml
+
+model: random_forest
+rates: [1, 10, 100, 1000]
+seeds: [0, 1, 2]
+
+# Episode grid: a bin per minute, a new episode every 10 min, a 240-min cap.
+step_minutes: 1
+episode_every_minutes: 10
+cap_minutes: 240
+
+# Fixed decision budgets in minutes (the last one equals the cap).
+budgets_minutes: [1, 2, 5, 10, 20, 30, 60, 120, 240]
+
+# Calibration: smoothing floor, bounded temperature search and ECE bins.
+smoothing_eps: 0.001
+temperature_bounds: [0.05, 20]
+ece_bins: 15
+
+calibration:
+  # Main rule: tau is fitted on the last two days before the test period.
+  days: ["2016-11-21", "2016-11-22"]
+  # Auxiliary RF: the train days minus the calibration days (2016-11-18..20).
+  aux_exclude_days: ["2016-11-21", "2016-11-22"]
+  # Sensitivity rule: tau on 2016-11-22 only, with the main model (as P0-2).
+  sensitivity_day: "2016-11-22"
+
+# Tuning grids (calibration episodes, macro-F1 averaged over these budgets).
+ewma:
+  half_life_minutes: [2, 5, 10, 30, 60]
+hmm:
+  eps: [0.0, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2]
+tuning_budgets_minutes: [5, 10, 30]
+
+# Capped SPRT: thresholds stop on top-minus-runner-up raw log-probability gap.
+sprt:
+  thresholds: [0.5, 1, 2, 3, 5, 8, 12, 20]
+
+# Statistics.
+t09_target: 0.9
+wilcoxon:
+  budgets_minutes: [5, 10, 30]
+  best_at_minutes: 10
+
+# Oracle bounds: 1-in-N sampling of the cached packet table.
+packets_parquet: data/interim/packets/packets.parquet
+
+output:
+  summary_csv: results/accumulators/summary.csv
+  sprt_csv: results/accumulators/sprt.csv
+  first_flow_csv: results/accumulators/first_flow.csv
+  oracle_csv: results/accumulators/oracle.csv
+  calibration_csv: results/accumulators/calibration.csv
+  tuning_csv: results/accumulators/tuning.csv
+  t09_csv: results/accumulators/t09.csv
+  t09_reconcile_csv: results/accumulators/t09_reconcile.csv
+  wilcoxon_csv: results/accumulators/wilcoxon.csv
+  per_device_csv: results/accumulators/per_device.csv
+  matched_time_csv: results/accumulators/matched_time.csv
+  report_md: results/accumulators/report.md
+  f1_figure: results/figures/acc2_f1_vs_t.png
+  sprt_figure: results/figures/acc2_sprt.png
+  oracle_figure: results/figures/acc2_oracle.png
+  ttd_figure: results/figures/acc2_ttd_per_device.png

@@ -1,0 +1,1122 @@
+# Dev-vs-final diff of every headline number (Round 4 / F1).
+#
+# scripts/diff_vs_dev.py reads this registry and, for every entry, extracts one
+# number from the DEVELOPMENT results (results_root) and the same relative path
+# under the FINAL re-run (final_results_root).  It writes
+# results/final/diff_vs_dev.{md,csv}.  A missing final file (the final run may
+# still be in progress) is reported as "pending"; nothing crashes.
+#
+# Entry fields:
+#   key         unique id (also the CSV row key)
+#   claim       C1..C6 or "context" (drives the report section)
+#   description one line, with the dev value quoted in PAPER1_PLAN.md
+#   type        csv (default) | json | md_regex | hash_identical | delta
+#               | flows_single_packet_share | gru_minus_best
+#   path        source file, relative to the results root (or to flows_root for
+#               flows_single_packet_share)
+#   filter      {column: value}; ALL must match; floats use tol 1e-9
+#   base_filter (type=delta only) the "main" row the delta subtracts
+#   column      column to read (dotted key path for type=json)
+#   agg         single (exactly one row, else error) | mean
+#   unit        f1 | min | p | count | share (drives the flag rule)
+#   rule        export | start | packet | n/a (which numbers the row uses)
+#   final_key   optional: the key whose FINAL value the paper should quote
+#               instead (used for start-rule dev headlines)
+
+# Roots, relative to the repository root.  The SAME relative path is used under
+# results/ and results/final/.  Flows come from the dev/final interim roots.
+results_root: results
+final_results_root: results/final
+flows_root: data/interim/flows
+final_flows_root: data/interim/final/flows
+
+# 7-day TRAIN days for the flows_single_packet_share extractor (task M-a
+# definition: single-packet share of the training flows, packet-count column).
+train_days: ["2016-11-18", "2016-11-19", "2016-11-20", "2016-11-21"]
+packet_count_column: packets
+
+# Settings of the final deterministic re-run (printed in the report header).
+final_settings:
+  n_meters: 1
+  rf_n_jobs: 1
+  window_rule: export
+  timeouts: fixed
+  d2d: kept
+  src_port: kept
+  seeds: [0, 1, 2]
+  cap_minutes: 240
+
+output:
+  report_md: results/final/diff_vs_dev.md
+  summary_csv: results/final/diff_vs_dev.csv
+
+entries:
+  # --- C1: sweep decomposition (long-horizon +0 design) -------------------
+  - key: c1_sweep_gap
+    claim: C1
+    description: "sweep gap to the 1:1 split (dev 0.195). NOTE the sweep plus0 is the long-horizon design (+0 week, 14 devices), not the 7-day window (16 devices)."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: gap
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_sweep_loss_empty
+    claim: C1
+    description: "sweep empty-window loss (dev 0.178); plus0 = long-horizon (+0 week, 14 devices), not the 7-day window."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: loss_empty
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_sweep_loss_misclass
+    claim: C1
+    description: "sweep misclassification loss; plus0 = long-horizon (+0 week, 14 devices), not the 7-day window."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: loss_misclass
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_sweep_f1
+    claim: C1
+    description: "sweep window macro-F1 at 1:100, T = 10 (plus0 = long-horizon +0 week, 14 devices)."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: F1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_sweep_coverage
+    claim: C1
+    description: "sweep window coverage at 1:100, T = 10 (plus0 = long-horizon +0 week, 14 devices)."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  - key: c1_sweep_covered_f1
+    claim: C1
+    description: "sweep covered-window macro-F1 at 1:100, T = 10 (plus0 = long-horizon +0 week, 14 devices)."
+    path: sweep/summary.csv
+    filter: {model: random_forest, horizon: plus0, bin_minutes: 10, device_set: per_horizon, rate: 100}
+    column: covered_F1
+    agg: single
+    unit: f1
+    rule: export
+  # --- C1: 7-day export-rule window headline -----------------------------
+  - key: c1_window_export_f1
+    claim: C1
+    description: "7-day export rule, RF 1:100, 10-min window macro-F1 (dev 0.719)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_export_covered_f1
+    claim: C1
+    description: "7-day export rule, RF 1:100, 10-min covered-window macro-F1 (dev 0.938; the old 0.94 was the start rule)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: covered_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_export_coverage
+    claim: C1
+    description: "7-day export rule, RF 1:100, 10-min coverage (dev 0.677)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  # --- C1: same, all four rates (context) --------------------------------
+  - key: c1_window_r1_f1
+    claim: C1
+    description: "context: 7-day export rule, RF 1:1, 10-min window macro-F1 (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 1, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_r1_coverage
+    claim: C1
+    description: "context: 7-day export rule, RF 1:1, 10-min coverage (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 1, bin_minutes: 10}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  - key: c1_window_r10_f1
+    claim: C1
+    description: "context: 7-day export rule, RF 1:10, 10-min window macro-F1 (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 10, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_r10_coverage
+    claim: C1
+    description: "context: 7-day export rule, RF 1:10, 10-min coverage (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 10, bin_minutes: 10}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  - key: c1_window_r100_f1
+    claim: C1
+    description: "context: 7-day export rule, RF 1:100, 10-min window macro-F1 (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_r100_coverage
+    claim: C1
+    description: "context: 7-day export rule, RF 1:100, 10-min coverage (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  - key: c1_window_r1000_f1
+    claim: C1
+    description: "context: 7-day export rule, RF 1:1000, 10-min window macro-F1 (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 1000, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c1_window_r1000_coverage
+    claim: C1
+    description: "context: 7-day export rule, RF 1:1000, 10-min coverage (all rates)."
+    path: window_summary_export.csv
+    filter: {model: random_forest, rate: 1000, bin_minutes: 10}
+    column: coverage
+    agg: single
+    unit: share
+    rule: export
+  # --- C1: start-rule dev headlines (quote the export value instead) -----
+  - key: c1_start_window_f1
+    claim: C1
+    description: "dev START rule, RF 1:100, 10-min window macro-F1 (dev 0.739). Quote the export value (final_key)."
+    path: window_summary.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: start
+    final_key: c1_window_export_f1
+  - key: c1_start_covered_f1
+    claim: C1
+    description: "dev START rule, RF 1:100, 10-min covered-window macro-F1 (dev 0.944). Quote the export value (final_key)."
+    path: window_summary.csv
+    filter: {model: random_forest, rate: 100, bin_minutes: 10}
+    column: covered_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: start
+    final_key: c1_window_export_covered_f1
+  # --- C2: train/test rate mismatch (7-day, export rule) -----------------
+  - key: c2_r10_window_f1_same
+    claim: C2
+    description: "1:10 window F1 trained at the same rate (dev 0.850)."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 10, bin_minutes: 10}
+    column: window_f1_same
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r10_window_f1_train1
+    claim: C2
+    description: "1:10 window F1 trained on 1:1 (dev 0.291)."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 10, bin_minutes: 10}
+    column: window_f1_train1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r10_covered_f1_same
+    claim: C2
+    description: "1:10 covered-window F1 trained at the same rate."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 10, bin_minutes: 10}
+    column: covered_f1_same
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r10_covered_f1_train1
+    claim: C2
+    description: "1:10 covered-window F1 trained on 1:1."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 10, bin_minutes: 10}
+    column: covered_f1_train1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r100_window_f1_same
+    claim: C2
+    description: "1:100 window F1 trained at the same rate (dev 0.719)."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_f1_same
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r100_window_f1_train1
+    claim: C2
+    description: "1:100 window F1 trained on 1:1 (dev 0.086)."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_f1_train1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r100_covered_f1_same
+    claim: C2
+    description: "1:100 covered-window F1 trained at the same rate."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 100, bin_minutes: 10}
+    column: covered_f1_same
+    agg: single
+    unit: f1
+    rule: export
+  - key: c2_r100_covered_f1_train1
+    claim: C2
+    description: "1:100 covered-window F1 trained on 1:1."
+    path: train_rate_summary.csv
+    filter: {dataset: window, model: random_forest, rate: 100, bin_minutes: 10}
+    column: covered_f1_train1
+    agg: single
+    unit: f1
+    rule: export
+  # --- C2: single-packet share of the 7-day TRAIN flows ------------------
+  - key: c2_single_packet_rate1
+    claim: C2
+    description: "share of 7-day TRAIN flows with packets == 1, rate 1 (dev 35 percent)."
+    type: flows_single_packet_share
+    rate: 1
+    unit: share
+    rule: n/a
+  - key: c2_single_packet_rate10
+    claim: C2
+    description: "share of 7-day TRAIN flows with packets == 1, rate 10 (dev 67 percent)."
+    type: flows_single_packet_share
+    rate: 10
+    unit: share
+    rule: n/a
+  - key: c2_single_packet_rate100
+    claim: C2
+    description: "share of 7-day TRAIN flows with packets == 1, rate 100 (dev 86 percent)."
+    type: flows_single_packet_share
+    rate: 100
+    unit: share
+    rule: n/a
+  # --- C3: coverage theory (packet-level) --------------------------------
+  - key: c3_mae_a_packet
+    claim: C3
+    description: "MAE predictor A vs packet-level coverage (dev 0.032)."
+    type: json
+    path: theory/coverage_rules.json
+    column: rules.start.mae_A_packet
+    unit: f1
+    rule: packet
+  - key: c3_mae_a_flow_export
+    claim: C3
+    description: "MAE predictor A vs flow-level coverage under the export rule (dev 0.1215)."
+    type: json
+    path: theory/coverage_rules.json
+    column: rules.export.mae_A_flow
+    unit: f1
+    rule: export
+  - key: c3_mae_a_flow_start
+    claim: C3
+    description: "MAE predictor A vs flow-level coverage under the start rule (dev 0.1006). Quote the export value (final_key)."
+    type: json
+    path: theory/coverage_rules.json
+    column: rules.start.mae_A_flow
+    unit: f1
+    rule: start
+    final_key: c3_mae_a_flow_export
+  - key: c3_tstar_pred_100_packet
+    claim: C3
+    description: "T* at 90 percent packet coverage, 1:100, predictor A (dev 24.1 min)."
+    path: theory/tstar.csv
+    filter: {device: ALL, N: 100, method: pred_A}
+    column: tstar_minutes
+    agg: single
+    unit: min
+    rule: packet
+  - key: c3_tstar_measured_100_packet
+    claim: C3
+    description: "T* at 90 percent packet coverage, 1:100, measured (dev 24.2 min)."
+    path: theory/tstar.csv
+    filter: {device: ALL, N: 100, method: measured_packet}
+    column: tstar_minutes
+    agg: single
+    unit: min
+    rule: packet
+  - key: c3_poisson_pred_100_t1
+    claim: C3
+    description: "pooled Poisson predictor B at 1:100, T = 1 (dev 0.996)."
+    path: theory/coverage_fit.csv
+    filter: {device: ALL, N: 100, T: 1}
+    column: pred_B
+    agg: single
+    unit: share
+    rule: packet
+  - key: c3_poisson_measured_100_t1
+    claim: C3
+    description: "measured packet coverage at 1:100, T = 1 (dev 0.32)."
+    path: theory/coverage_fit.csv
+    filter: {device: ALL, N: 100, T: 1}
+    column: measured_packet
+    agg: single
+    unit: share
+    rule: packet
+  # --- C4: adaptive stopping, T_0.9 per rate (export timing, cap 240) ----
+  - key: c4_t09_r1_sprt
+    claim: C4
+    description: "T_0.9 at 1:1, SPRT (dev 12.37 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 1, method: sprt}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r1_fixed
+    claim: C4
+    description: "T_0.9 at 1:1, fixed window (dev 73.10 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 1, method: fixed}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r1_bayes
+    claim: C4
+    description: "T_0.9 at 1:1, Bayes sum."
+    path: accumulators/t09.csv
+    filter: {rate: 1, method: bayes}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r1_hmm
+    claim: C4
+    description: "T_0.9 at 1:1, HMM."
+    path: accumulators/t09.csv
+    filter: {rate: 1, method: hmm}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r10_sprt
+    claim: C4
+    description: "T_0.9 at 1:10, SPRT."
+    path: accumulators/t09.csv
+    filter: {rate: 10, method: sprt}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r10_fixed
+    claim: C4
+    description: "T_0.9 at 1:10, fixed window."
+    path: accumulators/t09.csv
+    filter: {rate: 10, method: fixed}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r10_bayes
+    claim: C4
+    description: "T_0.9 at 1:10, Bayes sum."
+    path: accumulators/t09.csv
+    filter: {rate: 10, method: bayes}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r10_hmm
+    claim: C4
+    description: "T_0.9 at 1:10, HMM."
+    path: accumulators/t09.csv
+    filter: {rate: 10, method: hmm}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r100_sprt
+    claim: C4
+    description: "T_0.9 at 1:100, SPRT (dev 20.86 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 100, method: sprt}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r100_fixed
+    claim: C4
+    description: "T_0.9 at 1:100, fixed window (dev 93.33 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 100, method: fixed}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r100_bayes
+    claim: C4
+    description: "T_0.9 at 1:100, Bayes sum (dev 78.68 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 100, method: bayes}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_t09_r100_hmm
+    claim: C4
+    description: "T_0.9 at 1:100, HMM (dev 78.68 min)."
+    path: accumulators/t09.csv
+    filter: {rate: 100, method: hmm}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: export
+  # --- C4: SPRT vs fixed at SPRT mean time (Wilcoxon over devices) -------
+  - key: c4_wilcoxon_100_p
+    claim: C4
+    description: "1:100 SPRT vs fixed at matched time, p-value (dev 0.017)."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 100, method_a: sprt@5, method_b: fixed@matched}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c4_wilcoxon_100_k
+    claim: C4
+    description: "1:100 SPRT vs fixed at matched time, devices improved (dev 11)."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 100, method_a: sprt@5, method_b: fixed@matched}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c4_wilcoxon_100_n
+    claim: C4
+    description: "1:100 SPRT vs fixed at matched time, devices (dev 16)."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 100, method_a: sprt@5, method_b: fixed@matched}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c4_wilcoxon_100_median
+    claim: C4
+    description: "1:100 SPRT vs fixed at matched time, median recall difference (dev 0.045)."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 100, method_a: sprt@5, method_b: fixed@matched}
+    column: median_difference
+    agg: single
+    unit: f1
+    rule: export
+  - key: c4_wilcoxon_1000_p
+    claim: C4
+    description: "1:1000 SPRT vs fixed at matched time, p-value."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 1000, method_a: sprt@0.5, method_b: fixed@matched}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c4_wilcoxon_1000_k
+    claim: C4
+    description: "1:1000 SPRT vs fixed at matched time, devices improved."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 1000, method_a: sprt@0.5, method_b: fixed@matched}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c4_wilcoxon_1000_n
+    claim: C4
+    description: "1:1000 SPRT vs fixed at matched time, devices."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 1000, method_a: sprt@0.5, method_b: fixed@matched}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c4_wilcoxon_1000_median
+    claim: C4
+    description: "1:1000 SPRT vs fixed at matched time, median recall difference."
+    path: accumulators/wilcoxon.csv
+    filter: {rate: 1000, method_a: sprt@0.5, method_b: fixed@matched}
+    column: median_difference
+    agg: single
+    unit: f1
+    rule: export
+  # --- C4: Phase-0 reconciliation (start rule, 60-min cap) ---------------
+  - key: c4_reconcile_100_sprt
+    claim: C4
+    description: "Phase 0 settings, START rule, 1:100 SPRT T_0.9 (dev 13.17 min; the old 13 vs 37-47 headline). Quote the export value (final_key)."
+    path: accumulators/t09_reconcile.csv
+    filter: {row: 0, rate: 100}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: start
+    final_key: c4_t09_r100_sprt
+  - key: c4_reconcile_1_sprt
+    claim: C4
+    description: "Phase 0 settings, START rule, 1:1 SPRT T_0.9 (dev 3.44 min). Quote the export value (final_key)."
+    path: accumulators/t09_reconcile.csv
+    filter: {row: 0, rate: 1}
+    column: t09_minutes
+    agg: single
+    unit: min
+    rule: start
+    final_key: c4_t09_r1_sprt
+  # --- C4: Saidi-style rule baseline (adaptive, main arm, f = 0.01) ------
+  - key: c4_saidi_r1_f1
+    claim: C4
+    description: "Saidi adaptive macro-F1, 1:1, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 1, f: 0.01}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c4_saidi_r1_time
+    claim: C4
+    description: "Saidi adaptive mean time (min), 1:1, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 1, f: 0.01}
+    column: mean_time_min
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_saidi_r10_f1
+    claim: C4
+    description: "Saidi adaptive macro-F1, 1:10, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 10, f: 0.01}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c4_saidi_r10_time
+    claim: C4
+    description: "Saidi adaptive mean time (min), 1:10, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 10, f: 0.01}
+    column: mean_time_min
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_saidi_r100_f1
+    claim: C4
+    description: "Saidi adaptive macro-F1, 1:100, f = 0.01 (dev 0.960)."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 100, f: 0.01}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c4_saidi_r100_time
+    claim: C4
+    description: "Saidi adaptive mean time (min), 1:100, f = 0.01 (dev 43.9)."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 100, f: 0.01}
+    column: mean_time_min
+    agg: single
+    unit: min
+    rule: export
+  - key: c4_saidi_r1000_f1
+    claim: C4
+    description: "Saidi adaptive macro-F1, 1:1000, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 1000, f: 0.01}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c4_saidi_r1000_time
+    claim: C4
+    description: "Saidi adaptive mean time (min), 1:1000, f = 0.01."
+    path: saidi/adaptive.csv
+    filter: {arm: main, rate: 1000, f: 0.01}
+    column: mean_time_min
+    agg: single
+    unit: min
+    rule: export
+  # --- C4: GRU minus the best statistical accumulator --------------------
+  - key: c4_gru_minus_best_min
+    claim: C4
+    description: "min over rate x budget of (GRU seed-mean F1 - best Task L accumulator F1) (dev -0.006)."
+    type: gru_minus_best
+    reduce: min
+    stat_path: accumulators/summary.csv
+    gru_path: gru_accumulator/summary.csv
+    best_at: 10
+    budgets: [5, 10, 30, 60]
+    methods: [bayes, ewma, hmm, fixed]
+    unit: f1
+    rule: export
+  - key: c4_gru_minus_best_max
+    claim: C4
+    description: "max over rate x budget of (GRU seed-mean F1 - best Task L accumulator F1) (dev +0.010)."
+    type: gru_minus_best
+    reduce: max
+    stat_path: accumulators/summary.csv
+    gru_path: gru_accumulator/summary.csv
+    best_at: 10
+    budgets: [5, 10, 30, 60]
+    methods: [bayes, ewma, hmm, fixed]
+    unit: f1
+    rule: export
+  # --- C5: SPRT vs fixed over months (long horizon, export) --------------
+  - key: c5_wilcoxon_100_plus0_p
+    claim: C5
+    description: "long horizon +0, 1:100 per-horizon SPRT vs fixed at matched time, p-value."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: plus0, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c5_wilcoxon_100_plus0_k
+    claim: C5
+    description: "long horizon +0, 1:100, devices improved."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: plus0, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_plus0_n
+    claim: C5
+    description: "long horizon +0, 1:100, devices."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: plus0, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p1_p
+    claim: C5
+    description: "long horizon +1, 1:100 per-horizon SPRT vs fixed at matched time, p-value."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p1, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c5_wilcoxon_100_test_p1_k
+    claim: C5
+    description: "long horizon +1, 1:100, devices improved."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p1, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p1_n
+    claim: C5
+    description: "long horizon +1, 1:100, devices."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p1, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p2_p
+    claim: C5
+    description: "long horizon +2, 1:100 per-horizon SPRT vs fixed at matched time, p-value."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p2, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c5_wilcoxon_100_test_p2_k
+    claim: C5
+    description: "long horizon +2, 1:100, devices improved."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p2, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p2_n
+    claim: C5
+    description: "long horizon +2, 1:100, devices."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p2, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p4_p
+    claim: C5
+    description: "long horizon +4, 1:100 per-horizon SPRT vs fixed at matched time, p-value."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p4, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c5_wilcoxon_100_test_p4_k
+    claim: C5
+    description: "long horizon +4, 1:100, devices improved."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p4, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_p4_n
+    claim: C5
+    description: "long horizon +4, 1:100, devices."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_p4, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_latest_p
+    claim: C5
+    description: "long horizon latest, 1:100 per-horizon SPRT vs fixed at matched time, p-value."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_latest, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: p_value
+    agg: single
+    unit: p
+    rule: export
+  - key: c5_wilcoxon_100_test_latest_k
+    claim: C5
+    description: "long horizon latest, 1:100, devices improved."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_latest, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: k_improved
+    agg: single
+    unit: count
+    rule: export
+  - key: c5_wilcoxon_100_test_latest_n
+    claim: C5
+    description: "long horizon latest, 1:100, devices."
+    path: accumulators_long/wilcoxon.csv
+    filter: {rate: 100, horizon: test_latest, device_set: per_horizon, method_a: sprt@5, method_b: fixed@SPRT5t}
+    column: n_devices
+    agg: single
+    unit: count
+    rule: export
+  # --- C5: SPRT@5 F1 and mean time per horizon ---------------------------
+  - key: c5_sprt_100_plus0_f1
+    claim: C5
+    description: "long horizon +0, 1:100, SPRT@5 macro-F1 (dev 0.977)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: plus0, device_set: per_horizon, threshold: 5}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_sprt_100_plus0_time
+    claim: C5
+    description: "long horizon +0, 1:100, SPRT@5 mean time (dev 25.8 min)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: plus0, device_set: per_horizon, threshold: 5}
+    column: mean_time_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c5_sprt_100_test_p1_f1
+    claim: C5
+    description: "long horizon +1, 1:100, SPRT@5 macro-F1."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p1, device_set: per_horizon, threshold: 5}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_sprt_100_test_p1_time
+    claim: C5
+    description: "long horizon +1, 1:100, SPRT@5 mean time (min)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p1, device_set: per_horizon, threshold: 5}
+    column: mean_time_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c5_sprt_100_test_p2_f1
+    claim: C5
+    description: "long horizon +2, 1:100, SPRT@5 macro-F1."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p2, device_set: per_horizon, threshold: 5}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_sprt_100_test_p2_time
+    claim: C5
+    description: "long horizon +2, 1:100, SPRT@5 mean time (min)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p2, device_set: per_horizon, threshold: 5}
+    column: mean_time_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c5_sprt_100_test_p4_f1
+    claim: C5
+    description: "long horizon +4, 1:100, SPRT@5 macro-F1."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p4, device_set: per_horizon, threshold: 5}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_sprt_100_test_p4_time
+    claim: C5
+    description: "long horizon +4, 1:100, SPRT@5 mean time (min)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_p4, device_set: per_horizon, threshold: 5}
+    column: mean_time_minutes
+    agg: single
+    unit: min
+    rule: export
+  - key: c5_sprt_100_test_latest_f1
+    claim: C5
+    description: "long horizon latest, 1:100, SPRT@5 macro-F1 (dev 0.881)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_latest, device_set: per_horizon, threshold: 5}
+    column: macro_f1
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_sprt_100_test_latest_time
+    claim: C5
+    description: "long horizon latest, 1:100, SPRT@5 mean time (dev 43.7 min)."
+    path: accumulators_long/sprt.csv
+    filter: {rate: 100, horizon: test_latest, device_set: per_horizon, threshold: 5}
+    column: mean_time_minutes
+    agg: single
+    unit: min
+    rule: export
+  # --- C5: long-horizon window F1 per horizon (export rule) --------------
+  - key: c5_long_f1_r1_plus0
+    claim: C5
+    description: "long horizon +0, 1:1, per-horizon window F1 (10-min window)."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 1, horizon: plus0, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r1_test_p1
+    claim: C5
+    description: "long horizon +1, 1:1, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 1, horizon: test_p1, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r1_test_p2
+    claim: C5
+    description: "long horizon +2, 1:1, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 1, horizon: test_p2, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r1_test_p4
+    claim: C5
+    description: "long horizon +4, 1:1, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 1, horizon: test_p4, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r1_test_latest
+    claim: C5
+    description: "long horizon latest, 1:1, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 1, horizon: test_latest, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r100_plus0
+    claim: C5
+    description: "long horizon +0, 1:100, per-horizon window F1 (10-min window)."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r100_test_p1
+    claim: C5
+    description: "long horizon +1, 1:100, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 100, horizon: test_p1, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r100_test_p2
+    claim: C5
+    description: "long horizon +2, 1:100, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 100, horizon: test_p2, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r100_test_p4
+    claim: C5
+    description: "long horizon +4, 1:100, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 100, horizon: test_p4, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: c5_long_f1_r100_test_latest
+    claim: C5
+    description: "long horizon latest, 1:100, per-horizon window F1."
+    path: long_horizon_summary_export.csv
+    filter: {model: random_forest, rate: 100, horizon: test_latest, device_set: per_horizon}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  # --- C6: determinism ---------------------------------------------------
+  - key: c6_nfstream_rate1
+    claim: C6
+    description: "NFStream repeats hash-identical at n_meters=1, rate 1 (1 = identical)."
+    type: hash_identical
+    path: determinism.csv
+    filter: {rate: 1, n_meters: 1}
+    column: hash
+    unit: count
+    rule: n/a
+  - key: c6_nfstream_rate100
+    claim: C6
+    description: "NFStream repeats hash-identical at n_meters=1, rate 100 (1 = identical)."
+    type: hash_identical
+    path: determinism.csv
+    filter: {rate: 100, n_meters: 1}
+    column: hash
+    unit: count
+    rule: n/a
+  - key: c6_rf_njobs1
+    claim: C6
+    description: "Random Forest n_jobs=1 repeats hash-identical (number from determinism.md markdown, not a CSV)."
+    type: md_regex
+    path: determinism.md
+    regex: '(?m)^\|\s*1\s*\|\s*(True|False)\s*\|'
+    unit: count
+    rule: n/a
+  # --- Context: ablations (appendix) -------------------------------------
+  - key: ctx_ablation_nosrc
+    claim: context
+    description: "7-day ablation, RF 1:100, 10-min, no_src_port minus main (dev -0.009). Dev file has no window_rule column and is the Round 2 START rule, so the dev->final delta mixes the rule change and the re-run."
+    type: delta
+    path: ablation_summary.csv
+    filter: {setting: no-src-port, model: random_forest, rate: 100, bin_minutes: 10}
+    base_filter: {setting: main, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  - key: ctx_ablation_scaled
+    claim: context
+    description: "7-day ablation, RF 1:100, 10-min, scaled_timeouts minus main (dev -0.235). Dev file has no window_rule column and is the Round 2 START rule; the delta mixes rule change and re-run."
+    type: delta
+    path: ablation_summary.csv
+    filter: {setting: scaled-timeouts, model: random_forest, rate: 100, bin_minutes: 10}
+    base_filter: {setting: main, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  - key: ctx_ablation_d2d
+    claim: context
+    description: "7-day ablation, RF 1:100, 10-min, d2d_dropped minus main (dev -0.061). Dev file has no window_rule column and is the Round 2 START rule; the delta mixes rule change and re-run."
+    type: delta
+    path: ablation_summary.csv
+    filter: {setting: d2d-dropped, model: random_forest, rate: 100, bin_minutes: 10}
+    base_filter: {setting: main, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  - key: ctx_ablation_long_nosrc
+    claim: context
+    description: "long-horizon ablation, RF 1:100, plus0 per-horizon, no_src_port minus main. Dev file has no window_rule column and is the START rule; the delta mixes rule change and re-run."
+    type: delta
+    path: ablation_summary_long.csv
+    filter: {setting: no-src-port, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    base_filter: {setting: main, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  - key: ctx_ablation_long_scaled
+    claim: context
+    description: "long-horizon ablation, RF 1:100, plus0 per-horizon, scaled_timeouts minus main. Dev file has no window_rule column and is the START rule; the delta mixes rule change and re-run."
+    type: delta
+    path: ablation_summary_long.csv
+    filter: {setting: scaled-timeouts, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    base_filter: {setting: main, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  - key: ctx_ablation_long_d2d
+    claim: context
+    description: "long-horizon ablation, RF 1:100, plus0 per-horizon, d2d_dropped minus main. Dev file has no window_rule column and is the START rule; the delta mixes rule change and re-run."
+    type: delta
+    path: ablation_summary_long.csv
+    filter: {setting: d2d-dropped, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    base_filter: {setting: main, model: random_forest, rate: 100, horizon: plus0, device_set: per_horizon}
+    column: window_macro_f1_mean
+    unit: f1
+    rule: start
+  # --- Context: rules table ----------------------------------------------
+  - key: ctx_rules_start
+    claim: context
+    description: "rules table, RF 1:100, 10-min, fixed timeouts, start rule window F1 (dev 0.739)."
+    path: rules_summary.csv
+    filter: {mode: fixed, rule: start, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: start
+  - key: ctx_rules_export
+    claim: context
+    description: "rules table, RF 1:100, 10-min, fixed timeouts, export rule window F1 (dev 0.719)."
+    path: rules_summary.csv
+    filter: {mode: fixed, rule: export, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: export
+  - key: ctx_rules_span
+    claim: context
+    description: "rules table, RF 1:100, 10-min, fixed timeouts, span rule window F1 (dev 0.771)."
+    path: rules_summary.csv
+    filter: {mode: fixed, rule: span, model: random_forest, rate: 100, bin_minutes: 10}
+    column: window_macro_f1_mean
+    agg: single
+    unit: f1
+    rule: span

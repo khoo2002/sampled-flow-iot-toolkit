@@ -1,0 +1,95 @@
+# D-IoT: Task L with SPRT thresholds down to 0.02 (owner item 2: T_0.9 interpolated at every rate).
+windows_config: configs/diot/windows.yaml
+model: random_forest
+rates:
+- 1
+- 10
+- 100
+- 1000
+seeds:
+- 0
+- 1
+- 2
+step_minutes: 1
+episode_every_minutes: 10
+cap_minutes: 240
+budgets_minutes:
+- 1
+- 2
+- 5
+- 10
+- 20
+- 30
+- 60
+- 120
+- 240
+smoothing_eps: 0.001
+temperature_bounds:
+- 0.05
+- 20
+ece_bins: 15
+calibration:
+  days: &id001
+  - '2023-07-29'
+  - '2023-07-30'
+  aux_exclude_days: *id001
+  sensitivity_day: '2023-07-30'
+ewma:
+  half_life_minutes:
+  - 2
+  - 5
+  - 10
+  - 30
+  - 60
+hmm:
+  eps:
+  - 0.0
+  - 1.0e-06
+  - 1.0e-05
+  - 0.0001
+  - 0.001
+  - 0.01
+tuning_budgets_minutes:
+- 5
+- 10
+- 30
+sprt:
+  thresholds:
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  - 1
+  - 2
+  - 3
+  - 5
+  - 8
+  - 12
+  - 20
+t09_target: 0.9
+wilcoxon:
+  budgets_minutes:
+  - 5
+  - 10
+  - 30
+  best_at_minutes: 10
+packets_parquet: data/interim/diot/packets/packets.parquet
+output:
+  summary_csv: results/final/diot/sprt_low/summary.csv
+  sprt_csv: results/final/diot/sprt_low/sprt.csv
+  first_flow_csv: results/final/diot/sprt_low/first_flow.csv
+  oracle_csv: results/final/diot/sprt_low/oracle.csv
+  calibration_csv: results/final/diot/sprt_low/calibration.csv
+  tuning_csv: results/final/diot/sprt_low/tuning.csv
+  t09_csv: results/final/diot/sprt_low/t09.csv
+  t09_reconcile_csv: results/final/diot/sprt_low/t09_reconcile.csv
+  wilcoxon_csv: results/final/diot/sprt_low/wilcoxon.csv
+  per_device_csv: results/final/diot/sprt_low/per_device.csv
+  matched_time_csv: results/final/diot/sprt_low/matched_time.csv
+  report_md: results/final/diot/sprt_low/report.md
+  f1_figure: results/final/diot/sprt_low/acc2_f1_vs_t.png
+  sprt_figure: results/final/diot/sprt_low/acc2_sprt.png
+  oracle_figure: results/final/diot/sprt_low/acc2_oracle.png
+  ttd_figure: results/final/diot/sprt_low/acc2_ttd_per_device.png

@@ -1,0 +1,42 @@
+# Round 5 (R5-3, decision 2): Task O GRU re-train with outputs under results/final/round5/gru/.
+# Same settings as configs/final/gru_accumulator.yaml; only the output paths differ.
+accumulators_config: configs/final/accumulators.yaml
+augment_rates:
+- 1
+- 10
+- 100
+- 1000
+hidden: 64
+learning_rate: 0.001
+batch_size: 64
+max_epochs: 30
+patience: 4
+validation_share: 0.25
+threads: 4
+p_values:
+- 0.5
+- 0.7
+- 0.8
+- 0.9
+- 0.95
+- 0.99
+time_repetitions: 10000
+compare_budgets:
+- 5
+- 10
+- 30
+- 60
+best_at_minutes: 10
+matched_time_target_minutes: 30.0
+task_l_dir: results/final/accumulators
+output:
+  summary_csv: results/final/round5/gru/summary.csv
+  adaptive_csv: results/final/round5/gru/adaptive.csv
+  training_csv: results/final/round5/gru/training.csv
+  wilcoxon_csv: results/final/round5/gru/wilcoxon.csv
+  matched_time_csv: results/final/round5/gru/matched_time.csv
+  report_md: results/final/round5/gru/report.md
+  figure: results/final/round5/gru/gru_acc.png
+round5:
+  dump_dir: data/interim/final/round5
+  reference_dir: results/final/gru_accumulator

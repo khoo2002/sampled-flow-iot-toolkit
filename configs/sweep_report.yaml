@@ -1,0 +1,22 @@
+# Task K-b: sweep report (loss decomposition, stratified bootstrap CIs, figures).
+# Inputs are the Task K-a outputs; every path is relative to the project root.
+predictions_parquet: data/interim/sweep/window_preds.parquet
+universe_parquet: data/interim/sweep/universe.parquet
+summary_csv: results/sweep/summary.csv
+per_device_csv: results/sweep/per_device.csv
+report_md: results/sweep/report.md
+figures:
+  f1_vs_T: results/figures/sweep_f1_vs_T.png
+  decomposition: results/figures/sweep_decomposition.png
+  heatmap: results/figures/sweep_heatmap.png
+# Paired, device-stratified bootstrap.
+bootstrap:
+  n_resamples: 1000
+  seed: 0
+# Feature figure subject.
+main_model: random_forest
+main_bin: 10
+main_horizon: plus0
+figure_horizons: [plus0, test_latest]
+# Rates shown in the stacked-loss decomposition (1:1 is the reference, not a bar).
+decomposition_rates: [10, 100, 1000]

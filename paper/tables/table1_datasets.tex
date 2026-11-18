@@ -1,0 +1,15 @@
+% source: data/interim/final/flows/export_log.csv; data/interim/final/flows_long/export_log.csv; results/final/sampling_sanity_flows.csv; results/final/long_horizon_design.json; results/final/availability.csv
+% devices: the 7-day row is the label set (devices with a 1:1 flow on the training days, sampling_sanity_flows.csv); the long rows are devices present (availability.csv with >= min_train_days in the month, design JSON per test week).
+% the 1:1 packets and the per-rate flows sum the export log over the period's days (flows/export_log.csv for the 7-day window, flows_long/export_log.csv long).
+\begin{tabular}{llllrrrrrr}
+\toprule
+part & train & val & test & devices & pkts 1:1 & flows 1:1 & flows 1:10 & flows 1:100 & flows 1:1000 \\
+\midrule
+7-day window & 2016-11-18..2016-11-21 & 2016-11-22 & 2016-11-23..2016-11-24 & 16 & 5678343 & 258046 & 129313 & 26924 & 4251 \\
+long train (2016-11) & 2016-11-01..2016-11-30 & — & — & 14 & — & 890095 & — & 84930 & — \\
+long +1 month & — & — & 2016-12-24..2016-12-30 & 8 & — & 151424 & — & 16167 & — \\
+long +2 months & — & — & 2017-01-22..2017-01-28 & 8 & — & 263932 & — & 44419 & — \\
+long +4 months & — & — & 2017-03-22..2017-03-28 & 8 & — & 183654 & — & 19951 & — \\
+long latest & — & — & 2017-04-07..2017-04-13 & 8 & — & 201069 & — & 23662 & — \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,88 @@
+\section{How long must an observer wait? A coverage model}
+\label{sec:theory}
+
+Section~\ref{sec:sampling} showed that most of the loss comes from windows without evidence.
+This section asks two questions: how likely is a window to receive evidence, and can the waiting time be forecast before the sampled traffic arrives?
+
+\subsection{Per-window coverage}
+\label{sec:theory:model}
+
+Consider a device that sends $n_w$ packets in a window $w$ of length $T$.
+Under 1-in-$N$ sampling each packet is kept with probability $1/N$, and the window is covered if at least one packet is kept.
+If packets are kept independently, the probability that the window is covered is
+\begin{equation}
+  P_A(n_w, N) = 1 - \left(1 - \tfrac{1}{N}\right)^{n_w},
+\end{equation}
+and the expected coverage of a set of windows is the mean of $P_A$ over their packet counts.
+We call this \emph{predictor~A}.
+The same argument gives the probability $(1-p)^n$ that a flow of $n$ packets is missed, which Carela-Espa{\~n}ol et al.\ stated for per-flow classification \cite{carelaespanol2011}; we apply it to device--time windows using the measured, bursty packet counts.
+
+A simpler alternative, \emph{predictor~B}, replaces the packet counts by a Poisson arrival rate $\lambda$ (packets per second):
+\begin{equation}
+  P_B(T, N) = 1 - \exp\!\left(-\lambda\,\frac{60\,T}{N}\right),
+\end{equation}
+with $T$ in minutes.
+The rate has to be estimated, and the choice matters.
+We fit it per device on the \emph{training} days in two ways.
+\emph{Active-window} (matched) conditioning takes $\lambda_d$ as the mean number of packets per active window divided by $60\,T$, where the active windows are the same reference windows over which predictor~A averages (device--window pairs with a flow at \rate{1}); then $P_B = 1 - \exp(-\bar n_w/N)$.
+The \emph{calendar} rate divides the device's training-day packets by the length of the training days, so silent windows lower the rate.
+The pooled value averages $P_B$ over devices with the weights used for $P_A$ and for the measured coverage (the number of test windows).
+
+The two variants fail in opposite directions.
+With matched conditioning, predictor~B differs from predictor~A only in applying the coverage function to the mean count instead of averaging it over the counts.
+That function is concave in $n_w$, so by Jensen's inequality predictor~B is the larger of the two up to the small difference between $(1-1/N)^{n}$ and $e^{-n/N}$: it exceeds predictor~A in \N{predb.unsw.b_ge_a_share} of the device--window--rate cells on UNSW-IoTraffic (\N{predb.diot.b_ge_a_share} on D-IoT), by \N{predb.unsw.b_minus_a} on average (\N{predb.diot.b_minus_a}).
+Against the measurements it is nearly unbiased on UNSW-IoTraffic (mean error \N{predb.unsw.bias.pred_B_matched}, MAE \N{predb.unsw.mae.pred_B_matched}) and over-predicts on D-IoT (\N{predb.diot.bias.pred_B_matched}, MAE \N{predb.diot.mae.pred_B_matched}).
+With the calendar rate, predictor~B under-predicts: a sparse device is active in few windows, so its calendar rate is far below its rate while active, and the formula spreads its packets over windows in which it is silent (mean error \N{predb.unsw.bias.pred_B_calendar} on UNSW-IoTraffic and \N{predb.diot.bias.pred_B_calendar} on D-IoT; MAE \N{predb.unsw.mae.pred_B_calendar} and \N{predb.diot.mae.pred_B_calendar}).
+At \rate{100} and $T = 1$~min the pooled forecast on UNSW-IoTraffic is \N{predb.unsw.pooled_t1.r100.pred_B_matched} with matched conditioning and \N{predb.unsw.pooled_t1.r100.pred_B_calendar} with the calendar rate, against a measured packet-level coverage of \N{predb.unsw.pooled_t1.r100.measured_packet}.
+
+\subsection{Forecasting coverage from past traffic}
+\label{sec:theory:fit}
+
+To be useful, a forecast must not use the traffic it predicts.
+We therefore estimate each device's distribution of $n_w$ on the \emph{training} days and forecast the coverage of the \emph{test} days as the mean of $P_A$ over the training windows, for every device, sampling rate and window length.
+We compare the forecast with the packet-level coverage measured on the test days under the same sampling.
+
+The forecast is accurate: its mean absolute error (MAE) is \N{oos.unsw.mae.pred_A_oos} on UNSW-IoTraffic and \N{oos.diot.mae.pred_A_oos} on D-IoT (Figure~\ref{fig:theory}(a)).
+Using the packet counts of the test windows themselves reduces the error only slightly (MAE \N{oos.unsw.mae.pred_A_insample} and \N{oos.diot.mae.pred_A_insample}), so little is lost by forecasting from past traffic.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_coverage_theory.pdf}
+\caption{(a)~Coverage forecast from the training days (predictor~A) against the measured packet-level coverage of the test days, per device, rate and window length.
+(b)~Forecast against measured $T^{*}$, the window length needed for 90\,\% coverage, per device, fitted on the training days: predictor~A (filled), predictor~B with the rate of the active windows (open) and predictor~B with the calendar rate (light), at \rate{10}, \rate{100} and \rate{1000}. The axes cover every plotted point (the calendar-rate predictor~B overshoots up to 1\,553 min at \rate{100}, so the diagonal is drawn across the whole range); a device whose forecast or measurement never reaches 90\,\% coverage has no finite $T^{*}$ and is not drawn: at \rate{100}, 2 of 16 devices for A and for B with active windows and 1 for B with the calendar rate; at \rate{1000}, 6, 6 and 5.
+UNSW-IoTraffic 7-day window, packet level; the D-IoT version is Figure~\ref{fig:diot-theory}.}
+\label{fig:theory}
+\end{figure}
+
+\paragraph{Without an unsampled capture}
+An operator who has only sampled records cannot count $n_w$ directly.
+We tested whether it can be recovered from sampled counts by estimating $n_w$ as $N s$ in a window with $s$ kept packets and correcting for unseen windows with a Horvitz--Thompson estimate.
+This works at \rate{10} (MAE \N{oos.unsw.mae.pred_A_sampled.r10}) but not at \rate{100} or \rate{1000} (\N{oos.unsw.mae.pred_A_sampled.r100} and \N{oos.unsw.mae.pred_A_sampled.r1000}), because few windows are observed and bursts make $Ns$ a poor estimate.
+A short unsampled capture of each device type is therefore needed to calibrate the forecast.
+
+\paragraph{Flow level}
+The model describes packets, not exported flow records.
+At flow level its error is larger (MAE \N{c3.mae.flow.export} on UNSW-IoTraffic), because the exporter adds its own delay before a record becomes visible.
+We therefore state the model at packet level and treat the export delay separately (Section~\ref{sec:deciding:link}).
+
+\subsection{The time to cover}
+\label{sec:theory:tstar}
+
+The practical question is how long an observer must wait.
+We define $T^{*}$ as the shortest window length at which coverage reaches 90\,\%.
+For predictor~A and for predictor~B with matched conditioning we read $T^{*}$ from the forecast coverage curve on a grid of window lengths; for the calendar rate the closed form is $T^{*} = N \ln 10 / (60\,\lambda)$ minutes.
+At \rate{100} on UNSW-IoTraffic, predictor~A forecasts $T^{*} = \N{oos.unsw.tstar.r100.pred_A_oos}$~min against a measured \N{oos.unsw.tstar.r100.measured_packet}~min (Figure~\ref{fig:theory}(b)).
+On D-IoT the forecast is less tight: \N{oos.diot.tstar.r100.pred_A_oos}~min against a measured \N{oos.diot.tstar.r100.measured_packet}~min, which errs on the safe side.
+An operator can therefore estimate, from a past capture and the sampling rate, how long to observe a device before 90\,\% of windows contain evidence.
+
+\paragraph{Replication on D-IoT}
+\label{sec:theory:diot}
+On D-IoT the in-sample packet-level MAE of predictor~A is \N{diot.c3.mae_packet}.
+Predictor~B again splits by conditioning: at \rate{100} and $T = 1$~min the pooled forecast is \N{predb.diot.pooled_t1.r100.pred_B_matched} with matched conditioning (over-prediction, as the Jensen argument says) and \N{predb.diot.pooled_t1.r100.pred_B_calendar} with the calendar rate (under-prediction), against \N{predb.diot.pooled_t1.r100.measured_packet} measured.
+The flow-level error is \N{diot.c3.mae_flow}.
+With two test days and twelve devices, we do not draw strong conclusions from the D-IoT flow-level result.
+
+\paragraph{Summary}
+The waiting time for evidence is predictable from a device's packet counts in the windows where it is active, either window by window (predictor~A) or through their mean (predictor~B with matched conditioning, which lies above predictor~A by the Jensen gap); a calendar-average rate that counts silent windows under-predicts coverage for sparse devices.
+If the wait is predictable, an observer need not fix it in advance: it can simply stop when the evidence arrives.
+Section~\ref{sec:deciding} tests this idea.

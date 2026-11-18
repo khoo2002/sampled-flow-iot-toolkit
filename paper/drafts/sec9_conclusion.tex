@@ -1,0 +1,7 @@
+\section{Conclusion}
+\label{sec:conclusion}
+Under packet sampling, IoT device identification fails mostly because evidence is missing, not because the classifier is wrong.
+On two datasets seven years apart, most of the accuracy lost at \rate{100} comes from time windows that contain no sampled flow; training at the deployment rate fixes the rest of the loss but not this part.
+A count-based coverage model, fitted on past traffic, forecasts how long an observer must wait for evidence, and rules that decide when evidence arrives reach a useful accuracy several times sooner than a fixed window and beat it at equal mean decision time.
+The choice among such rules matters less than the decision to wait for evidence at all.
+Months after training the benefit shrinks, because the model itself goes stale; keeping the model current under drift is the next step.

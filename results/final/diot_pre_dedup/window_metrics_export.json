@@ -1,0 +1,3771 @@
+{
+  "config": {
+    "baseline_config": "configs/diot/baseline.yaml",
+    "data_config": "configs/diot/data.yaml",
+    "split_config": "configs/diot/split.yaml",
+    "boundary_policy": "drop",
+    "reference_rate": 1,
+    "min_train_flows": 20,
+    "max_train_rows_per_class": 50000,
+    "categorical_features": [
+      "application_name",
+      "application_category_name",
+      "protocol"
+    ],
+    "timeout_mode": "fixed",
+    "window_rule": "export",
+    "final": false,
+    "train_rate": "same",
+    "model_n_jobs": {
+      "random_forest": 1,
+      "lightgbm": 1
+    }
+  },
+  "label_set": [
+    "EchoDot4",
+    "EchoShow8",
+    "HPEnvyPrinter",
+    "NetatmoIndoorCamera",
+    "NetatmoWeatherStation",
+    "PerfkMotionSensor",
+    "PixStarPhotoFrame",
+    "RingDoorbell",
+    "SamsungPanTiltCamera",
+    "SamsungSmartMonitorM80B",
+    "TapoPanTiltCamera",
+    "TopersunSmartPlug"
+  ],
+  "rates": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "random_forest",
+    "lightgbm"
+  ],
+  "bins": [
+    1,
+    10,
+    60
+  ],
+  "default_bin_minutes": 10,
+  "aggregate": "mean",
+  "use_src_port": true,
+  "drop_device_to_device": false,
+  "window_rule": "export",
+  "per_rate": {
+    "1": {
+      "random_forest": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8780238697218111,
+            "macro_auprc": 0.8667331492738964,
+            "per_class_recall": {
+              "EchoDot4": 0.965836711059641,
+              "EchoShow8": 0.9654502791487984,
+              "HPEnvyPrinter": 0.9916166112095415,
+              "NetatmoIndoorCamera": 0.9437470943747094,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8941176470588236,
+              "PixStarPhotoFrame": 0.9613899613899614,
+              "RingDoorbell": 0.9834087481146304,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9442231075697212,
+              "TapoPanTiltCamera": 0.7867435158501441,
+              "TopersunSmartPlug": 0.962882096069869
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8793437984144408,
+            "macro_auprc": 0.8635485718730213,
+            "per_class_recall": {
+              "EchoDot4": 0.9667052692530399,
+              "EchoShow8": 0.9656121045392022,
+              "HPEnvyPrinter": 0.9916166112095415,
+              "NetatmoIndoorCamera": 0.9437470943747094,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.9176470588235294,
+              "PixStarPhotoFrame": 0.9613899613899614,
+              "RingDoorbell": 0.9834087481146304,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9442231075697212,
+              "TapoPanTiltCamera": 0.7867435158501441,
+              "TopersunSmartPlug": 0.962882096069869
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8790748485882963,
+            "macro_auprc": 0.8659350209902072,
+            "per_class_recall": {
+              "EchoDot4": 0.9664157498552403,
+              "EchoShow8": 0.9661784934056153,
+              "HPEnvyPrinter": 0.9917030378981029,
+              "NetatmoIndoorCamera": 0.9437470943747094,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.9176470588235294,
+              "PixStarPhotoFrame": 0.9613899613899614,
+              "RingDoorbell": 0.9819004524886877,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9362549800796812,
+              "TapoPanTiltCamera": 0.7881844380403458,
+              "TopersunSmartPlug": 0.962882096069869
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.8786376776871995,
+            "macro_auprc": 0.8654361237871093,
+            "per_class_recall": {
+              "EchoDot4": 0.9661262304574406,
+              "EchoShow8": 0.9654502791487984,
+              "HPEnvyPrinter": 0.9917462512423837,
+              "NetatmoIndoorCamera": 0.9437470943747094,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.9058823529411765,
+              "PixStarPhotoFrame": 0.9613899613899614,
+              "RingDoorbell": 0.9834087481146304,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9402390438247012,
+              "TapoPanTiltCamera": 0.7867435158501441,
+              "TopersunSmartPlug": 0.962882096069869
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.8792851878436512,
+            "macro_auprc": 0.8646812332522152,
+            "per_class_recall": {
+              "EchoDot4": 0.9661262304574406,
+              "EchoShow8": 0.9654502791487984,
+              "HPEnvyPrinter": 0.9916598245538222,
+              "NetatmoIndoorCamera": 0.9437470943747094,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.9176470588235294,
+              "PixStarPhotoFrame": 0.9613899613899614,
+              "RingDoorbell": 0.9834087481146304,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9442231075697212,
+              "TapoPanTiltCamera": 0.7881844380403458,
+              "TopersunSmartPlug": 0.962882096069869
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9046182869523637,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9046182869523637,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9034351867903676,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9034351867903676,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9001300146764031,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9001300146764031,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9040718247340284,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9040718247340284,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9001787292341968,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9001787292341968,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9669207342128435,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9669207342128435,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9672214290532684,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9672214290532684,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9568823185352588,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9568823185352588,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9675214257439092,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9675214257439092,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9568823185352588,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.9568823185352588,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      },
+      "lightgbm": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8799718628893656,
+            "macro_auprc": 0.8970029029272611,
+            "per_class_recall": {
+              "EchoDot4": 0.9701795020266358,
+              "EchoShow8": 0.9655311918440003,
+              "HPEnvyPrinter": 0.9922215980294715,
+              "NetatmoIndoorCamera": 0.9237563923756392,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8470588235294118,
+              "PixStarPhotoFrame": 0.9575289575289575,
+              "RingDoorbell": 0.9803921568627451,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9243027888446215,
+              "TapoPanTiltCamera": 0.9423631123919308,
+              "TopersunSmartPlug": 0.9650655021834061
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8799718628893656,
+            "macro_auprc": 0.8970029029272611,
+            "per_class_recall": {
+              "EchoDot4": 0.9701795020266358,
+              "EchoShow8": 0.9655311918440003,
+              "HPEnvyPrinter": 0.9922215980294715,
+              "NetatmoIndoorCamera": 0.9237563923756392,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8470588235294118,
+              "PixStarPhotoFrame": 0.9575289575289575,
+              "RingDoorbell": 0.9803921568627451,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9243027888446215,
+              "TapoPanTiltCamera": 0.9423631123919308,
+              "TopersunSmartPlug": 0.9650655021834061
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8799718628893656,
+            "macro_auprc": 0.8970029029272611,
+            "per_class_recall": {
+              "EchoDot4": 0.9701795020266358,
+              "EchoShow8": 0.9655311918440003,
+              "HPEnvyPrinter": 0.9922215980294715,
+              "NetatmoIndoorCamera": 0.9237563923756392,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8470588235294118,
+              "PixStarPhotoFrame": 0.9575289575289575,
+              "RingDoorbell": 0.9803921568627451,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9243027888446215,
+              "TapoPanTiltCamera": 0.9423631123919308,
+              "TopersunSmartPlug": 0.9650655021834061
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.8799718628893656,
+            "macro_auprc": 0.8970029029272611,
+            "per_class_recall": {
+              "EchoDot4": 0.9701795020266358,
+              "EchoShow8": 0.9655311918440003,
+              "HPEnvyPrinter": 0.9922215980294715,
+              "NetatmoIndoorCamera": 0.9237563923756392,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8470588235294118,
+              "PixStarPhotoFrame": 0.9575289575289575,
+              "RingDoorbell": 0.9803921568627451,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9243027888446215,
+              "TapoPanTiltCamera": 0.9423631123919308,
+              "TopersunSmartPlug": 0.9650655021834061
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.8799718628893656,
+            "macro_auprc": 0.8970029029272611,
+            "per_class_recall": {
+              "EchoDot4": 0.9701795020266358,
+              "EchoShow8": 0.9655311918440003,
+              "HPEnvyPrinter": 0.9922215980294715,
+              "NetatmoIndoorCamera": 0.9237563923756392,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.8470588235294118,
+              "PixStarPhotoFrame": 0.9575289575289575,
+              "RingDoorbell": 0.9803921568627451,
+              "SamsungPanTiltCamera": 0.7752808988764045,
+              "SamsungSmartMonitorM80B": 0.9243027888446215,
+              "TapoPanTiltCamera": 0.9423631123919308,
+              "TopersunSmartPlug": 0.9650655021834061
+            },
+            "absent_classes": [],
+            "n_test": 44072
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.918226140995087,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.918226140995087,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.918226140995087,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.918226140995087,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.918226140995087,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.918226140995087,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.918226140995087,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.918226140995087,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.918226140995087,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.918226140995087,
+              "n_universe": 9574,
+              "n_covered": 9574,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.974986722658611,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.974986722658611,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.974986722658611,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.974986722658611,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.974986722658611,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.974986722658611,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.974986722658611,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.974986722658611,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.974986722658611,
+              "coverage": 1.0,
+              "covered_macro_f1": 0.974986722658611,
+              "n_universe": 2199,
+              "n_covered": 2199,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 1.0,
+              "coverage": 1.0,
+              "covered_macro_f1": 1.0,
+              "n_universe": 432,
+              "n_covered": 432,
+              "n_extra": 0,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 1.0,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "10": {
+      "random_forest": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8916121030475392,
+            "macro_auprc": 0.9062105481282453,
+            "per_class_recall": {
+              "EchoDot4": 0.9163508391987006,
+              "EchoShow8": 0.9078239608801956,
+              "HPEnvyPrinter": 0.9576547231270358,
+              "NetatmoIndoorCamera": 0.977552111170497,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.5238095238095238,
+              "PixStarPhotoFrame": 0.9957507082152974,
+              "RingDoorbell": 0.9672727272727273,
+              "SamsungPanTiltCamera": 0.992526158445441,
+              "SamsungSmartMonitorM80B": 0.6410256410256411,
+              "TapoPanTiltCamera": 0.9544846050870147,
+              "TopersunSmartPlug": 0.9940184883088635
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8922282314753521,
+            "macro_auprc": 0.9087680440727005,
+            "per_class_recall": {
+              "EchoDot4": 0.9171629669734704,
+              "EchoShow8": 0.9073349633251834,
+              "HPEnvyPrinter": 0.9576547231270358,
+              "NetatmoIndoorCamera": 0.977552111170497,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.5396825396825397,
+              "PixStarPhotoFrame": 0.9957507082152974,
+              "RingDoorbell": 0.9672727272727273,
+              "SamsungPanTiltCamera": 0.992526158445441,
+              "SamsungSmartMonitorM80B": 0.6324786324786325,
+              "TapoPanTiltCamera": 0.9544846050870147,
+              "TopersunSmartPlug": 0.9934747145187602
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8912241892625948,
+            "macro_auprc": 0.9045219928256639,
+            "per_class_recall": {
+              "EchoDot4": 0.916080129940444,
+              "EchoShow8": 0.9074572127139364,
+              "HPEnvyPrinter": 0.9576547231270358,
+              "NetatmoIndoorCamera": 0.9780865847140566,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.5238095238095238,
+              "PixStarPhotoFrame": 0.9957507082152974,
+              "RingDoorbell": 0.9709090909090909,
+              "SamsungPanTiltCamera": 0.992526158445441,
+              "SamsungSmartMonitorM80B": 0.6410256410256411,
+              "TapoPanTiltCamera": 0.9544846050870147,
+              "TopersunSmartPlug": 0.9945622620989668
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.8915617986232355,
+            "macro_auprc": 0.9020015374917595,
+            "per_class_recall": {
+              "EchoDot4": 0.9179750947482404,
+              "EchoShow8": 0.908557457212714,
+              "HPEnvyPrinter": 0.9580618892508144,
+              "NetatmoIndoorCamera": 0.977552111170497,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.5238095238095238,
+              "PixStarPhotoFrame": 0.9957507082152974,
+              "RingDoorbell": 0.9709090909090909,
+              "SamsungPanTiltCamera": 0.992526158445441,
+              "SamsungSmartMonitorM80B": 0.6324786324786325,
+              "TapoPanTiltCamera": 0.9558232931726908,
+              "TopersunSmartPlug": 0.9940184883088635
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.8941629931163698,
+            "macro_auprc": 0.9061825510770896,
+            "per_class_recall": {
+              "EchoDot4": 0.9179750947482404,
+              "EchoShow8": 0.9075794621026895,
+              "HPEnvyPrinter": 0.9574511400651465,
+              "NetatmoIndoorCamera": 0.977552111170497,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.5396825396825397,
+              "PixStarPhotoFrame": 0.9957507082152974,
+              "RingDoorbell": 0.9672727272727273,
+              "SamsungPanTiltCamera": 0.992526158445441,
+              "SamsungSmartMonitorM80B": 0.6495726495726496,
+              "TapoPanTiltCamera": 0.9558232931726908,
+              "TopersunSmartPlug": 0.9940184883088635
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.7412105193686749,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8871049135249746,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.7471962248510057,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8937317470843732,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.7436094457188424,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8898944643639486,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.7419252217271141,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8879938045861168,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.7474861437090592,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8940467097766792,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9568066994356462,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9765177268354822,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9657968713600046,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9855078987598406,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9568066994356462,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9765177268354822,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9568066994356462,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9765177268354822,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9657968713600046,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9855078987598406,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9739383732187651,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9747974797479747,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.983585337915235,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9844444444444446,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9739383732187651,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9747974797479747,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9739383732187651,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9747974797479747,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.983585337915235,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9844444444444446,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      },
+      "lightgbm": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8513643322681204,
+            "macro_auprc": 0.9257907847264878,
+            "per_class_recall": {
+              "EchoDot4": 0.9068760151597185,
+              "EchoShow8": 0.9179706601466993,
+              "HPEnvyPrinter": 0.9570439739413681,
+              "NetatmoIndoorCamera": 0.9625868519508284,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6190476190476191,
+              "PixStarPhotoFrame": 0.9943342776203966,
+              "RingDoorbell": 0.9345454545454546,
+              "SamsungPanTiltCamera": 0.6995515695067265,
+              "SamsungSmartMonitorM80B": 0.5811965811965812,
+              "TapoPanTiltCamera": 0.8795180722891566,
+              "TopersunSmartPlug": 0.9635671560630777
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8513643322681204,
+            "macro_auprc": 0.9257907847264878,
+            "per_class_recall": {
+              "EchoDot4": 0.9068760151597185,
+              "EchoShow8": 0.9179706601466993,
+              "HPEnvyPrinter": 0.9570439739413681,
+              "NetatmoIndoorCamera": 0.9625868519508284,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6190476190476191,
+              "PixStarPhotoFrame": 0.9943342776203966,
+              "RingDoorbell": 0.9345454545454546,
+              "SamsungPanTiltCamera": 0.6995515695067265,
+              "SamsungSmartMonitorM80B": 0.5811965811965812,
+              "TapoPanTiltCamera": 0.8795180722891566,
+              "TopersunSmartPlug": 0.9635671560630777
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8513643322681204,
+            "macro_auprc": 0.9257907847264878,
+            "per_class_recall": {
+              "EchoDot4": 0.9068760151597185,
+              "EchoShow8": 0.9179706601466993,
+              "HPEnvyPrinter": 0.9570439739413681,
+              "NetatmoIndoorCamera": 0.9625868519508284,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6190476190476191,
+              "PixStarPhotoFrame": 0.9943342776203966,
+              "RingDoorbell": 0.9345454545454546,
+              "SamsungPanTiltCamera": 0.6995515695067265,
+              "SamsungSmartMonitorM80B": 0.5811965811965812,
+              "TapoPanTiltCamera": 0.8795180722891566,
+              "TopersunSmartPlug": 0.9635671560630777
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.8513643322681204,
+            "macro_auprc": 0.9257907847264878,
+            "per_class_recall": {
+              "EchoDot4": 0.9068760151597185,
+              "EchoShow8": 0.9179706601466993,
+              "HPEnvyPrinter": 0.9570439739413681,
+              "NetatmoIndoorCamera": 0.9625868519508284,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6190476190476191,
+              "PixStarPhotoFrame": 0.9943342776203966,
+              "RingDoorbell": 0.9345454545454546,
+              "SamsungPanTiltCamera": 0.6995515695067265,
+              "SamsungSmartMonitorM80B": 0.5811965811965812,
+              "TapoPanTiltCamera": 0.8795180722891566,
+              "TopersunSmartPlug": 0.9635671560630777
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.8513643322681204,
+            "macro_auprc": 0.9257907847264878,
+            "per_class_recall": {
+              "EchoDot4": 0.9068760151597185,
+              "EchoShow8": 0.9179706601466993,
+              "HPEnvyPrinter": 0.9570439739413681,
+              "NetatmoIndoorCamera": 0.9625868519508284,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6190476190476191,
+              "PixStarPhotoFrame": 0.9943342776203966,
+              "RingDoorbell": 0.9345454545454546,
+              "SamsungPanTiltCamera": 0.6995515695067265,
+              "SamsungSmartMonitorM80B": 0.5811965811965812,
+              "TapoPanTiltCamera": 0.8795180722891566,
+              "TopersunSmartPlug": 0.9635671560630777
+            },
+            "absent_classes": [],
+            "n_test": 23655
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.7163972416847545,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8872074097577348,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.7163972416847545,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8872074097577348,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.7163972416847545,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8872074097577348,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.7163972416847545,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8872074097577348,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.7163972416847545,
+              "coverage": 0.8213912680175475,
+              "covered_macro_f1": 0.8872074097577348,
+              "n_universe": 9574,
+              "n_covered": 7864,
+              "n_extra": 3773,
+              "per_device_coverage": {
+                "EchoDot4": 0.9496402877697842,
+                "EchoShow8": 0.9118993135011442,
+                "HPEnvyPrinter": 0.8378472222222222,
+                "NetatmoIndoorCamera": 0.8494525547445255,
+                "NetatmoWeatherStation": 0.1,
+                "PerfkMotionSensor": 0.8888888888888888,
+                "PixStarPhotoFrame": 0.844,
+                "RingDoorbell": 0.40468227424749165,
+                "SamsungPanTiltCamera": 0.7727272727272727,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.5262321144674086,
+                "TopersunSmartPlug": 0.8472468916518651
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9542111666212397,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9739106415871288,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9542111666212397,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9739106415871288,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9542111666212397,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9739106415871288,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9542111666212397,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9739106415871288,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9542111666212397,
+              "coverage": 0.9486130059117781,
+              "covered_macro_f1": 0.9739106415871288,
+              "n_universe": 2199,
+              "n_covered": 2086,
+              "n_extra": 578,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.6366782006920415,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9713261648745519,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9818844805442745,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9827435870734841,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9818844805442745,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9827435870734841,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9818844805442745,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9827435870734841,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9818844805442745,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9827435870734841,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9818844805442745,
+              "coverage": 0.9976851851851852,
+              "covered_macro_f1": 0.9827435870734841,
+              "n_universe": 432,
+              "n_covered": 431,
+              "n_extra": 49,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 1.0,
+                "PerfkMotionSensor": 1.0,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 1.0,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9795918367346939,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "100": {
+      "random_forest": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8280925409050077,
+            "macro_auprc": 0.8638482337345436,
+            "per_class_recall": {
+              "EchoDot4": 0.8117723156532989,
+              "EchoShow8": 0.7729336966394187,
+              "HPEnvyPrinter": 0.9529652351738241,
+              "NetatmoIndoorCamera": 0.9765807962529274,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.7692307692307693,
+              "PixStarPhotoFrame": 0.993103448275862,
+              "RingDoorbell": 0.8695652173913043,
+              "SamsungPanTiltCamera": 0.9961059190031153,
+              "SamsungSmartMonitorM80B": 0.46875,
+              "TapoPanTiltCamera": 0.8604651162790697,
+              "TopersunSmartPlug": 0.9937716262975779
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8290222456086128,
+            "macro_auprc": 0.852741660976069,
+            "per_class_recall": {
+              "EchoDot4": 0.815653298835705,
+              "EchoShow8": 0.7720254314259763,
+              "HPEnvyPrinter": 0.9529652351738241,
+              "NetatmoIndoorCamera": 0.9765807962529274,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.7692307692307693,
+              "PixStarPhotoFrame": 0.993103448275862,
+              "RingDoorbell": 0.8695652173913043,
+              "SamsungPanTiltCamera": 0.9968847352024922,
+              "SamsungSmartMonitorM80B": 0.46875,
+              "TapoPanTiltCamera": 0.8662790697674418,
+              "TopersunSmartPlug": 0.9937716262975779
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8306981108975547,
+            "macro_auprc": 0.864246435630443,
+            "per_class_recall": {
+              "EchoDot4": 0.8182406209573092,
+              "EchoShow8": 0.7756584922797457,
+              "HPEnvyPrinter": 0.9529652351738241,
+              "NetatmoIndoorCamera": 0.9765807962529274,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.7692307692307693,
+              "PixStarPhotoFrame": 0.993103448275862,
+              "RingDoorbell": 0.8695652173913043,
+              "SamsungPanTiltCamera": 0.9961059190031153,
+              "SamsungSmartMonitorM80B": 0.46875,
+              "TapoPanTiltCamera": 0.8837209302325582,
+              "TopersunSmartPlug": 0.9937716262975779
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.828600946186926,
+            "macro_auprc": 0.8535784295967966,
+            "per_class_recall": {
+              "EchoDot4": 0.815653298835705,
+              "EchoShow8": 0.7724795640326976,
+              "HPEnvyPrinter": 0.9529652351738241,
+              "NetatmoIndoorCamera": 0.9765807962529274,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.7692307692307693,
+              "PixStarPhotoFrame": 0.993103448275862,
+              "RingDoorbell": 0.8695652173913043,
+              "SamsungPanTiltCamera": 0.9961059190031153,
+              "SamsungSmartMonitorM80B": 0.46875,
+              "TapoPanTiltCamera": 0.8662790697674418,
+              "TopersunSmartPlug": 0.9944636678200692
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.829029973969199,
+            "macro_auprc": 0.8537661759023606,
+            "per_class_recall": {
+              "EchoDot4": 0.8182406209573092,
+              "EchoShow8": 0.771117166212534,
+              "HPEnvyPrinter": 0.9529652351738241,
+              "NetatmoIndoorCamera": 0.9765807962529274,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.7692307692307693,
+              "PixStarPhotoFrame": 0.993103448275862,
+              "RingDoorbell": 0.8695652173913043,
+              "SamsungPanTiltCamera": 0.9968847352024922,
+              "SamsungSmartMonitorM80B": 0.46875,
+              "TapoPanTiltCamera": 0.8662790697674418,
+              "TopersunSmartPlug": 0.9944636678200692
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.3935044705470703,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7532110463796391,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.3921147287249424,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7507558558523102,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.39476367464254514,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7557358239588065,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.39201199878502574,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7493034088326923,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.39226544260006685,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7501962033836415,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.7336854643925861,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8718818472700799,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.7337639282135049,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8719603110909987,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.7347138819670033,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8730262074608045,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.734130460901888,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8723268437793816,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.7340507899461497,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8722471728236435,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9528727263269451,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.9845110087045571,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9528727263269451,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.9845110087045571,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9550902459876339,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.986729117876659,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9528727263269451,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.9845110087045571,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9528727263269451,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.9845110087045571,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      },
+      "lightgbm": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.8156137033596408,
+            "macro_auprc": 0.8725952324920891,
+            "per_class_recall": {
+              "EchoDot4": 0.8266494178525227,
+              "EchoShow8": 0.7538601271571299,
+              "HPEnvyPrinter": 0.9468302658486708,
+              "NetatmoIndoorCamera": 0.9707259953161592,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6923076923076923,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.855072463768116,
+              "SamsungPanTiltCamera": 0.9992211838006231,
+              "SamsungSmartMonitorM80B": 0.375,
+              "TapoPanTiltCamera": 0.7906976744186046,
+              "TopersunSmartPlug": 0.9757785467128027
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.8156137033596408,
+            "macro_auprc": 0.8725952324920891,
+            "per_class_recall": {
+              "EchoDot4": 0.8266494178525227,
+              "EchoShow8": 0.7538601271571299,
+              "HPEnvyPrinter": 0.9468302658486708,
+              "NetatmoIndoorCamera": 0.9707259953161592,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6923076923076923,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.855072463768116,
+              "SamsungPanTiltCamera": 0.9992211838006231,
+              "SamsungSmartMonitorM80B": 0.375,
+              "TapoPanTiltCamera": 0.7906976744186046,
+              "TopersunSmartPlug": 0.9757785467128027
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.8156137033596408,
+            "macro_auprc": 0.8725952324920891,
+            "per_class_recall": {
+              "EchoDot4": 0.8266494178525227,
+              "EchoShow8": 0.7538601271571299,
+              "HPEnvyPrinter": 0.9468302658486708,
+              "NetatmoIndoorCamera": 0.9707259953161592,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6923076923076923,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.855072463768116,
+              "SamsungPanTiltCamera": 0.9992211838006231,
+              "SamsungSmartMonitorM80B": 0.375,
+              "TapoPanTiltCamera": 0.7906976744186046,
+              "TopersunSmartPlug": 0.9757785467128027
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.8156137033596408,
+            "macro_auprc": 0.8725952324920891,
+            "per_class_recall": {
+              "EchoDot4": 0.8266494178525227,
+              "EchoShow8": 0.7538601271571299,
+              "HPEnvyPrinter": 0.9468302658486708,
+              "NetatmoIndoorCamera": 0.9707259953161592,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6923076923076923,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.855072463768116,
+              "SamsungPanTiltCamera": 0.9992211838006231,
+              "SamsungSmartMonitorM80B": 0.375,
+              "TapoPanTiltCamera": 0.7906976744186046,
+              "TopersunSmartPlug": 0.9757785467128027
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.8156137033596408,
+            "macro_auprc": 0.8725952324920891,
+            "per_class_recall": {
+              "EchoDot4": 0.8266494178525227,
+              "EchoShow8": 0.7538601271571299,
+              "HPEnvyPrinter": 0.9468302658486708,
+              "NetatmoIndoorCamera": 0.9707259953161592,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.6923076923076923,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.855072463768116,
+              "SamsungPanTiltCamera": 0.9992211838006231,
+              "SamsungSmartMonitorM80B": 0.375,
+              "TapoPanTiltCamera": 0.7906976744186046,
+              "TopersunSmartPlug": 0.9757785467128027
+            },
+            "absent_classes": [],
+            "n_test": 8375
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.3785921389048992,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7266207203515921,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.3785921389048992,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7266207203515921,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.3785921389048992,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7266207203515921,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.3785921389048992,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7266207203515921,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.3785921389048992,
+              "coverage": 0.35909755588050973,
+              "covered_macro_f1": 0.7266207203515921,
+              "n_universe": 9574,
+              "n_covered": 3438,
+              "n_extra": 2979,
+              "per_device_coverage": {
+                "EchoDot4": 0.6091127098321343,
+                "EchoShow8": 0.5545385202135774,
+                "HPEnvyPrinter": 0.16111111111111112,
+                "NetatmoIndoorCamera": 0.43795620437956206,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.4444444444444444,
+                "PixStarPhotoFrame": 0.12,
+                "RingDoorbell": 0.09866220735785954,
+                "SamsungPanTiltCamera": 0.6363636363636364,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.12559618441971382,
+                "TopersunSmartPlug": 0.5435168738898757
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.7102831652936361,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8503876136338911,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.7102831652936361,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8503876136338911,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.7102831652936361,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8503876136338911,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.7102831652936361,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8503876136338911,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.7102831652936361,
+              "coverage": 0.7303319690768532,
+              "covered_macro_f1": 0.8503876136338911,
+              "n_universe": 2199,
+              "n_covered": 1606,
+              "n_extra": 383,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 0.8062283737024222,
+                "NetatmoIndoorCamera": 0.986159169550173,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 0.42738589211618255,
+                "RingDoorbell": 0.19377162629757785,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.46236559139784944,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.9236822234210004,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.954875268928793,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.9236822234210004,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.954875268928793,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.9236822234210004,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.954875268928793,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.9236822234210004,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.954875268928793,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.9236822234210004,
+              "coverage": 0.9606481481481481,
+              "covered_macro_f1": 0.954875268928793,
+              "n_universe": 432,
+              "n_covered": 415,
+              "n_extra": 45,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 1.0,
+                "HPEnvyPrinter": 1.0,
+                "NetatmoIndoorCamera": 1.0,
+                "NetatmoWeatherStation": 0.9,
+                "PerfkMotionSensor": 0.7142857142857143,
+                "PixStarPhotoFrame": 1.0,
+                "RingDoorbell": 0.7551020408163265,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 1.0,
+                "TapoPanTiltCamera": 0.9591836734693877,
+                "TopersunSmartPlug": 1.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "1000": {
+      "random_forest": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.7568848161035852,
+            "macro_auprc": 0.8061718824434801,
+            "per_class_recall": {
+              "EchoDot4": 0.8034682080924855,
+              "EchoShow8": 0.671875,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.95,
+              "SamsungPanTiltCamera": 0.9969879518072289,
+              "SamsungSmartMonitorM80B": 0.25,
+              "TapoPanTiltCamera": 0.9444444444444444,
+              "TopersunSmartPlug": 1.0
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.7559661655548799,
+            "macro_auprc": 0.8021980187426917,
+            "per_class_recall": {
+              "EchoDot4": 0.8034682080924855,
+              "EchoShow8": 0.6484375,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.95,
+              "SamsungPanTiltCamera": 0.9969879518072289,
+              "SamsungSmartMonitorM80B": 0.25,
+              "TapoPanTiltCamera": 0.9444444444444444,
+              "TopersunSmartPlug": 1.0
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.7597079131339038,
+            "macro_auprc": 0.8050029368894696,
+            "per_class_recall": {
+              "EchoDot4": 0.7976878612716763,
+              "EchoShow8": 0.70703125,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.95,
+              "SamsungPanTiltCamera": 0.9969879518072289,
+              "SamsungSmartMonitorM80B": 0.25,
+              "TapoPanTiltCamera": 0.9444444444444444,
+              "TopersunSmartPlug": 1.0
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.7560471041020893,
+            "macro_auprc": 0.8025122044807876,
+            "per_class_recall": {
+              "EchoDot4": 0.7861271676300579,
+              "EchoShow8": 0.65625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.95,
+              "SamsungPanTiltCamera": 0.9969879518072289,
+              "SamsungSmartMonitorM80B": 0.25,
+              "TapoPanTiltCamera": 0.9444444444444444,
+              "TopersunSmartPlug": 1.0
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.7555576402408315,
+            "macro_auprc": 0.805014917981738,
+            "per_class_recall": {
+              "EchoDot4": 0.8034682080924855,
+              "EchoShow8": 0.64453125,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 0.95,
+              "SamsungPanTiltCamera": 0.9969879518072289,
+              "SamsungSmartMonitorM80B": 0.25,
+              "TapoPanTiltCamera": 0.9444444444444444,
+              "TopersunSmartPlug": 1.0
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.09404674046996059,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6073597412022854,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.0936194383371574,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6048298547528351,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.09453819460130518,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.61099101921359,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.09309429814444788,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6158329828205106,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.09353533904370694,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6043370442027601,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.3304674617328194,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6765861823634998,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.32890179006349196,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6762666690663585,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.33448647255482405,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6818136340593414,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.3290800277296288,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6748093049110547,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.32773714984132435,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6748128617716187,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.6121906092778592,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8228957384413803,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.6100211792062643,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.820724138466074,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.6144210678166794,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8251617558069171,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.6144210678166794,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8251617558069171,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.6078705881156536,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8185708992094862,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            }
+          ]
+        }
+      },
+      "lightgbm": {
+        "flow": [
+          {
+            "seed": 0,
+            "macro_f1": 0.7607224655670287,
+            "macro_auprc": 0.803154929592249,
+            "per_class_recall": {
+              "EchoDot4": 0.8208092485549133,
+              "EchoShow8": 0.72265625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 1.0,
+              "SamsungPanTiltCamera": 1.0,
+              "SamsungSmartMonitorM80B": 0.0,
+              "TapoPanTiltCamera": 0.8333333333333334,
+              "TopersunSmartPlug": 0.9938080495356038
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 1,
+            "macro_f1": 0.7607224655670287,
+            "macro_auprc": 0.803154929592249,
+            "per_class_recall": {
+              "EchoDot4": 0.8208092485549133,
+              "EchoShow8": 0.72265625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 1.0,
+              "SamsungPanTiltCamera": 1.0,
+              "SamsungSmartMonitorM80B": 0.0,
+              "TapoPanTiltCamera": 0.8333333333333334,
+              "TopersunSmartPlug": 0.9938080495356038
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 2,
+            "macro_f1": 0.7607224655670287,
+            "macro_auprc": 0.803154929592249,
+            "per_class_recall": {
+              "EchoDot4": 0.8208092485549133,
+              "EchoShow8": 0.72265625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 1.0,
+              "SamsungPanTiltCamera": 1.0,
+              "SamsungSmartMonitorM80B": 0.0,
+              "TapoPanTiltCamera": 0.8333333333333334,
+              "TopersunSmartPlug": 0.9938080495356038
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 3,
+            "macro_f1": 0.7607224655670287,
+            "macro_auprc": 0.803154929592249,
+            "per_class_recall": {
+              "EchoDot4": 0.8208092485549133,
+              "EchoShow8": 0.72265625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 1.0,
+              "SamsungPanTiltCamera": 1.0,
+              "SamsungSmartMonitorM80B": 0.0,
+              "TapoPanTiltCamera": 0.8333333333333334,
+              "TopersunSmartPlug": 0.9938080495356038
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          },
+          {
+            "seed": 4,
+            "macro_f1": 0.7607224655670287,
+            "macro_auprc": 0.803154929592249,
+            "per_class_recall": {
+              "EchoDot4": 0.8208092485549133,
+              "EchoShow8": 0.72265625,
+              "HPEnvyPrinter": 0.975,
+              "NetatmoIndoorCamera": 0.9652173913043478,
+              "NetatmoWeatherStation": 1.0,
+              "PerfkMotionSensor": 0.0,
+              "PixStarPhotoFrame": 1.0,
+              "RingDoorbell": 1.0,
+              "SamsungPanTiltCamera": 1.0,
+              "SamsungSmartMonitorM80B": 0.0,
+              "TapoPanTiltCamera": 0.8333333333333334,
+              "TopersunSmartPlug": 0.9938080495356038
+            },
+            "absent_classes": [],
+            "n_test": 1312
+          }
+        ],
+        "windows": {
+          "1": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.09571625060587362,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6223346967848438,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.09571625060587362,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6223346967848438,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.09571625060587362,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6223346967848438,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.09571625060587362,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6223346967848438,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.09571625060587362,
+              "coverage": 0.0627741800710257,
+              "covered_macro_f1": 0.6223346967848438,
+              "n_universe": 9574,
+              "n_covered": 601,
+              "n_extra": 697,
+              "per_device_coverage": {
+                "EchoDot4": 0.14268585131894485,
+                "EchoShow8": 0.09229595728451563,
+                "HPEnvyPrinter": 0.013888888888888888,
+                "NetatmoIndoorCamera": 0.07208029197080291,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.1111111111111111,
+                "PixStarPhotoFrame": 0.004,
+                "RingDoorbell": 0.033444816053511704,
+                "SamsungPanTiltCamera": 0.22727272727272727,
+                "SamsungSmartMonitorM80B": 0.25,
+                "TapoPanTiltCamera": 0.012718600953895072,
+                "TopersunSmartPlug": 0.12966252220248667
+              }
+            }
+          ],
+          "10": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.33254824737506766,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6822119693045829,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.33254824737506766,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6822119693045829,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.33254824737506766,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6822119693045829,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.33254824737506766,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6822119693045829,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.33254824737506766,
+              "coverage": 0.330150068212824,
+              "covered_macro_f1": 0.6822119693045829,
+              "n_universe": 2199,
+              "n_covered": 726,
+              "n_extra": 202,
+              "per_device_coverage": {
+                "EchoDot4": 0.64,
+                "EchoShow8": 0.6401384083044983,
+                "HPEnvyPrinter": 0.13494809688581316,
+                "NetatmoIndoorCamera": 0.34256055363321797,
+                "NetatmoWeatherStation": 0.0,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.05394190871369295,
+                "RingDoorbell": 0.06920415224913495,
+                "SamsungPanTiltCamera": 0.7818181818181819,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.06093189964157706,
+                "TopersunSmartPlug": 0.7132352941176471
+              }
+            }
+          ],
+          "60": [
+            {
+              "seed": 0,
+              "window_macro_f1": 0.5985675566934217,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8084596022277014,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 1,
+              "window_macro_f1": 0.5985675566934217,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8084596022277014,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 2,
+              "window_macro_f1": 0.5985675566934217,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8084596022277014,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 3,
+              "window_macro_f1": 0.5985675566934217,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8084596022277014,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            },
+            {
+              "seed": 4,
+              "window_macro_f1": 0.5985675566934217,
+              "coverage": 0.6712962962962963,
+              "covered_macro_f1": 0.8084596022277014,
+              "n_universe": 432,
+              "n_covered": 290,
+              "n_extra": 19,
+              "per_device_coverage": {
+                "EchoDot4": 1.0,
+                "EchoShow8": 0.9591836734693877,
+                "HPEnvyPrinter": 0.5510204081632653,
+                "NetatmoIndoorCamera": 0.8979591836734694,
+                "NetatmoWeatherStation": 0.2,
+                "PerfkMotionSensor": 0.2857142857142857,
+                "PixStarPhotoFrame": 0.2916666666666667,
+                "RingDoorbell": 0.3877551020408163,
+                "SamsungPanTiltCamera": 1.0,
+                "SamsungSmartMonitorM80B": 0.5,
+                "TapoPanTiltCamera": 0.32653061224489793,
+                "TopersunSmartPlug": 0.9795918367346939
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

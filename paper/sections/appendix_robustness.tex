@@ -1,0 +1,82 @@
+\section{Robustness and ablations}
+\label{app:robustness}
+
+This appendix collects the robustness checks that the main text refers to.
+Unless stated, the tables are UNSW-IoTraffic, 7-day window, random forest, $T = 10$~min, export rule.
+Table~\ref{tab:lgbm} compares the random forest with LightGBM on both datasets, Table~\ref{tab:orderA} the three ways of splitting the gap into empty-window loss and misclassification loss,
+Table~\ref{tab:bernoulli} systematic with Bernoulli sampling, Table~\ref{tab:rules} the three window rules and the effect of scaling the flow timeouts with $N$, and Table~\ref{tab:ablation} the feature and labelling ablations.
+The scaled-timeout, device-to-device, window-rule and source-port-removal checks (Tables~\ref{tab:rules} and~\ref{tab:ablation}) were run on UNSW-IoTraffic only.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Random forest (RF) and LightGBM, window macro-F1, coverage and covered-window F1, both datasets.}
+\label{tab:lgbm}
+\resizebox{\linewidth}{!}{\input{tables/table_lgbm}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Split of the gap to \rate{1} into empty-window and misclassification loss. Order~B (main): the \rate{1} predictions masked with the windows that are empty at \rate{N}. Order~A: empty windows filled with the \rate{1} predictions first. Shapley: the mean of the two orders. For each order the two losses sum to the gap (up to $\pm 0.001$ rounding).}
+\label{tab:orderA}
+\resizebox{\linewidth}{!}{\input{tables/table_orderA}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Systematic versus Bernoulli 1-in-$N$ sampling. The fixed-window $T_{0.9}$ moves by about 20~min because its curve is flat near 0.9 (Section~\ref{sec:deciding:t09}); the SPRT stays about four times faster under both samplers.}
+\label{tab:bernoulli}
+\resizebox{\linewidth}{!}{\input{tables/table_bernoulli}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Window rules (start, export, span): window macro-F1, coverage and covered-window F1 under each rule, and, in the last three columns, the window macro-F1 under each rule when the flow timeouts are scaled with $N$.}
+\label{tab:rules}
+\resizebox{\linewidth}{!}{\input{tables/table_rules}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Ablations: window macro-F1 of the main setting (F1) and the change in it (variant minus main) when the source port is removed, the timeouts are scaled with $N$, or device-to-device flows are dropped, on the 7-day window and on the +0 and latest weeks of the long horizon.}
+\label{tab:ablation}
+\input{tables/table_ablation}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Long horizon on the devices present in every horizon (UNSW-IoTraffic 4, D-IoT 8), \rate{100}. RF: random-forest window macro-F1 ($T = 10$~min). SPRT: macro-F1 of the SPRT (threshold 5) and its mean decision time. SPRT$-$fixed and first+5$-$SPRT as in Table~\ref{tab:long}. Differences of seed means, without intervals.}
+\label{tab:long-core}
+\begin{tabular}{llrrrrr}
+\toprule
+dataset & horizon & RF & SPRT F1 & SPRT t (min) & SPRT$-$fixed & first+5$-$SPRT\\
+\midrule
+UNSW-IoTraffic & +0 & \N{longf1.core.unsw.r100.plus0.rf_window_f1} & \N{longf1.core.unsw.r100.plus0.sprt_f1} & \N{longf1.core.unsw.r100.plus0.sprt_time} & \N{longf1.core.unsw.r100.plus0.delta_sprt_fixed} & \N{longf1.core.unsw.r100.plus0.delta_tau5}\\
+ & +1 mo & \N{longf1.core.unsw.r100.test_p1.rf_window_f1} & \N{longf1.core.unsw.r100.test_p1.sprt_f1} & \N{longf1.core.unsw.r100.test_p1.sprt_time} & \N{longf1.core.unsw.r100.test_p1.delta_sprt_fixed} & \N{longf1.core.unsw.r100.test_p1.delta_tau5}\\
+ & +2 mo & \N{longf1.core.unsw.r100.test_p2.rf_window_f1} & \N{longf1.core.unsw.r100.test_p2.sprt_f1} & \N{longf1.core.unsw.r100.test_p2.sprt_time} & \N{longf1.core.unsw.r100.test_p2.delta_sprt_fixed} & \N{longf1.core.unsw.r100.test_p2.delta_tau5}\\
+ & +4 mo & \N{longf1.core.unsw.r100.test_p4.rf_window_f1} & \N{longf1.core.unsw.r100.test_p4.sprt_f1} & \N{longf1.core.unsw.r100.test_p4.sprt_time} & \N{longf1.core.unsw.r100.test_p4.delta_sprt_fixed} & \N{longf1.core.unsw.r100.test_p4.delta_tau5}\\
+ & latest & \N{longf1.core.unsw.r100.test_latest.rf_window_f1} & \N{longf1.core.unsw.r100.test_latest.sprt_f1} & \N{longf1.core.unsw.r100.test_latest.sprt_time} & \N{longf1.core.unsw.r100.test_latest.delta_sprt_fixed} & \N{longf1.core.unsw.r100.test_latest.delta_tau5}\\
+D-IoT & +0 & \N{longf1.core.diot.r100.plus0.rf_window_f1} & \N{longf1.core.diot.r100.plus0.sprt_f1} & \N{longf1.core.diot.r100.plus0.sprt_time} & \N{longf1.core.diot.r100.plus0.delta_sprt_fixed} & \N{longf1.core.diot.r100.plus0.delta_tau5}\\
+ & +1 mo & \N{longf1.core.diot.r100.test_p1.rf_window_f1} & \N{longf1.core.diot.r100.test_p1.sprt_f1} & \N{longf1.core.diot.r100.test_p1.sprt_time} & \N{longf1.core.diot.r100.test_p1.delta_sprt_fixed} & \N{longf1.core.diot.r100.test_p1.delta_tau5}\\
+ & +8 mo & \N{longf1.core.diot.r100.test_p8.rf_window_f1} & \N{longf1.core.diot.r100.test_p8.sprt_f1} & \N{longf1.core.diot.r100.test_p8.sprt_time} & \N{longf1.core.diot.r100.test_p8.delta_sprt_fixed} & \N{longf1.core.diot.r100.test_p8.delta_tau5}\\
+ & +9 mo & \N{longf1.core.diot.r100.test_p9.rf_window_f1} & \N{longf1.core.diot.r100.test_p9.sprt_f1} & \N{longf1.core.diot.r100.test_p9.sprt_time} & \N{longf1.core.diot.r100.test_p9.delta_sprt_fixed} & \N{longf1.core.diot.r100.test_p9.delta_tau5}\\
+ & latest & \N{longf1.core.diot.r100.test_latest.rf_window_f1} & \N{longf1.core.diot.r100.test_latest.sprt_f1} & \N{longf1.core.diot.r100.test_latest.sprt_time} & \N{longf1.core.diot.r100.test_latest.delta_sprt_fixed} & \N{longf1.core.diot.r100.test_latest.delta_tau5}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Area under the F1-versus-horizon curve (AUT) of the random forest, equal spacing (eq.) and time-weighted (time), over the four horizons after +0 (the +0 week is excluded). Per-horizon devices and devices present in every horizon (core).}
+\label{tab:aut}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{UNSW per-horizon} & \multicolumn{2}{c}{UNSW core} & \multicolumn{2}{c}{D-IoT per-horizon} & \multicolumn{2}{c}{D-IoT core}\\
+rate & eq. & time & eq. & time & eq. & time & eq. & time\\
+\midrule
+\rate{1} & \N{aut.unsw.per_horizon.rf.r1.aut_equal} & \N{aut.unsw.per_horizon.rf.r1.aut_time} & \N{aut.unsw.core.rf.r1.aut_equal} & \N{aut.unsw.core.rf.r1.aut_time} & \N{aut.diot.per_horizon.rf.r1.aut_equal} & \N{aut.diot.per_horizon.rf.r1.aut_time} & \N{aut.diot.core.rf.r1.aut_equal} & \N{aut.diot.core.rf.r1.aut_time}\\
+\rate{10} & \N{aut.unsw.per_horizon.rf.r10.aut_equal} & \N{aut.unsw.per_horizon.rf.r10.aut_time} & \N{aut.unsw.core.rf.r10.aut_equal} & \N{aut.unsw.core.rf.r10.aut_time} & \N{aut.diot.per_horizon.rf.r10.aut_equal} & \N{aut.diot.per_horizon.rf.r10.aut_time} & \N{aut.diot.core.rf.r10.aut_equal} & \N{aut.diot.core.rf.r10.aut_time}\\
+\rate{100} & \N{aut.unsw.per_horizon.rf.r100.aut_equal} & \N{aut.unsw.per_horizon.rf.r100.aut_time} & \N{aut.unsw.core.rf.r100.aut_equal} & \N{aut.unsw.core.rf.r100.aut_time} & \N{aut.diot.per_horizon.rf.r100.aut_equal} & \N{aut.diot.per_horizon.rf.r100.aut_time} & \N{aut.diot.core.rf.r100.aut_equal} & \N{aut.diot.core.rf.r100.aut_time}\\
+\rate{1000} & \N{aut.unsw.per_horizon.rf.r1000.aut_equal} & \N{aut.unsw.per_horizon.rf.r1000.aut_time} & \N{aut.unsw.core.rf.r1000.aut_equal} & \N{aut.unsw.core.rf.r1000.aut_time} & \N{aut.diot.per_horizon.rf.r1000.aut_equal} & \N{aut.diot.per_horizon.rf.r1000.aut_time} & \N{aut.diot.core.rf.r1000.aut_equal} & \N{aut.diot.core.rf.r1000.aut_time}\\
+\bottomrule
+\end{tabular}
+\end{table}

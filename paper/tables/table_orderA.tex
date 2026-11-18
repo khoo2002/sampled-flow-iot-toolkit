@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+dataset & rate & gap & \multicolumn{3}{c}{empty-window loss} & \multicolumn{2}{c}{misclassification loss}\\
+ & & & B (main) & A & Shapley & B & A\\
+\midrule
+UNSW-IoTraffic & 1:10 & 0.121 & 0.094 & 0.097 & 0.095 & 0.028 & 0.024\\
+ & 1:100 & 0.252 & 0.218 & 0.226 & 0.222 & 0.033 & 0.025\\
+ & 1:1000 & 0.728 & 0.656 & 0.675 & 0.666 & 0.071 & 0.053\\
+\addlinespace
+D-IoT & 1:10 & 0.044 & 0.042 & 0.042 & 0.042 & 0.002 & 0.002\\
+ & 1:100 & 0.345 & 0.287 & 0.301 & 0.294 & 0.058 & 0.044\\
+ & 1:1000 & 0.771 & 0.656 & 0.692 & 0.674 & 0.115 & 0.079\\
+\addlinespace
+\bottomrule
+\end{tabular}

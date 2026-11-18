@@ -1,0 +1,98 @@
+# Round 5 follow-up (owner item 2): Task L with lower SPRT thresholds (0.02-0.3 added) so that T_0.9 is an
+# interpolated crossing at every rate. Same settings as configs/final/accumulators.yaml otherwise.
+windows_config: configs/final/windows.yaml
+model: random_forest
+rates:
+- 1
+- 10
+- 100
+- 1000
+seeds:
+- 0
+- 1
+- 2
+step_minutes: 1
+episode_every_minutes: 10
+cap_minutes: 240
+budgets_minutes:
+- 1
+- 2
+- 5
+- 10
+- 20
+- 30
+- 60
+- 120
+- 240
+smoothing_eps: 0.001
+temperature_bounds:
+- 0.05
+- 20
+ece_bins: 15
+calibration:
+  days:
+  - '2016-11-21'
+  - '2016-11-22'
+  aux_exclude_days:
+  - '2016-11-21'
+  - '2016-11-22'
+  sensitivity_day: '2016-11-22'
+ewma:
+  half_life_minutes:
+  - 2
+  - 5
+  - 10
+  - 30
+  - 60
+hmm:
+  eps:
+  - 0.0
+  - 1.0e-06
+  - 1.0e-05
+  - 0.0001
+  - 0.001
+  - 0.01
+tuning_budgets_minutes:
+- 5
+- 10
+- 30
+sprt:
+  thresholds:
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  - 1
+  - 2
+  - 3
+  - 5
+  - 8
+  - 12
+  - 20
+t09_target: 0.9
+wilcoxon:
+  budgets_minutes:
+  - 5
+  - 10
+  - 30
+  best_at_minutes: 10
+packets_parquet: data/interim/final/packets/packets.parquet
+output:
+  summary_csv: results/final/round5/sprt_low/summary.csv
+  sprt_csv: results/final/round5/sprt_low/sprt.csv
+  first_flow_csv: results/final/round5/sprt_low/first_flow.csv
+  oracle_csv: results/final/round5/sprt_low/oracle.csv
+  calibration_csv: results/final/round5/sprt_low/calibration.csv
+  tuning_csv: results/final/round5/sprt_low/tuning.csv
+  t09_csv: results/final/round5/sprt_low/t09.csv
+  t09_reconcile_csv: results/final/round5/sprt_low/t09_reconcile.csv
+  wilcoxon_csv: results/final/round5/sprt_low/wilcoxon.csv
+  per_device_csv: results/final/round5/sprt_low/per_device.csv
+  matched_time_csv: results/final/round5/sprt_low/matched_time.csv
+  report_md: results/final/round5/sprt_low/report.md
+  f1_figure: results/final/round5/sprt_low/acc2_f1_vs_t.png
+  sprt_figure: results/final/round5/sprt_low/acc2_sprt.png
+  oracle_figure: results/final/round5/sprt_low/acc2_oracle.png
+  ttd_figure: results/final/round5/sprt_low/acc2_ttd_per_device.png

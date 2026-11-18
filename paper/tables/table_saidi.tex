@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\caption{Saidi-style rule minus SPRT, macro-F1 at matched mean decision time, 7-day window, $f = 0.01$. Negative values mean the Saidi-style rule is behind. Arms: main, ports (NTP and DNS endpoints removed), endpoint-only (no DNS names).}
+\label{tab:saidi}
+\begin{tabular}{llrrr}
+\toprule
+dataset & rate & main & ports & endpoint\\
+\midrule
+UNSW-IoTraffic & \rate{1} & \N{saidi.unsw.main.r1.delta_f1} & \N{saidi.unsw.ports.r1.delta_f1} & \N{saidi.unsw.endpoint.r1.delta_f1}\\
+ & \rate{10} & \N{saidi.unsw.main.r10.delta_f1} & \N{saidi.unsw.ports.r10.delta_f1} & \N{saidi.unsw.endpoint.r10.delta_f1}\\
+ & \rate{100} & \N{saidi.unsw.main.r100.delta_f1} & \N{saidi.unsw.ports.r100.delta_f1} & \N{saidi.unsw.endpoint.r100.delta_f1}\\
+ & \rate{1000} & \N{saidi.unsw.main.r1000.delta_f1} & \N{saidi.unsw.ports.r1000.delta_f1} & \N{saidi.unsw.endpoint.r1000.delta_f1}\\
+\addlinespace
+D-IoT & \rate{1} & \N{saidi.diot.main.r1.delta_f1} & \N{saidi.diot.ports.r1.delta_f1} & \N{saidi.diot.endpoint.r1.delta_f1}\\
+ & \rate{10} & \N{saidi.diot.main.r10.delta_f1} & \N{saidi.diot.ports.r10.delta_f1} & \N{saidi.diot.endpoint.r10.delta_f1}\\
+ & \rate{100} & \N{saidi.diot.main.r100.delta_f1} & \N{saidi.diot.ports.r100.delta_f1} & \N{saidi.diot.endpoint.r100.delta_f1}\\
+ & \rate{1000} & \N{saidi.diot.main.r1000.delta_f1} & \N{saidi.diot.ports.r1000.delta_f1} & \N{saidi.diot.endpoint.r1000.delta_f1}\\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}
